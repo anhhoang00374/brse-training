@@ -80,62 +80,983 @@
       }
     ],
     "sources": [
-      { "title": "BUSINESS LAWYERS: 請負契約と準委任契約の違いとは", "url": "https://www.businesslawyers.jp/practices/669" },
-      { "title": "マネーフォワード クラウド契約: 請負契約と準委任契約の違い", "url": "https://biz.moneyforward.com/contract/basic/16980/" },
-      { "title": "マイナビエージェント: ブリッジエンジニアとは？仕事内容や必要なスキル", "url": "https://mynavi-agent.jp/knowledge/it/1342.html" }
+      {
+        "title": "BUSINESS LAWYERS: 請負契約と準委任契約の違いとは",
+        "url": "https://www.businesslawyers.jp/practices/669"
+      },
+      {
+        "title": "マネーフォワード クラウド契約: 請負契約と準委任契約の違い",
+        "url": "https://biz.moneyforward.com/contract/basic/16980/"
+      },
+      {
+        "title": "マイナビエージェント: ブリッジエンジニアとは？仕事内容や必要なスキル",
+        "url": "https://mynavi-agent.jp/knowledge/it/1342.html"
+      }
     ]
   },
   "jp": {
     "title": "Tự giới thiệu, kickoff và giải thích thể chế",
     "vocab": [
-      { "id": "B01-V01", "word": "ブリッジSE", "reading": "ブリッジエスイー", "type": "名詞", "meaning": "kỹ sư cầu nối (BrSE)", "example": "ブリッジSEとして、お客様[きゃくさま]と開発[かいはつ]チームの間[あいだ]に立[た]ちます。", "exampleVi": "Với vai trò BrSE, tôi đứng giữa khách hàng và đội phát triển." },
-      { "id": "B01-V02", "word": "オフショア開発", "reading": "オフショアかいはつ", "type": "名詞", "meaning": "phát triển offshore (giao cho công ty ở nước ngoài)", "example": "弊社[へいしゃ]はベトナムでオフショア開発[かいはつ]を行[おこな]っております。", "exampleVi": "Công ty chúng tôi làm phát triển offshore tại Việt Nam." },
-      { "id": "B01-V03", "word": "顧客", "reading": "こきゃく", "type": "名詞", "meaning": "khách hàng", "example": "顧客[こきゃく]の要望[ようぼう]を正確[せいかく]にチームへ伝[つた]えます。", "exampleVi": "Tôi truyền đạt chính xác nguyện vọng của khách hàng cho đội.", "note": "Khi nói trực tiếp với khách dùng お客様; 顧客 dùng trong tài liệu và khi nói nội bộ." },
-      { "id": "B01-V04", "word": "発注", "reading": "はっちゅう", "type": "名詞・する動詞", "meaning": "đặt hàng", "example": "御社[おんしゃ]から開発[かいはつ]を発注[はっちゅう]いただきました。", "exampleVi": "Chúng tôi đã nhận được đơn đặt hàng phát triển từ quý công ty." },
-      { "id": "B01-V05", "word": "受注", "reading": "じゅちゅう", "type": "名詞・する動詞", "meaning": "nhận đơn hàng", "example": "新[あたら]しいプロジェクトを受注[じゅちゅう]しました。", "exampleVi": "Chúng tôi đã nhận được dự án mới.", "note": "Cặp đối nghĩa với 発注." },
-      { "id": "B01-V06", "word": "委託", "reading": "いたく", "type": "名詞・する動詞", "meaning": "ủy thác, thuê ngoài", "example": "システムの保守[ほしゅ]を外部[がいぶ]に委託[いたく]しています。", "exampleVi": "Việc bảo trì hệ thống đang được thuê ngoài." },
-      { "id": "B01-V07", "word": "請負契約", "reading": "うけおいけいやく", "type": "名詞", "meaning": "hợp đồng khoán (cam kết hoàn thành sản phẩm)", "example": "請負契約[うけおいけいやく]では、成果物[せいかぶつ]を完成[かんせい]させる義務[ぎむ]があります。", "exampleVi": "Với hợp đồng khoán, có nghĩa vụ hoàn thành sản phẩm bàn giao." },
-      { "id": "B01-V08", "word": "準委任契約", "reading": "じゅんいにんけいやく", "type": "名詞", "meaning": "hợp đồng ủy thác thực hiện công việc (không cam kết hoàn thành)", "example": "準委任契約[じゅんいにんけいやく]では、稼働[かどう]時間[じかん]に応[おう]じて報酬[ほうしゅう]が支払[しはら]われます。", "exampleVi": "Với hợp đồng 準委任, thù lao được trả theo thời gian làm việc." },
-      { "id": "B01-V09", "word": "ラボ型開発", "reading": "ラボがたかいはつ", "type": "名詞", "meaning": "phát triển kiểu labo (đội chuyên trách theo tháng)", "example": "ラボ型開発[がたかいはつ]では、専属[せんぞく]のチームを一定[いってい]期間[きかん]確保[かくほ]します。", "exampleVi": "Với phát triển kiểu labo, khách giữ một đội chuyên trách trong một khoảng thời gian nhất định." },
-      { "id": "B01-V10", "word": "成果物", "reading": "せいかぶつ", "type": "名詞", "meaning": "sản phẩm bàn giao (tài liệu, mã nguồn...)", "example": "設計書[せっけいしょ]やソースコードなどの成果物[せいかぶつ]を納品[のうひん]します。", "exampleVi": "Chúng tôi bàn giao các sản phẩm như tài liệu thiết kế và mã nguồn." },
-      { "id": "B01-V11", "word": "納品", "reading": "のうひん", "type": "名詞・する動詞", "meaning": "bàn giao sản phẩm", "example": "来週[らいしゅう]の金曜日[きんようび]に納品[のうひん]する予定[よてい]です。", "exampleVi": "Dự kiến bàn giao vào thứ Sáu tuần sau." },
-      { "id": "B01-V12", "word": "検収", "reading": "けんしゅう", "type": "名詞・する動詞", "meaning": "nghiệm thu (khách kiểm tra và chấp nhận sản phẩm)", "example": "納品[のうひん]後[ご]、お客様[きゃくさま]に検収[けんしゅう]していただきます。", "exampleVi": "Sau khi bàn giao, khách hàng sẽ nghiệm thu." },
-      { "id": "B01-V13", "word": "納期", "reading": "のうき", "type": "名詞", "meaning": "hạn bàn giao", "example": "納期[のうき]は3月末[がつまつ]です。", "exampleVi": "Hạn bàn giao là cuối tháng 3." },
-      { "id": "B01-V14", "word": "体制", "reading": "たいせい", "type": "名詞", "meaning": "thể chế, cơ cấu nhân sự của dự án", "example": "6名[めい]体制[たいせい]で開発[かいはつ]を進[すす]めます。", "exampleVi": "Chúng tôi triển khai phát triển với cơ cấu 6 người." },
-      { "id": "B01-V15", "word": "体制図", "reading": "たいせいず", "type": "名詞", "meaning": "sơ đồ thể chế dự án", "example": "体制図[たいせいず]をメールでお送[おく]りします。", "exampleVi": "Tôi sẽ gửi sơ đồ thể chế qua mail." },
-      { "id": "B01-V16", "word": "担当", "reading": "たんとう", "type": "名詞・する動詞", "meaning": "phụ trách", "example": "私[わたくし]はテストを担当[たんとう]しております。", "exampleVi": "Tôi đang phụ trách kiểm thử." },
-      { "id": "B01-V17", "word": "担当者", "reading": "たんとうしゃ", "type": "名詞", "meaning": "người phụ trách", "example": "担当者[たんとうしゃ]が変[か]わる場合[ばあい]は、事前[じぜん]にご連絡[れんらく]します。", "exampleVi": "Trường hợp đổi người phụ trách, chúng tôi sẽ liên lạc trước." },
-      { "id": "B01-V18", "word": "責任者", "reading": "せきにんしゃ", "type": "名詞", "meaning": "người chịu trách nhiệm", "example": "プロジェクトの責任者[せきにんしゃ]は佐藤[さとう]部長[ぶちょう]です。", "exampleVi": "Người chịu trách nhiệm dự án là trưởng phòng Sato." },
-      { "id": "B01-V19", "word": "窓口", "reading": "まどぐち", "type": "名詞", "meaning": "đầu mối liên lạc", "example": "お問[と]い合[あ]わせの窓口[まどぐち]は私[わたくし]が務[つと]めます。", "exampleVi": "Tôi sẽ là đầu mối tiếp nhận các câu hỏi." },
-      { "id": "B01-V20", "word": "役割", "reading": "やくわり", "type": "名詞", "meaning": "vai trò", "example": "ブリッジSEの役割[やくわり]についてご説明[せつめい]します。", "exampleVi": "Tôi xin giải thích về vai trò của BrSE." },
-      { "id": "B01-V21", "word": "橋渡し", "reading": "はしわたし", "type": "名詞・する動詞", "meaning": "làm cầu nối", "example": "日本[にほん]とベトナムの橋渡[はしわた]しをするのが私[わたくし]の役割[やくわり]です。", "exampleVi": "Vai trò của tôi là làm cầu nối giữa Nhật Bản và Việt Nam." },
-      { "id": "B01-V22", "word": "仕様", "reading": "しよう", "type": "名詞", "meaning": "đặc tả (spec)", "example": "仕様[しよう]について確認[かくにん]したい点[てん]があります。", "exampleVi": "Tôi có điểm muốn xác nhận về đặc tả." },
-      { "id": "B01-V23", "word": "要件", "reading": "ようけん", "type": "名詞", "meaning": "yêu cầu (requirement)", "example": "お客様[きゃくさま]の要件[ようけん]を整理[せいり]します。", "exampleVi": "Tôi sắp xếp lại các yêu cầu của khách hàng." },
-      { "id": "B01-V24", "word": "進捗", "reading": "しんちょく", "type": "名詞", "meaning": "tiến độ", "example": "毎週[まいしゅう]、進捗[しんちょく]をご報告[ほうこく]いたします。", "exampleVi": "Hằng tuần tôi sẽ báo cáo tiến độ." },
-      { "id": "B01-V25", "word": "品質", "reading": "ひんしつ", "type": "名詞", "meaning": "chất lượng", "example": "品質[ひんしつ]を確保[かくほ]するため、レビューを行[おこな]います。", "exampleVi": "Để đảm bảo chất lượng, chúng tôi tiến hành review." },
-      { "id": "B01-V26", "word": "工数", "reading": "こうすう", "type": "名詞", "meaning": "công số (lượng công việc tính theo người-ngày, người-tháng)", "example": "この機能[きのう]の開発[かいはつ]には10人日[にんにち]の工数[こうすう]がかかります。", "exampleVi": "Phát triển chức năng này tốn 10 người-ngày công." },
-      { "id": "B01-V27", "word": "稼働", "reading": "かどう", "type": "名詞・する動詞", "meaning": "thời gian làm việc thực tế; (hệ thống) vận hành", "example": "今月[こんげつ]の稼働[かどう]時間[じかん]は160時間[じかん]でした。", "exampleVi": "Thời gian làm việc tháng này là 160 giờ." },
-      { "id": "B01-V28", "word": "契約", "reading": "けいやく", "type": "名詞・する動詞", "meaning": "hợp đồng", "example": "契約[けいやく]の内容[ないよう]を確認[かくにん]させてください。", "exampleVi": "Xin cho tôi xác nhận nội dung hợp đồng." },
-      { "id": "B01-V29", "word": "範囲", "reading": "はんい", "type": "名詞", "meaning": "phạm vi", "example": "作業[さぎょう]範囲[はんい]を明確[めいかく]にしておきましょう。", "exampleVi": "Chúng ta hãy làm rõ phạm vi công việc trước." },
-      { "id": "B01-V30", "word": "打ち合わせ", "reading": "うちあわせ", "type": "名詞・する動詞", "meaning": "buổi họp trao đổi", "example": "明日[あす]の打[う]ち合[あ]わせは10時[じ]からです。", "exampleVi": "Buổi họp ngày mai bắt đầu từ 10 giờ." },
-      { "id": "B01-V31", "word": "キックオフ", "reading": "キックオフ", "type": "名詞", "meaning": "buổi họp khởi động dự án", "example": "来週[らいしゅう]、プロジェクトのキックオフを行[おこな]います。", "exampleVi": "Tuần sau chúng ta tổ chức kickoff dự án." },
-      { "id": "B01-V32", "word": "定例会", "reading": "ていれいかい", "type": "名詞", "meaning": "họp định kỳ", "example": "定例会[ていれいかい]は毎週[まいしゅう]火曜日[かようび]に行[おこな]います。", "exampleVi": "Họp định kỳ diễn ra vào thứ Ba hằng tuần." },
-      { "id": "B01-V33", "word": "認識", "reading": "にんしき", "type": "名詞・する動詞", "meaning": "nhận thức, cách hiểu", "example": "認識[にんしき]にずれがないか確認[かくにん]しましょう。", "exampleVi": "Hãy kiểm tra xem cách hiểu của chúng ta có lệch nhau không." },
-      { "id": "B01-V34", "word": "共有", "reading": "きょうゆう", "type": "名詞・する動詞", "meaning": "chia sẻ (thông tin)", "example": "会議[かいぎ]の内容[ないよう]をチームに共有[きょうゆう]します。", "exampleVi": "Tôi sẽ chia sẻ nội dung cuộc họp cho đội." },
-      { "id": "B01-V35", "word": "確認", "reading": "かくにん", "type": "名詞・する動詞", "meaning": "xác nhận, kiểm tra", "example": "内容[ないよう]を確認[かくにん]のうえ、ご返信[へんしん]いたします。", "exampleVi": "Tôi sẽ kiểm tra nội dung rồi trả lời." },
-      { "id": "B01-V36", "word": "調整", "reading": "ちょうせい", "type": "名詞・する動詞", "meaning": "điều chỉnh, sắp xếp", "example": "日程[にってい]を調整[ちょうせい]させていただけますでしょうか。", "exampleVi": "Cho phép tôi điều chỉnh lịch được không ạ?" },
-      { "id": "B01-V37", "word": "対応", "reading": "たいおう", "type": "名詞・する動詞", "meaning": "xử lý, đáp ứng", "example": "ご指摘[してき]の件[けん]は本日中[ほんじつちゅう]に対応[たいおう]いたします。", "exampleVi": "Việc anh chị chỉ ra tôi sẽ xử lý trong hôm nay.", "note": "Từ dùng nhiều nhất trong công việc: 対応する, 対応済み, 対応中, 対応可能." },
-      { "id": "B01-V38", "word": "連絡", "reading": "れんらく", "type": "名詞・する動詞", "meaning": "liên lạc", "example": "何[なに]かございましたら、いつでもご連絡[れんらく]ください。", "exampleVi": "Nếu có gì xin cứ liên lạc bất cứ lúc nào." },
-      { "id": "B01-V39", "word": "所属", "reading": "しょぞく", "type": "名詞・する動詞", "meaning": "trực thuộc", "example": "私[わたくし]は開発部[かいはつぶ]に所属[しょぞく]しております。", "exampleVi": "Tôi thuộc phòng phát triển." },
-      { "id": "B01-V40", "word": "経験", "reading": "けいけん", "type": "名詞・する動詞", "meaning": "kinh nghiệm", "example": "Webシステムの開発[かいはつ]経験[けいけん]が3年[ねん]あります。", "exampleVi": "Tôi có 3 năm kinh nghiệm phát triển hệ thống web." },
-      { "id": "B01-V41", "word": "弊社", "reading": "へいしゃ", "type": "名詞", "meaning": "công ty chúng tôi (khiêm nhường)", "example": "弊社[へいしゃ]の体制[たいせい]をご紹介[しょうかい]します。", "exampleVi": "Tôi xin giới thiệu thể chế của công ty chúng tôi." },
-      { "id": "B01-V42", "word": "御社", "reading": "おんしゃ", "type": "名詞", "meaning": "quý công ty (khi nói)", "example": "御社[おんしゃ]のご要望[ようぼう]に合[あ]わせて対応[たいおう]いたします。", "exampleVi": "Chúng tôi sẽ đáp ứng theo nguyện vọng của quý công ty.", "note": "Khi nói dùng 御社, khi viết mail và tài liệu dùng 貴社 (きしゃ)." },
-      { "id": "B01-V43", "word": "常駐", "reading": "じょうちゅう", "type": "名詞・する動詞", "meaning": "làm việc thường trú tại chỗ khách (onsite)", "example": "来月[らいげつ]から御社[おんしゃ]に常駐[じょうちゅう]する予定[よてい]です。", "exampleVi": "Từ tháng sau tôi dự kiến làm việc thường trú tại quý công ty." },
-      { "id": "B01-V44", "word": "通訳", "reading": "つうやく", "type": "名詞・する動詞", "meaning": "thông dịch (nói)", "example": "会議[かいぎ]では私[わたくし]が通訳[つうやく]を担当[たんとう]します。", "exampleVi": "Trong cuộc họp tôi phụ trách thông dịch." },
-      { "id": "B01-V45", "word": "翻訳", "reading": "ほんやく", "type": "名詞・する動詞", "meaning": "biên dịch (viết)", "example": "設計書[せっけいしょ]をベトナム語[ご]に翻訳[ほんやく]します。", "exampleVi": "Tôi dịch tài liệu thiết kế sang tiếng Việt." },
-      { "id": "B01-V46", "word": "時差", "reading": "じさ", "type": "名詞", "meaning": "chênh lệch múi giờ", "example": "日本[にほん]とベトナムの時差[じさ]は2時間[じかん]です。", "exampleVi": "Chênh lệch múi giờ giữa Nhật và Việt Nam là 2 tiếng." },
-      { "id": "B01-V47", "word": "今後", "reading": "こんご", "type": "名詞・副詞", "meaning": "từ nay về sau", "example": "今後[こんご]の進[すす]め方[かた]についてご相談[そうだん]させてください。", "exampleVi": "Xin cho tôi trao đổi về cách triển khai sắp tới." },
-      { "id": "B01-V48", "word": "不明点", "reading": "ふめいてん", "type": "名詞", "meaning": "điểm chưa rõ", "example": "不明点[ふめいてん]がございましたら、お知[し]らせください。", "exampleVi": "Nếu có điểm nào chưa rõ, xin hãy cho tôi biết." }
+      {
+        "id": "B01-V01",
+        "word": "ブリッジSE",
+        "reading": "ブリッジエスイー",
+        "type": "名詞",
+        "meaning": "kỹ sư cầu nối (BrSE)",
+        "example": "ブリッジSEとして、お客様[きゃくさま]と開発[かいはつ]チームの間[あいだ]に立[た]ちます。",
+        "exampleVi": "Với vai trò BrSE, tôi đứng giữa khách hàng và đội phát triển.",
+        "similar": [
+          {
+            "jp": "ブリッジエンジニア",
+            "note": "cách gọi đầy đủ hơn, nghĩa như nhau"
+          },
+          {
+            "jp": "BrSE",
+            "note": "cách viết tắt, dùng trong chat và tài liệu"
+          },
+          {
+            "jp": "コミュニケーター",
+            "note": "comtor: chỉ thông dịch và biên dịch, không gánh phần kỹ thuật"
+          }
+        ]
+      },
+      {
+        "id": "B01-V02",
+        "word": "オフショア開発",
+        "reading": "オフショアかいはつ",
+        "type": "名詞",
+        "meaning": "phát triển offshore (giao cho công ty ở nước ngoài)",
+        "example": "弊社[へいしゃ]はベトナムでオフショア開発[かいはつ]を行[おこな]っております。",
+        "exampleVi": "Công ty chúng tôi làm phát triển offshore tại Việt Nam.",
+        "similar": [
+          {
+            "jp": "ニアショア開発[かいはつ]",
+            "note": "thuê công ty ở địa phương khác trong cùng nước Nhật"
+          },
+          {
+            "jp": "海外[かいがい]開発[かいはつ]",
+            "note": "cách nói chung, ít dùng như thuật ngữ"
+          }
+        ]
+      },
+      {
+        "id": "B01-V03",
+        "word": "顧客",
+        "reading": "こきゃく",
+        "type": "名詞",
+        "meaning": "khách hàng",
+        "example": "顧客[こきゃく]の要望[ようぼう]を正確[せいかく]にチームへ伝[つた]えます。",
+        "exampleVi": "Tôi truyền đạt chính xác nguyện vọng của khách hàng cho đội.",
+        "note": "Khi nói trực tiếp với khách dùng お客様; 顧客 dùng trong tài liệu và khi nói nội bộ.",
+        "similar": [
+          {
+            "jp": "お客様[きゃくさま]",
+            "note": "dùng khi nói trực tiếp với khách hoặc nói về khách một cách lịch sự"
+          },
+          {
+            "jp": "クライアント",
+            "note": "hay dùng trong ngành IT, tư vấn"
+          },
+          {
+            "jp": "取引先[とりひきさき]",
+            "note": "đối tác giao dịch nói chung, gồm cả nhà cung cấp"
+          },
+          {
+            "jp": "エンドユーザー",
+            "note": "người dùng cuối của hệ thống"
+          }
+        ]
+      },
+      {
+        "id": "B01-V04",
+        "word": "発注",
+        "reading": "はっちゅう",
+        "type": "名詞・する動詞",
+        "meaning": "đặt hàng",
+        "example": "御社[おんしゃ]から開発[かいはつ]を発注[はっちゅう]いただきました。",
+        "exampleVi": "Chúng tôi đã nhận được đơn đặt hàng phát triển từ quý công ty.",
+        "similar": [
+          {
+            "jp": "注文[ちゅうもん]",
+            "note": "đặt mua hàng hóa thông thường"
+          },
+          {
+            "jp": "依頼[いらい]",
+            "note": "nhờ, yêu cầu làm việc gì đó; rộng hơn 発注 và không nhất thiết có hợp đồng"
+          }
+        ]
+      },
+      {
+        "id": "B01-V05",
+        "word": "受注",
+        "reading": "じゅちゅう",
+        "type": "名詞・する動詞",
+        "meaning": "nhận đơn hàng",
+        "example": "新[あたら]しいプロジェクトを受注[じゅちゅう]しました。",
+        "exampleVi": "Chúng tôi đã nhận được dự án mới.",
+        "note": "Cặp đối nghĩa với 発注.",
+        "similar": [
+          {
+            "jp": "受託[じゅたく]",
+            "note": "nhận ủy thác; hay gặp trong 受託開発"
+          }
+        ]
+      },
+      {
+        "id": "B01-V06",
+        "word": "委託",
+        "reading": "いたく",
+        "type": "名詞・する動詞",
+        "meaning": "ủy thác, thuê ngoài",
+        "example": "システムの保守[ほしゅ]を外部[がいぶ]に委託[いたく]しています。",
+        "exampleVi": "Việc bảo trì hệ thống đang được thuê ngoài.",
+        "similar": [
+          {
+            "jp": "外注[がいちゅう]",
+            "note": "thuê ngoài; khẩu ngữ hơn và dùng trong nội bộ"
+          },
+          {
+            "jp": "アウトソーシング",
+            "note": "thuê ngoài cả một mảng công việc"
+          },
+          {
+            "jp": "業務委託[ぎょうむいたく]",
+            "note": "tên gọi chung trong hợp đồng, bao gồm cả 請負 và 準委任"
+          }
+        ]
+      },
+      {
+        "id": "B01-V07",
+        "word": "請負契約",
+        "reading": "うけおいけいやく",
+        "type": "名詞",
+        "meaning": "hợp đồng khoán (cam kết hoàn thành sản phẩm)",
+        "example": "請負契約[うけおいけいやく]では、成果物[せいかぶつ]を完成[かんせい]させる義務[ぎむ]があります。",
+        "exampleVi": "Với hợp đồng khoán, có nghĩa vụ hoàn thành sản phẩm bàn giao.",
+        "similar": [
+          {
+            "jp": "一括請負[いっかつうけおい]",
+            "note": "nhận khoán trọn gói cả dự án"
+          },
+          {
+            "jp": "受託開発[じゅたくかいはつ]",
+            "note": "phát triển theo đơn đặt hàng; thực tế thường ký dạng 請負"
+          }
+        ]
+      },
+      {
+        "id": "B01-V08",
+        "word": "準委任契約",
+        "reading": "じゅんいにんけいやく",
+        "type": "名詞",
+        "meaning": "hợp đồng ủy thác thực hiện công việc (không cam kết hoàn thành)",
+        "example": "準委任契約[じゅんいにんけいやく]では、稼働[かどう]時間[じかん]に応[おう]じて報酬[ほうしゅう]が支払[しはら]われます。",
+        "exampleVi": "Với hợp đồng 準委任, thù lao được trả theo thời gian làm việc.",
+        "similar": [
+          {
+            "jp": "SES契約[けいやく]",
+            "note": "cung cấp kỹ sư tính theo giờ làm; là một dạng 準委任 kiểu 履行割合型"
+          },
+          {
+            "jp": "業務委託契約[ぎょうむいたくけいやく]",
+            "note": "tên chung; phải đọc nội dung mới biết là 請負 hay 準委任"
+          }
+        ]
+      },
+      {
+        "id": "B01-V09",
+        "word": "ラボ型開発",
+        "reading": "ラボがたかいはつ",
+        "type": "名詞",
+        "meaning": "phát triển kiểu labo (đội chuyên trách theo tháng)",
+        "example": "ラボ型開発[がたかいはつ]では、専属[せんぞく]のチームを一定[いってい]期間[きかん]確保[かくほ]します。",
+        "exampleVi": "Với phát triển kiểu labo, khách giữ một đội chuyên trách trong một khoảng thời gian nhất định.",
+        "similar": [
+          {
+            "jp": "ラボ契約[けいやく]",
+            "note": "cách gọi theo góc độ hợp đồng"
+          },
+          {
+            "jp": "ODC",
+            "note": "Offshore Development Center, cùng ý: đội chuyên trách ở nước ngoài"
+          }
+        ]
+      },
+      {
+        "id": "B01-V10",
+        "word": "成果物",
+        "reading": "せいかぶつ",
+        "type": "名詞",
+        "meaning": "sản phẩm bàn giao (tài liệu, mã nguồn...)",
+        "example": "設計書[せっけいしょ]やソースコードなどの成果物[せいかぶつ]を納品[のうひん]します。",
+        "exampleVi": "Chúng tôi bàn giao các sản phẩm như tài liệu thiết kế và mã nguồn.",
+        "similar": [
+          {
+            "jp": "納品物[のうひんぶつ]",
+            "note": "những thứ thực sự bàn giao cho khách; hẹp hơn 成果物"
+          },
+          {
+            "jp": "アウトプット",
+            "note": "kết quả đầu ra nói chung, khẩu ngữ"
+          }
+        ]
+      },
+      {
+        "id": "B01-V11",
+        "word": "納品",
+        "reading": "のうひん",
+        "type": "名詞・する動詞",
+        "meaning": "bàn giao sản phẩm",
+        "example": "来週[らいしゅう]の金曜日[きんようび]に納品[のうひん]する予定[よてい]です。",
+        "exampleVi": "Dự kiến bàn giao vào thứ Sáu tuần sau.",
+        "similar": [
+          {
+            "jp": "提出[ていしゅつ]",
+            "note": "nộp tài liệu, báo cáo; không hàm ý bàn giao theo hợp đồng"
+          },
+          {
+            "jp": "引[ひ]き渡[わた]し",
+            "note": "bàn giao, chuyển giao (cả sản phẩm lẫn công việc)"
+          },
+          {
+            "jp": "リリース",
+            "note": "đưa bản phần mềm lên môi trường cho người dùng; khác với bàn giao theo hợp đồng"
+          }
+        ]
+      },
+      {
+        "id": "B01-V12",
+        "word": "検収",
+        "reading": "けんしゅう",
+        "type": "名詞・する動詞",
+        "meaning": "nghiệm thu (khách kiểm tra và chấp nhận sản phẩm)",
+        "example": "納品[のうひん]後[ご]、お客様[きゃくさま]に検収[けんしゅう]していただきます。",
+        "exampleVi": "Sau khi bàn giao, khách hàng sẽ nghiệm thu.",
+        "similar": [
+          {
+            "jp": "受[う]け入[い]れ",
+            "note": "tiếp nhận; hay gặp trong 受入テスト (test nghiệm thu)"
+          },
+          {
+            "jp": "承認[しょうにん]",
+            "note": "phê duyệt nói chung, không riêng cho sản phẩm bàn giao"
+          }
+        ]
+      },
+      {
+        "id": "B01-V13",
+        "word": "納期",
+        "reading": "のうき",
+        "type": "名詞",
+        "meaning": "hạn bàn giao",
+        "example": "納期[のうき]は3月末[がつまつ]です。",
+        "exampleVi": "Hạn bàn giao là cuối tháng 3.",
+        "similar": [
+          {
+            "jp": "期限[きげん]",
+            "note": "thời hạn nói chung của bất kỳ việc gì"
+          },
+          {
+            "jp": "締[し]め切[き]り",
+            "note": "hạn chót, khẩu ngữ"
+          },
+          {
+            "jp": "期日[きじつ]",
+            "note": "ngày hạn đã định, trang trọng"
+          }
+        ]
+      },
+      {
+        "id": "B01-V14",
+        "word": "体制",
+        "reading": "たいせい",
+        "type": "名詞",
+        "meaning": "thể chế, cơ cấu nhân sự của dự án",
+        "example": "6名[めい]体制[たいせい]で開発[かいはつ]を進[すす]めます。",
+        "exampleVi": "Chúng tôi triển khai phát triển với cơ cấu 6 người.",
+        "similar": [
+          {
+            "jp": "チーム構成[こうせい]",
+            "note": "cấu trúc đội, cách nói dễ hiểu hơn"
+          },
+          {
+            "jp": "組織[そしき]",
+            "note": "tổ chức, quy mô lớn hơn dự án"
+          }
+        ]
+      },
+      {
+        "id": "B01-V15",
+        "word": "体制図",
+        "reading": "たいせいず",
+        "type": "名詞",
+        "meaning": "sơ đồ thể chế dự án",
+        "example": "体制図[たいせいず]をメールでお送[おく]りします。",
+        "exampleVi": "Tôi sẽ gửi sơ đồ thể chế qua mail."
+      },
+      {
+        "id": "B01-V16",
+        "word": "担当",
+        "reading": "たんとう",
+        "type": "名詞・する動詞",
+        "meaning": "phụ trách",
+        "example": "私[わたくし]はテストを担当[たんとう]しております。",
+        "exampleVi": "Tôi đang phụ trách kiểm thử.",
+        "similar": [
+          {
+            "jp": "受[う]け持[も]つ",
+            "note": "đảm nhận, khẩu ngữ"
+          },
+          {
+            "jp": "務[つと]める",
+            "note": "đảm nhiệm một vai trò: PMを務める, 窓口を務める"
+          }
+        ]
+      },
+      {
+        "id": "B01-V17",
+        "word": "担当者",
+        "reading": "たんとうしゃ",
+        "type": "名詞",
+        "meaning": "người phụ trách",
+        "example": "担当者[たんとうしゃ]が変[か]わる場合[ばあい]は、事前[じぜん]にご連絡[れんらく]します。",
+        "exampleVi": "Trường hợp đổi người phụ trách, chúng tôi sẽ liên lạc trước.",
+        "similar": [
+          {
+            "jp": "ご担当者様[たんとうしゃさま]",
+            "note": "cách gọi lịch sự người phụ trách phía khách, nhất là khi chưa biết tên"
+          }
+        ]
+      },
+      {
+        "id": "B01-V18",
+        "word": "責任者",
+        "reading": "せきにんしゃ",
+        "type": "名詞",
+        "meaning": "người chịu trách nhiệm",
+        "example": "プロジェクトの責任者[せきにんしゃ]は佐藤[さとう]部長[ぶちょう]です。",
+        "exampleVi": "Người chịu trách nhiệm dự án là trưởng phòng Sato.",
+        "similar": [
+          {
+            "jp": "決裁者[けっさいしゃ]",
+            "note": "người có quyền phê duyệt, quyết định chi tiền"
+          },
+          {
+            "jp": "管理者[かんりしゃ]",
+            "note": "người quản lý; cũng dùng cho tài khoản admin của hệ thống"
+          },
+          {
+            "jp": "リーダー",
+            "note": "người dẫn dắt đội, chưa chắc là người chịu trách nhiệm cuối"
+          }
+        ]
+      },
+      {
+        "id": "B01-V19",
+        "word": "窓口",
+        "reading": "まどぐち",
+        "type": "名詞",
+        "meaning": "đầu mối liên lạc",
+        "example": "お問[と]い合[あ]わせの窓口[まどぐち]は私[わたくし]が務[つと]めます。",
+        "exampleVi": "Tôi sẽ là đầu mối tiếp nhận các câu hỏi.",
+        "similar": [
+          {
+            "jp": "連絡先[れんらくさき]",
+            "note": "thông tin liên lạc (số điện thoại, mail)"
+          },
+          {
+            "jp": "担当窓口[たんとうまどぐち]",
+            "note": "nhấn mạnh bộ phận hoặc người tiếp nhận"
+          }
+        ]
+      },
+      {
+        "id": "B01-V20",
+        "word": "役割",
+        "reading": "やくわり",
+        "type": "名詞",
+        "meaning": "vai trò",
+        "example": "ブリッジSEの役割[やくわり]についてご説明[せつめい]します。",
+        "exampleVi": "Tôi xin giải thích về vai trò của BrSE.",
+        "similar": [
+          {
+            "jp": "役目[やくめ]",
+            "note": "phận sự, sắc thái đời thường hơn"
+          },
+          {
+            "jp": "担当範囲[たんとうはんい]",
+            "note": "phạm vi mình phụ trách, cụ thể hơn 役割"
+          },
+          {
+            "jp": "ロール",
+            "note": "vai trò; cũng dùng cho quyền của tài khoản trong hệ thống"
+          }
+        ]
+      },
+      {
+        "id": "B01-V21",
+        "word": "橋渡し",
+        "reading": "はしわたし",
+        "type": "名詞・する動詞",
+        "meaning": "làm cầu nối",
+        "example": "日本[にほん]とベトナムの橋渡[はしわた]しをするのが私[わたくし]の役割[やくわり]です。",
+        "exampleVi": "Vai trò của tôi là làm cầu nối giữa Nhật Bản và Việt Nam.",
+        "similar": [
+          {
+            "jp": "架[か]け橋[はし]",
+            "note": "cây cầu nối, văn vẻ hơn: 架け橋になる"
+          },
+          {
+            "jp": "仲介[ちゅうかい]",
+            "note": "làm trung gian, sắc thái giao dịch"
+          }
+        ]
+      },
+      {
+        "id": "B01-V22",
+        "word": "仕様",
+        "reading": "しよう",
+        "type": "名詞",
+        "meaning": "đặc tả (spec)",
+        "example": "仕様[しよう]について確認[かくにん]したい点[てん]があります。",
+        "exampleVi": "Tôi có điểm muốn xác nhận về đặc tả.",
+        "similar": [
+          {
+            "jp": "スペック",
+            "note": "khẩu ngữ; cũng dùng cho cấu hình máy"
+          },
+          {
+            "jp": "要件[ようけん]",
+            "note": "KHÔNG đồng nghĩa: 要件 là cần đạt điều gì, 仕様 là hệ thống cụ thể sẽ làm thế nào"
+          }
+        ]
+      },
+      {
+        "id": "B01-V23",
+        "word": "要件",
+        "reading": "ようけん",
+        "type": "名詞",
+        "meaning": "yêu cầu (requirement)",
+        "example": "お客様[きゃくさま]の要件[ようけん]を整理[せいり]します。",
+        "exampleVi": "Tôi sắp xếp lại các yêu cầu của khách hàng.",
+        "similar": [
+          {
+            "jp": "要求[ようきゅう]",
+            "note": "mong muốn thô từ khách, trước khi được phân tích thành 要件"
+          },
+          {
+            "jp": "要望[ようぼう]",
+            "note": "nguyện vọng, mềm hơn, chưa chắc phải đáp ứng"
+          },
+          {
+            "jp": "ニーズ",
+            "note": "nhu cầu nói chung"
+          }
+        ]
+      },
+      {
+        "id": "B01-V24",
+        "word": "進捗",
+        "reading": "しんちょく",
+        "type": "名詞",
+        "meaning": "tiến độ",
+        "example": "毎週[まいしゅう]、進捗[しんちょく]をご報告[ほうこく]いたします。",
+        "exampleVi": "Hằng tuần tôi sẽ báo cáo tiến độ.",
+        "similar": [
+          {
+            "jp": "進[すす]み具合[ぐあい]",
+            "note": "mức độ tiến triển, khẩu ngữ"
+          },
+          {
+            "jp": "状況[じょうきょう]",
+            "note": "tình hình nói chung: 進捗状況"
+          },
+          {
+            "jp": "ステータス",
+            "note": "trạng thái của ticket, công việc"
+          }
+        ]
+      },
+      {
+        "id": "B01-V25",
+        "word": "品質",
+        "reading": "ひんしつ",
+        "type": "名詞",
+        "meaning": "chất lượng",
+        "example": "品質[ひんしつ]を確保[かくほ]するため、レビューを行[おこな]います。",
+        "exampleVi": "Để đảm bảo chất lượng, chúng tôi tiến hành review.",
+        "similar": [
+          {
+            "jp": "クオリティ",
+            "note": "khẩu ngữ, sắc thái cảm nhận"
+          },
+          {
+            "jp": "質[しつ]",
+            "note": "chất lượng nói chung, đối lập với 量 (số lượng)"
+          }
+        ]
+      },
+      {
+        "id": "B01-V26",
+        "word": "工数",
+        "reading": "こうすう",
+        "type": "名詞",
+        "meaning": "công số (lượng công việc tính theo người-ngày, người-tháng)",
+        "example": "この機能[きのう]の開発[かいはつ]には10人日[にんにち]の工数[こうすう]がかかります。",
+        "exampleVi": "Phát triển chức năng này tốn 10 người-ngày công.",
+        "similar": [
+          {
+            "jp": "人月[にんげつ]",
+            "note": "đơn vị công số: một người làm một tháng"
+          },
+          {
+            "jp": "人日[にんにち]",
+            "note": "đơn vị công số: một người làm một ngày"
+          },
+          {
+            "jp": "作業量[さぎょうりょう]",
+            "note": "khối lượng công việc, cách nói thường"
+          }
+        ]
+      },
+      {
+        "id": "B01-V27",
+        "word": "稼働",
+        "reading": "かどう",
+        "type": "名詞・する動詞",
+        "meaning": "thời gian làm việc thực tế; (hệ thống) vận hành",
+        "example": "今月[こんげつ]の稼働[かどう]時間[じかん]は160時間[じかん]でした。",
+        "exampleVi": "Thời gian làm việc tháng này là 160 giờ.",
+        "similar": [
+          {
+            "jp": "作業時間[さぎょうじかん]",
+            "note": "thời gian làm việc, cách nói thường"
+          },
+          {
+            "jp": "運用[うんよう]",
+            "note": "vận hành hệ thống sau khi release; khác nghĩa “giờ làm” của 稼働"
+          }
+        ]
+      },
+      {
+        "id": "B01-V28",
+        "word": "契約",
+        "reading": "けいやく",
+        "type": "名詞・する動詞",
+        "meaning": "hợp đồng",
+        "example": "契約[けいやく]の内容[ないよう]を確認[かくにん]させてください。",
+        "exampleVi": "Xin cho tôi xác nhận nội dung hợp đồng.",
+        "similar": [
+          {
+            "jp": "合意[ごうい]",
+            "note": "sự đồng thuận, chưa chắc thành văn bản"
+          },
+          {
+            "jp": "取[と]り決[き]め",
+            "note": "điều đã thỏa thuận với nhau"
+          }
+        ]
+      },
+      {
+        "id": "B01-V29",
+        "word": "範囲",
+        "reading": "はんい",
+        "type": "名詞",
+        "meaning": "phạm vi",
+        "example": "作業[さぎょう]範囲[はんい]を明確[めいかく]にしておきましょう。",
+        "exampleVi": "Chúng ta hãy làm rõ phạm vi công việc trước.",
+        "similar": [
+          {
+            "jp": "スコープ",
+            "note": "phạm vi dự án, thuật ngữ quản lý dự án"
+          },
+          {
+            "jp": "対象[たいしょう]",
+            "note": "đối tượng nằm trong phạm vi: 対象外 là ngoài phạm vi"
+          }
+        ]
+      },
+      {
+        "id": "B01-V30",
+        "word": "打ち合わせ",
+        "reading": "うちあわせ",
+        "type": "名詞・する動詞",
+        "meaning": "buổi họp trao đổi",
+        "example": "明日[あす]の打[う]ち合[あ]わせは10時[じ]からです。",
+        "exampleVi": "Buổi họp ngày mai bắt đầu từ 10 giờ.",
+        "similar": [
+          {
+            "jp": "会議[かいぎ]",
+            "note": "cuộc họp chính thức, quy mô hơn"
+          },
+          {
+            "jp": "ミーティング",
+            "note": "như 打ち合わせ, viết tắt MTG"
+          },
+          {
+            "jp": "商談[しょうだん]",
+            "note": "buổi bàn chuyện kinh doanh, bán hàng"
+          }
+        ]
+      },
+      {
+        "id": "B01-V31",
+        "word": "キックオフ",
+        "reading": "キックオフ",
+        "type": "名詞",
+        "meaning": "buổi họp khởi động dự án",
+        "example": "来週[らいしゅう]、プロジェクトのキックオフを行[おこな]います。",
+        "exampleVi": "Tuần sau chúng ta tổ chức kickoff dự án.",
+        "similar": [
+          {
+            "jp": "キックオフミーティング",
+            "note": "cách gọi đầy đủ"
+          },
+          {
+            "jp": "顔合[かおあ]わせ",
+            "note": "buổi gặp mặt làm quen, nhẹ hơn kickoff"
+          }
+        ]
+      },
+      {
+        "id": "B01-V32",
+        "word": "定例会",
+        "reading": "ていれいかい",
+        "type": "名詞",
+        "meaning": "họp định kỳ",
+        "example": "定例会[ていれいかい]は毎週[まいしゅう]火曜日[かようび]に行[おこな]います。",
+        "exampleVi": "Họp định kỳ diễn ra vào thứ Ba hằng tuần.",
+        "similar": [
+          {
+            "jp": "定例[ていれい]ミーティング",
+            "note": "nghĩa như nhau; khi nói hay rút gọn thành 定例"
+          },
+          {
+            "jp": "進捗会議[しんちょくかいぎ]",
+            "note": "họp báo cáo tiến độ"
+          },
+          {
+            "jp": "週次[しゅうじ]ミーティング",
+            "note": "họp hằng tuần"
+          }
+        ]
+      },
+      {
+        "id": "B01-V33",
+        "word": "認識",
+        "reading": "にんしき",
+        "type": "名詞・する動詞",
+        "meaning": "nhận thức, cách hiểu",
+        "example": "認識[にんしき]にずれがないか確認[かくにん]しましょう。",
+        "exampleVi": "Hãy kiểm tra xem cách hiểu của chúng ta có lệch nhau không.",
+        "similar": [
+          {
+            "jp": "理解[りかい]",
+            "note": "sự hiểu; 〜という理解です"
+          },
+          {
+            "jp": "把握[はあく]",
+            "note": "nắm được tình hình: 状況を把握しております"
+          }
+        ]
+      },
+      {
+        "id": "B01-V34",
+        "word": "共有",
+        "reading": "きょうゆう",
+        "type": "名詞・する動詞",
+        "meaning": "chia sẻ (thông tin)",
+        "example": "会議[かいぎ]の内容[ないよう]をチームに共有[きょうゆう]します。",
+        "exampleVi": "Tôi sẽ chia sẻ nội dung cuộc họp cho đội.",
+        "similar": [
+          {
+            "jp": "展開[てんかい]",
+            "note": "phổ biến thông tin cho nhiều người: チームに展開します"
+          },
+          {
+            "jp": "連携[れんけい]",
+            "note": "báo cho bên liên quan để phối hợp: 開発チームに連携します"
+          },
+          {
+            "jp": "シェア",
+            "note": "khẩu ngữ"
+          }
+        ]
+      },
+      {
+        "id": "B01-V35",
+        "word": "確認",
+        "reading": "かくにん",
+        "type": "名詞・する動詞",
+        "meaning": "xác nhận, kiểm tra",
+        "example": "内容[ないよう]を確認[かくにん]のうえ、ご返信[へんしん]いたします。",
+        "exampleVi": "Tôi sẽ kiểm tra nội dung rồi trả lời.",
+        "similar": [
+          {
+            "jp": "チェック",
+            "note": "kiểm tra, khẩu ngữ"
+          },
+          {
+            "jp": "検証[けんしょう]",
+            "note": "kiểm chứng bằng cách thử thực tế"
+          },
+          {
+            "jp": "確[たし]かめる",
+            "note": "kiểm tra cho chắc, từ thuần Nhật"
+          }
+        ]
+      },
+      {
+        "id": "B01-V36",
+        "word": "調整",
+        "reading": "ちょうせい",
+        "type": "名詞・する動詞",
+        "meaning": "điều chỉnh, sắp xếp",
+        "example": "日程[にってい]を調整[ちょうせい]させていただけますでしょうか。",
+        "exampleVi": "Cho phép tôi điều chỉnh lịch được không ạ?",
+        "similar": [
+          {
+            "jp": "すり合[あ]わせ",
+            "note": "khớp ý kiến, nhận thức giữa các bên"
+          },
+          {
+            "jp": "リスケ",
+            "note": "dời lịch (reschedule), khẩu ngữ"
+          },
+          {
+            "jp": "日程調整[にっていちょうせい]",
+            "note": "sắp xếp lịch"
+          }
+        ]
+      },
+      {
+        "id": "B01-V37",
+        "word": "対応",
+        "reading": "たいおう",
+        "type": "名詞・する動詞",
+        "meaning": "xử lý, đáp ứng",
+        "example": "ご指摘[してき]の件[けん]は本日中[ほんじつちゅう]に対応[たいおう]いたします。",
+        "exampleVi": "Việc anh chị chỉ ra tôi sẽ xử lý trong hôm nay.",
+        "note": "Từ dùng nhiều nhất trong công việc: 対応する, 対応済み, 対応中, 対応可能.",
+        "similar": [
+          {
+            "jp": "対処[たいしょ]",
+            "note": "xử lý một vấn đề, sự cố cụ thể"
+          },
+          {
+            "jp": "処理[しょり]",
+            "note": "xử lý theo thủ tục; hoặc xử lý của chương trình"
+          },
+          {
+            "jp": "応対[おうたい]",
+            "note": "tiếp đón, trả lời người (điện thoại, khách tới)"
+          }
+        ]
+      },
+      {
+        "id": "B01-V38",
+        "word": "連絡",
+        "reading": "れんらく",
+        "type": "名詞・する動詞",
+        "meaning": "liên lạc",
+        "example": "何[なに]かございましたら、いつでもご連絡[れんらく]ください。",
+        "exampleVi": "Nếu có gì xin cứ liên lạc bất cứ lúc nào.",
+        "similar": [
+          {
+            "jp": "報告[ほうこく]",
+            "note": "báo cáo kết quả, tình hình cho người có trách nhiệm"
+          },
+          {
+            "jp": "通知[つうち]",
+            "note": "thông báo một chiều, thường do hệ thống gửi"
+          },
+          {
+            "jp": "一報[いっぽう]",
+            "note": "báo một tiếng: ご一報ください"
+          }
+        ]
+      },
+      {
+        "id": "B01-V39",
+        "word": "所属",
+        "reading": "しょぞく",
+        "type": "名詞・する動詞",
+        "meaning": "trực thuộc",
+        "example": "私[わたくし]は開発部[かいはつぶ]に所属[しょぞく]しております。",
+        "exampleVi": "Tôi thuộc phòng phát triển.",
+        "similar": [
+          {
+            "jp": "在籍[ざいせき]",
+            "note": "có tên trong biên chế của công ty, trường"
+          }
+        ]
+      },
+      {
+        "id": "B01-V40",
+        "word": "経験",
+        "reading": "けいけん",
+        "type": "名詞・する動詞",
+        "meaning": "kinh nghiệm",
+        "example": "Webシステムの開発[かいはつ]経験[けいけん]が3年[ねん]あります。",
+        "exampleVi": "Tôi có 3 năm kinh nghiệm phát triển hệ thống web.",
+        "similar": [
+          {
+            "jp": "実績[じっせき]",
+            "note": "thành tích, kết quả đã làm được trên thực tế"
+          },
+          {
+            "jp": "実務経験[じつむけいけん]",
+            "note": "kinh nghiệm làm việc thực tế"
+          }
+        ]
+      },
+      {
+        "id": "B01-V41",
+        "word": "弊社",
+        "reading": "へいしゃ",
+        "type": "名詞",
+        "meaning": "công ty chúng tôi (khiêm nhường)",
+        "example": "弊社[へいしゃ]の体制[たいせい]をご紹介[しょうかい]します。",
+        "exampleVi": "Tôi xin giới thiệu thể chế của công ty chúng tôi.",
+        "similar": [
+          {
+            "jp": "当社[とうしゃ]",
+            "note": "công ty chúng tôi, trung tính; dùng trong nội bộ và tài liệu"
+          },
+          {
+            "jp": "私[わたくし]ども",
+            "note": "chúng tôi, khiêm nhường, dùng khi nói"
+          }
+        ]
+      },
+      {
+        "id": "B01-V42",
+        "word": "御社",
+        "reading": "おんしゃ",
+        "type": "名詞",
+        "meaning": "quý công ty (khi nói)",
+        "example": "御社[おんしゃ]のご要望[ようぼう]に合[あ]わせて対応[たいおう]いたします。",
+        "exampleVi": "Chúng tôi sẽ đáp ứng theo nguyện vọng của quý công ty.",
+        "note": "Khi nói dùng 御社, khi viết mail và tài liệu dùng 貴社 (きしゃ).",
+        "similar": [
+          {
+            "jp": "貴社[きしゃ]",
+            "note": "dùng trong mail và văn bản; 御社 dùng khi nói"
+          }
+        ]
+      },
+      {
+        "id": "B01-V43",
+        "word": "常駐",
+        "reading": "じょうちゅう",
+        "type": "名詞・する動詞",
+        "meaning": "làm việc thường trú tại chỗ khách (onsite)",
+        "example": "来月[らいげつ]から御社[おんしゃ]に常駐[じょうちゅう]する予定[よてい]です。",
+        "exampleVi": "Từ tháng sau tôi dự kiến làm việc thường trú tại quý công ty.",
+        "similar": [
+          {
+            "jp": "オンサイト",
+            "note": "làm tại chỗ khách, đối lập với オフショア và リモート"
+          },
+          {
+            "jp": "出向[しゅっこう]",
+            "note": "biệt phái sang công ty khác trong thời gian dài"
+          }
+        ]
+      },
+      {
+        "id": "B01-V44",
+        "word": "通訳",
+        "reading": "つうやく",
+        "type": "名詞・する動詞",
+        "meaning": "thông dịch (nói)",
+        "example": "会議[かいぎ]では私[わたくし]が通訳[つうやく]を担当[たんとう]します。",
+        "exampleVi": "Trong cuộc họp tôi phụ trách thông dịch.",
+        "similar": [
+          {
+            "jp": "逐次通訳[ちくじつうやく]",
+            "note": "dịch đuổi: người nói dừng rồi mới dịch; hình thức BrSE hay làm"
+          },
+          {
+            "jp": "同時通訳[どうじつうやく]",
+            "note": "dịch song song"
+          }
+        ]
+      },
+      {
+        "id": "B01-V45",
+        "word": "翻訳",
+        "reading": "ほんやく",
+        "type": "名詞・する動詞",
+        "meaning": "biên dịch (viết)",
+        "example": "設計書[せっけいしょ]をベトナム語[ご]に翻訳[ほんやく]します。",
+        "exampleVi": "Tôi dịch tài liệu thiết kế sang tiếng Việt.",
+        "similar": [
+          {
+            "jp": "和訳[わやく]",
+            "note": "dịch sang tiếng Nhật"
+          },
+          {
+            "jp": "訳[やく]す",
+            "note": "dịch, dạng động từ ngắn"
+          }
+        ]
+      },
+      {
+        "id": "B01-V46",
+        "word": "時差",
+        "reading": "じさ",
+        "type": "名詞",
+        "meaning": "chênh lệch múi giờ",
+        "example": "日本[にほん]とベトナムの時差[じさ]は2時間[じかん]です。",
+        "exampleVi": "Chênh lệch múi giờ giữa Nhật và Việt Nam là 2 tiếng."
+      },
+      {
+        "id": "B01-V47",
+        "word": "今後",
+        "reading": "こんご",
+        "type": "名詞・副詞",
+        "meaning": "từ nay về sau",
+        "example": "今後[こんご]の進[すす]め方[かた]についてご相談[そうだん]させてください。",
+        "exampleVi": "Xin cho tôi trao đổi về cách triển khai sắp tới.",
+        "similar": [
+          {
+            "jp": "これから",
+            "note": "khẩu ngữ"
+          },
+          {
+            "jp": "以降[いこう]",
+            "note": "từ một mốc trở đi: 来週以降"
+          },
+          {
+            "jp": "今後[こんご]とも",
+            "note": "từ nay vẫn tiếp tục: 今後ともよろしくお願いいたします"
+          }
+        ]
+      },
+      {
+        "id": "B01-V48",
+        "word": "不明点",
+        "reading": "ふめいてん",
+        "type": "名詞",
+        "meaning": "điểm chưa rõ",
+        "example": "不明点[ふめいてん]がございましたら、お知[し]らせください。",
+        "exampleVi": "Nếu có điểm nào chưa rõ, xin hãy cho tôi biết.",
+        "similar": [
+          {
+            "jp": "疑問点[ぎもんてん]",
+            "note": "điểm thắc mắc"
+          },
+          {
+            "jp": "ご不明[ふめい]な点[てん]",
+            "note": "dạng lịch sự khi nói về điểm chưa rõ của khách"
+          },
+          {
+            "jp": "懸念点[けねんてん]",
+            "note": "KHÔNG đồng nghĩa: điểm lo ngại, rủi ro tiềm ẩn"
+          }
+        ]
+      }
     ],
     "grammar": [
       {
@@ -143,10 +1064,33 @@
         "pattern": "〜と申[もう]します／〜を担当[たんとう]しております",
         "meaning": "Tôi tên là… / Tôi đang phụ trách…",
         "usage": "申す là khiêm nhường ngữ của 言う, おる là khiêm nhường ngữ của いる. Dùng khi nói về bản thân hoặc người cùng công ty trước mặt khách. Không gắn さん vào tên mình và tên đồng nghiệp khi nói với khách.",
+        "similar": [
+          {
+            "jp": "〜です／〜といいます",
+            "note": "lịch sự thông thường; dùng với đồng nghiệp, chưa đủ trang trọng cho lần đầu gặp khách"
+          },
+          {
+            "jp": "〜を担当[たんとう]いたします",
+            "note": "“sẽ phụ trách” từ nay; còn 〜しております là “đang phụ trách”"
+          },
+          {
+            "jp": "〜を務[つと]めます",
+            "note": "đảm nhiệm một vai trò: PM, 窓口, 司会"
+          }
+        ],
         "examples": [
-          { "jp": "VNテックのミンと申[もう]します。", "vi": "Tôi là Minh của công ty VN Tech." },
-          { "jp": "本[ほん]プロジェクトでブリッジSEを担当[たんとう]しております。", "vi": "Tôi đang phụ trách vai trò BrSE trong dự án này." },
-          { "jp": "PMのフォンは、ただいま別[べつ]の会議[かいぎ]に出[で]ております。", "vi": "PM Phong hiện đang dự một cuộc họp khác." }
+          {
+            "jp": "VNテックのミンと申[もう]します。",
+            "vi": "Tôi là Minh của công ty VN Tech."
+          },
+          {
+            "jp": "本[ほん]プロジェクトでブリッジSEを担当[たんとう]しております。",
+            "vi": "Tôi đang phụ trách vai trò BrSE trong dự án này."
+          },
+          {
+            "jp": "PMのフォンは、ただいま別[べつ]の会議[かいぎ]に出[で]ております。",
+            "vi": "PM Phong hiện đang dự một cuộc họp khác."
+          }
         ]
       },
       {
@@ -154,10 +1098,33 @@
         "pattern": "お／ご〜いたします",
         "meaning": "Tôi xin (làm việc gì đó cho đối phương)",
         "usage": "Khiêm nhường ngữ cho hành động của mình hướng tới đối phương. お + động từ thuần Nhật bỏ ます (お送りいたします); ご + danh từ gốc Hán (ご説明いたします). Không dùng cho hành động của khách.",
+        "similar": [
+          {
+            "jp": "お／ご〜します",
+            "note": "khiêm nhường nhẹ hơn, dùng hằng ngày với khách đã quen"
+          },
+          {
+            "jp": "お／ご〜申[もう]し上[あ]げます",
+            "note": "trang trọng hơn; hay dùng trong mail, lời cảm ơn và xin lỗi: お礼申し上げます"
+          },
+          {
+            "jp": "〜させていただきます",
+            "note": "dùng khi hành động cần sự cho phép của đối phương"
+          }
+        ],
         "examples": [
-          { "jp": "弊社[へいしゃ]の体制[たいせい]についてご説明[せつめい]いたします。", "vi": "Tôi xin giải thích về thể chế của công ty chúng tôi." },
-          { "jp": "会議[かいぎ]の後[あと]、資料[しりょう]をお送[おく]りいたします。", "vi": "Sau cuộc họp tôi sẽ gửi tài liệu." },
-          { "jp": "確認[かくにん]して、後[のち]ほどご連絡[れんらく]いたします。", "vi": "Tôi sẽ kiểm tra rồi liên lạc lại sau." }
+          {
+            "jp": "弊社[へいしゃ]の体制[たいせい]についてご説明[せつめい]いたします。",
+            "vi": "Tôi xin giải thích về thể chế của công ty chúng tôi."
+          },
+          {
+            "jp": "会議[かいぎ]の後[あと]、資料[しりょう]をお送[おく]りいたします。",
+            "vi": "Sau cuộc họp tôi sẽ gửi tài liệu."
+          },
+          {
+            "jp": "確認[かくにん]して、後[のち]ほどご連絡[れんらく]いたします。",
+            "vi": "Tôi sẽ kiểm tra rồi liên lạc lại sau."
+          }
         ]
       },
       {
@@ -165,10 +1132,33 @@
         "pattern": "〜（さ）せていただきます",
         "meaning": "Tôi xin phép được…",
         "usage": "Dùng khi hành động của mình cần sự cho phép hoặc nhờ ơn huệ của đối phương: bắt đầu họp, đảm nhận vai trò, xin đổi lịch. Không lạm dụng cho mọi động từ; với hành động đơn thuần của mình thì お／ご〜いたします tự nhiên hơn.",
+        "similar": [
+          {
+            "jp": "お／ご〜いたします",
+            "note": "tự nhiên hơn khi hành động của mình không cần xin phép: ご説明いたします"
+          },
+          {
+            "jp": "〜させてください",
+            "note": "xin phép trực tiếp và ngắn gọn: 確認させてください"
+          },
+          {
+            "jp": "〜させていただけますでしょうか",
+            "note": "dạng hỏi xin phép, lịch sự nhất"
+          }
+        ],
         "examples": [
-          { "jp": "それでは、キックオフを始[はじ]めさせていただきます。", "vi": "Vậy tôi xin phép bắt đầu buổi kickoff." },
-          { "jp": "ブリッジSEを担当[たんとう]させていただきます。", "vi": "Tôi xin được đảm nhận vai trò BrSE." },
-          { "jp": "一点[いってん]確認[かくにん]させていただけますでしょうか。", "vi": "Cho phép tôi xác nhận một điểm được không ạ?" }
+          {
+            "jp": "それでは、キックオフを始[はじ]めさせていただきます。",
+            "vi": "Vậy tôi xin phép bắt đầu buổi kickoff."
+          },
+          {
+            "jp": "ブリッジSEを担当[たんとう]させていただきます。",
+            "vi": "Tôi xin được đảm nhận vai trò BrSE."
+          },
+          {
+            "jp": "一点[いってん]確認[かくにん]させていただけますでしょうか。",
+            "vi": "Cho phép tôi xác nhận một điểm được không ạ?"
+          }
         ]
       },
       {
@@ -176,10 +1166,41 @@
         "pattern": "〜ていただけますでしょうか／〜ていただければと存[ぞん]じます",
         "meaning": "Anh/chị có thể… giúp được không ạ? / Rất mong anh/chị…",
         "usage": "Cách nhờ vả lịch sự chuẩn với khách. Thường đi sau クッション言葉 như 恐れ入りますが, お手数ですが. 〜ていただければと存じます mềm hơn, hay dùng khi đề nghị một quy tắc làm việc.",
+        "similar": [
+          {
+            "jp": "〜ていただけますか",
+            "note": "lịch sự vừa phải, hợp với chat hằng ngày"
+          },
+          {
+            "jp": "〜ていただけませんでしょうか",
+            "note": "mềm hơn nữa nhờ dạng phủ định; dùng khi nhờ việc khó"
+          },
+          {
+            "jp": "〜をお願[ねが]いいたします",
+            "note": "nhờ bằng danh từ: ご確認をお願いいたします"
+          },
+          {
+            "jp": "〜ていただけますと幸[さいわ]いです",
+            "note": "cách nhờ nhẹ nhàng, dùng trong mail"
+          },
+          {
+            "jp": "〜てください",
+            "note": "là mệnh lệnh lịch sự; tránh dùng khi nhờ khách"
+          }
+        ],
         "examples": [
-          { "jp": "恐[おそ]れ入[い]りますが、ご連絡[れんらく]は私[わたくし]を窓口[まどぐち]としていただけますでしょうか。", "vi": "Xin lỗi làm phiền, anh chị có thể liên lạc qua tôi làm đầu mối được không ạ?" },
-          { "jp": "緊急[きんきゅう]の場合[ばあい]は、お電話[でんわ]をいただければと存[ぞん]じます。", "vi": "Trường hợp khẩn cấp, rất mong anh chị gọi điện cho tôi." },
-          { "jp": "お手数[てすう]ですが、資料[しりょう]をご確認[かくにん]いただけますでしょうか。", "vi": "Phiền anh chị xem giúp tài liệu được không ạ?" }
+          {
+            "jp": "恐[おそ]れ入[い]りますが、ご連絡[れんらく]は私[わたくし]を窓口[まどぐち]としていただけますでしょうか。",
+            "vi": "Xin lỗi làm phiền, anh chị có thể liên lạc qua tôi làm đầu mối được không ạ?"
+          },
+          {
+            "jp": "緊急[きんきゅう]の場合[ばあい]は、お電話[でんわ]をいただければと存[ぞん]じます。",
+            "vi": "Trường hợp khẩn cấp, rất mong anh chị gọi điện cho tôi."
+          },
+          {
+            "jp": "お手数[てすう]ですが、資料[しりょう]をご確認[かくにん]いただけますでしょうか。",
+            "vi": "Phiền anh chị xem giúp tài liệu được không ạ?"
+          }
         ]
       },
       {
@@ -187,10 +1208,33 @@
         "pattern": "〜となっております／〜となります",
         "meaning": "(Hiện đang) là… / sẽ là…",
         "usage": "Cách nói lịch sự khi trình bày một sự sắp xếp, quy định, cấu trúc đã được quyết định: thể chế, lịch, giờ hỗ trợ. Trung tính hơn 〜です vì nhấn vào trạng thái đã định chứ không phải ý kiến cá nhân.",
+        "similar": [
+          {
+            "jp": "〜でございます",
+            "note": "dạng trang trọng của 〜です, nêu sự việc đơn thuần"
+          },
+          {
+            "jp": "〜としております",
+            "note": "nhấn mạnh phía mình đã quy định như vậy: 対応時間は10時から19時までとしております"
+          },
+          {
+            "jp": "〜になります",
+            "note": "khẩu ngữ; không dùng thay 〜です khi không có sự thay đổi nào (lỗi hay gặp: こちらが資料になります)"
+          }
+        ],
         "examples": [
-          { "jp": "弊社[へいしゃ]は計[けい]6名[めい]体制[たいせい]となっております。", "vi": "Phía công ty chúng tôi có cơ cấu tổng cộng 6 người." },
-          { "jp": "対応[たいおう]時間[じかん]は日本[にほん]時間[じかん]の10時[じ]から19時[じ]までとなっております。", "vi": "Giờ hỗ trợ là từ 10 giờ đến 19 giờ theo giờ Nhật." },
-          { "jp": "次回[じかい]の定例会[ていれいかい]は来週[らいしゅう]火曜日[かようび]となります。", "vi": "Buổi họp định kỳ tiếp theo sẽ là thứ Ba tuần sau." }
+          {
+            "jp": "弊社[へいしゃ]は計[けい]6名[めい]体制[たいせい]となっております。",
+            "vi": "Phía công ty chúng tôi có cơ cấu tổng cộng 6 người."
+          },
+          {
+            "jp": "対応[たいおう]時間[じかん]は日本[にほん]時間[じかん]の10時[じ]から19時[じ]までとなっております。",
+            "vi": "Giờ hỗ trợ là từ 10 giờ đến 19 giờ theo giờ Nhật."
+          },
+          {
+            "jp": "次回[じかい]の定例会[ていれいかい]は来週[らいしゅう]火曜日[かようび]となります。",
+            "vi": "Buổi họp định kỳ tiếp theo sẽ là thứ Ba tuần sau."
+          }
         ]
       },
       {
@@ -198,34 +1242,167 @@
         "pattern": "〜でよろしいでしょうか／〜という理解[りかい]でよろしいでしょうか",
         "meaning": "…như vậy được không ạ? / Tôi hiểu là… như vậy có đúng không ạ?",
         "usage": "Dùng để xác nhận lại nội dung trước khi hành động. BrSE nên nói lại bằng lời của mình rồi kết bằng mẫu này để tránh lệch nhận thức.",
+        "similar": [
+          {
+            "jp": "〜という認識[にんしき]で合[あ]っていますでしょうか",
+            "note": "xác nhận cách hiểu của mình có khớp không"
+          },
+          {
+            "jp": "〜で問題[もんだい]ございませんでしょうか",
+            "note": "hỏi xem làm như vậy có vấn đề gì không"
+          },
+          {
+            "jp": "〜ということでしょうか",
+            "note": "hỏi lại ý đối phương: “ý anh chị là… phải không ạ?”"
+          },
+          {
+            "jp": "〜で大丈夫[だいじょうぶ]でしょうか",
+            "note": "khẩu ngữ, dùng với khách đã quen"
+          }
+        ],
         "examples": [
-          { "jp": "定例会[ていれいかい]は毎週[まいしゅう]火曜日[かようび]の15時[じ]でよろしいでしょうか。", "vi": "Họp định kỳ vào 15 giờ thứ Ba hằng tuần được không ạ?" },
-          { "jp": "窓口[まどぐち]は田中[たなか]様[さま]という理解[りかい]でよろしいでしょうか。", "vi": "Tôi hiểu đầu mối là anh Tanaka, như vậy có đúng không ạ?" }
+          {
+            "jp": "定例会[ていれいかい]は毎週[まいしゅう]火曜日[かようび]の15時[じ]でよろしいでしょうか。",
+            "vi": "Họp định kỳ vào 15 giờ thứ Ba hằng tuần được không ạ?"
+          },
+          {
+            "jp": "窓口[まどぐち]は田中[たなか]様[さま]という理解[りかい]でよろしいでしょうか。",
+            "vi": "Tôi hiểu đầu mối là anh Tanaka, như vậy có đúng không ạ?"
+          }
         ]
       }
     ],
     "phrases": [
-      { "id": "B01-P01", "group": "自己紹介 — Tự giới thiệu", "jp": "はじめまして。VNテックのミンと申[もう]します。", "vi": "Xin chào, tôi là Minh của VN Tech." },
-      { "id": "B01-P02", "group": "自己紹介 — Tự giới thiệu", "jp": "本[ほん]プロジェクトでブリッジSEを担当[たんとう]させていただきます。", "vi": "Tôi xin được đảm nhận vai trò BrSE trong dự án này." },
-      { "id": "B01-P03", "group": "自己紹介 — Tự giới thiệu", "jp": "これまで3年間[ねんかん]、Webシステムの開発[かいはつ]に携[たずさ]わってまいりました。", "vi": "Đến nay tôi đã tham gia phát triển hệ thống web được 3 năm.", "note": "〜に携わる: tham gia vào (trang trọng hơn 〜をする)." },
-      { "id": "B01-P04", "group": "自己紹介 — Tự giới thiệu", "jp": "御社[おんしゃ]と開発[かいはつ]チームの橋渡[はしわた]し役[やく]を務[つと]めます。", "vi": "Tôi sẽ làm cầu nối giữa quý công ty và đội phát triển." },
-      { "id": "B01-P05", "group": "自己紹介 — Tự giới thiệu", "jp": "至[いた]らない点[てん]もあるかと存[ぞん]じますが、精一杯[せいいっぱい]努[つと]めますので、どうぞよろしくお願[ねが]いいたします。", "vi": "Có thể còn nhiều thiếu sót nhưng tôi sẽ cố gắng hết sức, rất mong được giúp đỡ.", "note": "Câu khiêm tốn chuẩn khi kết thúc lời tự giới thiệu." },
-      { "id": "B01-P06", "group": "キックオフの進行 — Điều hành buổi kickoff", "jp": "本日[ほんじつ]はお忙[いそが]しいところ、お時間[じかん]をいただきありがとうございます。", "vi": "Cảm ơn anh chị hôm nay đã dành thời gian dù bận rộn." },
-      { "id": "B01-P07", "group": "キックオフの進行 — Điều hành buổi kickoff", "jp": "それでは、始[はじ]めさせていただきます。", "vi": "Vậy tôi xin phép bắt đầu." },
-      { "id": "B01-P08", "group": "キックオフの進行 — Điều hành buổi kickoff", "jp": "本日[ほんじつ]のアジェンダは以下[いか]の3点[てん]です。", "vi": "Chương trình hôm nay gồm 3 điểm sau." },
-      { "id": "B01-P09", "group": "キックオフの進行 — Điều hành buổi kickoff", "jp": "以上[いじょう]で弊社[へいしゃ]からの説明[せつめい]は終[お]わりです。ご質問[しつもん]はございますか。", "vi": "Phần giải thích từ phía chúng tôi xin hết. Anh chị có câu hỏi nào không ạ?" },
-      { "id": "B01-P10", "group": "キックオフの進行 — Điều hành buổi kickoff", "jp": "本日[ほんじつ]はありがとうございました。引[ひ]き続[つづ]きよろしくお願[ねが]いいたします。", "vi": "Cảm ơn anh chị hôm nay. Mong tiếp tục nhận được sự hợp tác." },
-      { "id": "B01-P11", "group": "体制と連絡方法 — Thể chế và cách liên lạc", "jp": "弊社[へいしゃ]側[がわ]の体制[たいせい]についてご説明[せつめい]いたします。", "vi": "Tôi xin giải thích về thể chế phía công ty chúng tôi." },
-      { "id": "B01-P12", "group": "体制と連絡方法 — Thể chế và cách liên lạc", "jp": "画面[がめん]の体制図[たいせいず]をご覧[らん]ください。", "vi": "Xin mời xem sơ đồ thể chế trên màn hình." },
-      { "id": "B01-P13", "group": "体制と連絡方法 — Thể chế và cách liên lạc", "jp": "ご連絡[れんらく]は私[わたくし]を窓口[まどぐち]としていただけますでしょうか。", "vi": "Anh chị có thể liên lạc qua tôi làm đầu mối được không ạ?" },
-      { "id": "B01-P14", "group": "体制と連絡方法 — Thể chế và cách liên lạc", "jp": "私[わたくし]が不在[ふざい]の場合[ばあい]は、PMのフォンが対応[たいおう]いたします。", "vi": "Khi tôi vắng mặt, PM Phong sẽ xử lý." },
-      { "id": "B01-P15", "group": "体制と連絡方法 — Thể chế và cách liên lạc", "jp": "日本[にほん]時間[じかん]の10時[じ]から19時[じ]まで対応[たいおう]可能[かのう]です。", "vi": "Chúng tôi có thể hỗ trợ từ 10 giờ đến 19 giờ theo giờ Nhật." },
-      { "id": "B01-P16", "group": "体制と連絡方法 — Thể chế và cách liên lạc", "jp": "月[つき]ごとの工数[こうすう]の範囲内[はんいない]であれば、優先[ゆうせん]順位[じゅんい]を調整[ちょうせい]しながら対応[たいおう]いたします。", "vi": "Nếu trong phạm vi công số hằng tháng, chúng tôi sẽ vừa điều chỉnh thứ tự ưu tiên vừa xử lý." },
-      { "id": "B01-P17", "group": "聞き返し・確認 — Hỏi lại và xác nhận", "jp": "恐[おそ]れ入[い]りますが、もう一度[いちど]おっしゃっていただけますでしょうか。", "vi": "Xin lỗi, anh chị có thể nói lại một lần nữa được không ạ?" },
-      { "id": "B01-P18", "group": "聞き返し・確認 — Hỏi lại và xác nhận", "jp": "念[ねん]のため確認[かくにん]させてください。", "vi": "Để chắc chắn, xin cho tôi xác nhận lại." },
-      { "id": "B01-P19", "group": "聞き返し・確認 — Hỏi lại và xác nhận", "jp": "確認[かくにん]して、後[のち]ほどご連絡[れんらく]いたします。", "vi": "Tôi sẽ kiểm tra rồi liên lạc lại sau.", "note": "Câu cứu nguy khi chưa trả lời được ngay. Không đoán, không hứa bừa." },
-      { "id": "B01-P20", "group": "聞き返し・確認 — Hỏi lại và xác nhận", "jp": "おっしゃるとおりです。", "vi": "Đúng như anh chị nói ạ." },
-      { "id": "B01-P21", "group": "聞き返し・確認 — Hỏi lại và xác nhận", "jp": "承知[しょうち]いたしました。", "vi": "Tôi đã hiểu rồi ạ.", "note": "Với khách không dùng 了解です. Dùng 承知いたしました hoặc かしこまりました." }
+      {
+        "id": "B01-P01",
+        "group": "自己紹介 — Tự giới thiệu",
+        "jp": "はじめまして。VNテックのミンと申[もう]します。",
+        "vi": "Xin chào, tôi là Minh của VN Tech."
+      },
+      {
+        "id": "B01-P02",
+        "group": "自己紹介 — Tự giới thiệu",
+        "jp": "本[ほん]プロジェクトでブリッジSEを担当[たんとう]させていただきます。",
+        "vi": "Tôi xin được đảm nhận vai trò BrSE trong dự án này."
+      },
+      {
+        "id": "B01-P03",
+        "group": "自己紹介 — Tự giới thiệu",
+        "jp": "これまで3年間[ねんかん]、Webシステムの開発[かいはつ]に携[たずさ]わってまいりました。",
+        "vi": "Đến nay tôi đã tham gia phát triển hệ thống web được 3 năm.",
+        "note": "〜に携わる: tham gia vào (trang trọng hơn 〜をする)."
+      },
+      {
+        "id": "B01-P04",
+        "group": "自己紹介 — Tự giới thiệu",
+        "jp": "御社[おんしゃ]と開発[かいはつ]チームの橋渡[はしわた]し役[やく]を務[つと]めます。",
+        "vi": "Tôi sẽ làm cầu nối giữa quý công ty và đội phát triển."
+      },
+      {
+        "id": "B01-P05",
+        "group": "自己紹介 — Tự giới thiệu",
+        "jp": "至[いた]らない点[てん]もあるかと存[ぞん]じますが、精一杯[せいいっぱい]努[つと]めますので、どうぞよろしくお願[ねが]いいたします。",
+        "vi": "Có thể còn nhiều thiếu sót nhưng tôi sẽ cố gắng hết sức, rất mong được giúp đỡ.",
+        "note": "Câu khiêm tốn chuẩn khi kết thúc lời tự giới thiệu."
+      },
+      {
+        "id": "B01-P06",
+        "group": "キックオフの進行 — Điều hành buổi kickoff",
+        "jp": "本日[ほんじつ]はお忙[いそが]しいところ、お時間[じかん]をいただきありがとうございます。",
+        "vi": "Cảm ơn anh chị hôm nay đã dành thời gian dù bận rộn."
+      },
+      {
+        "id": "B01-P07",
+        "group": "キックオフの進行 — Điều hành buổi kickoff",
+        "jp": "それでは、始[はじ]めさせていただきます。",
+        "vi": "Vậy tôi xin phép bắt đầu."
+      },
+      {
+        "id": "B01-P08",
+        "group": "キックオフの進行 — Điều hành buổi kickoff",
+        "jp": "本日[ほんじつ]のアジェンダは以下[いか]の3点[てん]です。",
+        "vi": "Chương trình hôm nay gồm 3 điểm sau."
+      },
+      {
+        "id": "B01-P09",
+        "group": "キックオフの進行 — Điều hành buổi kickoff",
+        "jp": "以上[いじょう]で弊社[へいしゃ]からの説明[せつめい]は終[お]わりです。ご質問[しつもん]はございますか。",
+        "vi": "Phần giải thích từ phía chúng tôi xin hết. Anh chị có câu hỏi nào không ạ?"
+      },
+      {
+        "id": "B01-P10",
+        "group": "キックオフの進行 — Điều hành buổi kickoff",
+        "jp": "本日[ほんじつ]はありがとうございました。引[ひ]き続[つづ]きよろしくお願[ねが]いいたします。",
+        "vi": "Cảm ơn anh chị hôm nay. Mong tiếp tục nhận được sự hợp tác."
+      },
+      {
+        "id": "B01-P11",
+        "group": "体制と連絡方法 — Thể chế và cách liên lạc",
+        "jp": "弊社[へいしゃ]側[がわ]の体制[たいせい]についてご説明[せつめい]いたします。",
+        "vi": "Tôi xin giải thích về thể chế phía công ty chúng tôi."
+      },
+      {
+        "id": "B01-P12",
+        "group": "体制と連絡方法 — Thể chế và cách liên lạc",
+        "jp": "画面[がめん]の体制図[たいせいず]をご覧[らん]ください。",
+        "vi": "Xin mời xem sơ đồ thể chế trên màn hình."
+      },
+      {
+        "id": "B01-P13",
+        "group": "体制と連絡方法 — Thể chế và cách liên lạc",
+        "jp": "ご連絡[れんらく]は私[わたくし]を窓口[まどぐち]としていただけますでしょうか。",
+        "vi": "Anh chị có thể liên lạc qua tôi làm đầu mối được không ạ?"
+      },
+      {
+        "id": "B01-P14",
+        "group": "体制と連絡方法 — Thể chế và cách liên lạc",
+        "jp": "私[わたくし]が不在[ふざい]の場合[ばあい]は、PMのフォンが対応[たいおう]いたします。",
+        "vi": "Khi tôi vắng mặt, PM Phong sẽ xử lý."
+      },
+      {
+        "id": "B01-P15",
+        "group": "体制と連絡方法 — Thể chế và cách liên lạc",
+        "jp": "日本[にほん]時間[じかん]の10時[じ]から19時[じ]まで対応[たいおう]可能[かのう]です。",
+        "vi": "Chúng tôi có thể hỗ trợ từ 10 giờ đến 19 giờ theo giờ Nhật."
+      },
+      {
+        "id": "B01-P16",
+        "group": "体制と連絡方法 — Thể chế và cách liên lạc",
+        "jp": "月[つき]ごとの工数[こうすう]の範囲内[はんいない]であれば、優先[ゆうせん]順位[じゅんい]を調整[ちょうせい]しながら対応[たいおう]いたします。",
+        "vi": "Nếu trong phạm vi công số hằng tháng, chúng tôi sẽ vừa điều chỉnh thứ tự ưu tiên vừa xử lý."
+      },
+      {
+        "id": "B01-P17",
+        "group": "聞き返し・確認 — Hỏi lại và xác nhận",
+        "jp": "恐[おそ]れ入[い]りますが、もう一度[いちど]おっしゃっていただけますでしょうか。",
+        "vi": "Xin lỗi, anh chị có thể nói lại một lần nữa được không ạ?"
+      },
+      {
+        "id": "B01-P18",
+        "group": "聞き返し・確認 — Hỏi lại và xác nhận",
+        "jp": "念[ねん]のため確認[かくにん]させてください。",
+        "vi": "Để chắc chắn, xin cho tôi xác nhận lại."
+      },
+      {
+        "id": "B01-P19",
+        "group": "聞き返し・確認 — Hỏi lại và xác nhận",
+        "jp": "確認[かくにん]して、後[のち]ほどご連絡[れんらく]いたします。",
+        "vi": "Tôi sẽ kiểm tra rồi liên lạc lại sau.",
+        "note": "Câu cứu nguy khi chưa trả lời được ngay. Không đoán, không hứa bừa."
+      },
+      {
+        "id": "B01-P20",
+        "group": "聞き返し・確認 — Hỏi lại và xác nhận",
+        "jp": "おっしゃるとおりです。",
+        "vi": "Đúng như anh chị nói ạ."
+      },
+      {
+        "id": "B01-P21",
+        "group": "聞き返し・確認 — Hỏi lại và xác nhận",
+        "jp": "承知[しょうち]いたしました。",
+        "vi": "Tôi đã hiểu rồi ạ.",
+        "note": "Với khách không dùng 了解です. Dùng 承知いたしました hoặc かしこまりました."
+      }
     ],
     "dialogues": [
       {
@@ -233,23 +1410,79 @@
         "title": "キックオフでの自己紹介",
         "situation": "Buổi kickoff online của dự án làm mới hệ thống quản lý chấm công. Phía khách giới thiệu trước, sau đó PM phía bạn giới thiệu bạn với vai trò BrSE.",
         "roles": [
-          { "key": "S", "name": "佐藤（あおぞら商事・責任者）", "short": "佐藤" },
-          { "key": "T", "name": "田中（あおぞら商事・担当者）", "short": "田中" },
-          { "key": "P", "name": "フォン（VNテック・PM）", "short": "フォン" },
-          { "key": "M", "name": "ミン（VNテック・ブリッジSE）", "short": "ミン" }
+          {
+            "key": "S",
+            "name": "佐藤（あおぞら商事・責任者）",
+            "short": "佐藤"
+          },
+          {
+            "key": "T",
+            "name": "田中（あおぞら商事・担当者）",
+            "short": "田中"
+          },
+          {
+            "key": "P",
+            "name": "フォン（VNテック・PM）",
+            "short": "フォン"
+          },
+          {
+            "key": "M",
+            "name": "ミン（VNテック・ブリッジSE）",
+            "short": "ミン"
+          }
         ],
         "you": "M",
         "lines": [
-          { "role": "S", "jp": "それでは、お時間[じかん]になりましたので、勤怠[きんたい]管理[かんり]システム刷新[さっしん]プロジェクトのキックオフを始[はじ]めさせていただきます。本日[ほんじつ]はお忙[いそが]しいところお集[あつ]まりいただき、ありがとうございます。", "vi": "Đã đến giờ, tôi xin phép bắt đầu buổi kickoff dự án làm mới hệ thống quản lý chấm công. Cảm ơn mọi người hôm nay đã tham dự dù bận rộn." },
-          { "role": "S", "jp": "まず、弊社[へいしゃ]側[がわ]からご紹介[しょうかい]します。情報[じょうほう]システム部[ぶ]の佐藤[さとう]です。本[ほん]プロジェクトの責任者[せきにんしゃ]を務[つと]めます。隣[となり]が担当[たんとう]の田中[たなか]です。", "vi": "Trước tiên xin giới thiệu phía chúng tôi. Tôi là Sato, phòng Hệ thống thông tin, là người chịu trách nhiệm dự án này. Bên cạnh là Tanaka, người phụ trách." },
-          { "role": "T", "jp": "田中[たなか]と申[もう]します。日々[ひび]のやり取[と]りは私[わたし]が窓口[まどぐち]になります。よろしくお願[ねが]いいたします。", "vi": "Tôi là Tanaka. Các trao đổi hằng ngày tôi sẽ là đầu mối. Rất mong được hợp tác." },
-          { "role": "P", "jp": "VNテックのフォンと申[もう]します。プロジェクトマネージャーを担当[たんとう]いたします。続[つづ]いて、ブリッジSEのミンをご紹介[しょうかい]します。", "vi": "Tôi là Phong của VN Tech, phụ trách quản lý dự án. Tiếp theo xin giới thiệu BrSE Minh." },
-          { "role": "M", "jp": "はじめまして。VNテックのミンと申[もう]します。本[ほん]プロジェクトでブリッジSEを担当[たんとう]させていただきます。", "vi": "Xin chào. Tôi là Minh của VN Tech. Tôi xin được đảm nhận vai trò BrSE trong dự án này." },
-          { "role": "M", "jp": "これまで3年間[ねんかん]、Webシステムの開発[かいはつ]に携[たずさ]わってまいりました。御社[おんしゃ]とベトナムの開発[かいはつ]チームの橋渡[はしわた]し役[やく]として、仕様[しよう]の確認[かくにん]や進捗[しんちょく]のご報告[ほうこく]を担当[たんとう]いたします。", "vi": "Đến nay tôi đã tham gia phát triển hệ thống web được 3 năm. Với vai trò cầu nối giữa quý công ty và đội phát triển tại Việt Nam, tôi sẽ phụ trách xác nhận đặc tả và báo cáo tiến độ." },
-          { "role": "M", "jp": "日本語[にほんご]でまだ至[いた]らない点[てん]もあるかと存[ぞん]じますが、精一杯[せいいっぱい]努[つと]めますので、どうぞよろしくお願[ねが]いいたします。", "vi": "Tiếng Nhật của tôi có thể còn thiếu sót, nhưng tôi sẽ cố gắng hết sức, rất mong được giúp đỡ." },
-          { "role": "S", "jp": "こちらこそ、よろしくお願[ねが]いします。ミンさんは日本[にほん]で働[はたら]いた経験[けいけん]はありますか。", "vi": "Chúng tôi cũng mong được hợp tác. Anh Minh đã từng làm việc ở Nhật chưa?" },
-          { "role": "M", "jp": "いいえ、日本[にほん]での勤務[きんむ]経験[けいけん]はございませんが、前[まえ]のプロジェクトでも日本[にほん]のお客様[きゃくさま]を2年[ねん]ほど担当[たんとう]しておりました。", "vi": "Dạ chưa, tôi chưa có kinh nghiệm làm việc tại Nhật, nhưng ở dự án trước tôi cũng đã phụ trách khách hàng Nhật khoảng 2 năm." },
-          { "role": "S", "jp": "そうですか。それは心強[こころづよ]いですね。", "vi": "Vậy à. Thế thì yên tâm rồi." }
+          {
+            "role": "S",
+            "jp": "それでは、お時間[じかん]になりましたので、勤怠[きんたい]管理[かんり]システム刷新[さっしん]プロジェクトのキックオフを始[はじ]めさせていただきます。本日[ほんじつ]はお忙[いそが]しいところお集[あつ]まりいただき、ありがとうございます。",
+            "vi": "Đã đến giờ, tôi xin phép bắt đầu buổi kickoff dự án làm mới hệ thống quản lý chấm công. Cảm ơn mọi người hôm nay đã tham dự dù bận rộn."
+          },
+          {
+            "role": "S",
+            "jp": "まず、弊社[へいしゃ]側[がわ]からご紹介[しょうかい]します。情報[じょうほう]システム部[ぶ]の佐藤[さとう]です。本[ほん]プロジェクトの責任者[せきにんしゃ]を務[つと]めます。隣[となり]が担当[たんとう]の田中[たなか]です。",
+            "vi": "Trước tiên xin giới thiệu phía chúng tôi. Tôi là Sato, phòng Hệ thống thông tin, là người chịu trách nhiệm dự án này. Bên cạnh là Tanaka, người phụ trách."
+          },
+          {
+            "role": "T",
+            "jp": "田中[たなか]と申[もう]します。日々[ひび]のやり取[と]りは私[わたし]が窓口[まどぐち]になります。よろしくお願[ねが]いいたします。",
+            "vi": "Tôi là Tanaka. Các trao đổi hằng ngày tôi sẽ là đầu mối. Rất mong được hợp tác."
+          },
+          {
+            "role": "P",
+            "jp": "VNテックのフォンと申[もう]します。プロジェクトマネージャーを担当[たんとう]いたします。続[つづ]いて、ブリッジSEのミンをご紹介[しょうかい]します。",
+            "vi": "Tôi là Phong của VN Tech, phụ trách quản lý dự án. Tiếp theo xin giới thiệu BrSE Minh."
+          },
+          {
+            "role": "M",
+            "jp": "はじめまして。VNテックのミンと申[もう]します。本[ほん]プロジェクトでブリッジSEを担当[たんとう]させていただきます。",
+            "vi": "Xin chào. Tôi là Minh của VN Tech. Tôi xin được đảm nhận vai trò BrSE trong dự án này."
+          },
+          {
+            "role": "M",
+            "jp": "これまで3年間[ねんかん]、Webシステムの開発[かいはつ]に携[たずさ]わってまいりました。御社[おんしゃ]とベトナムの開発[かいはつ]チームの橋渡[はしわた]し役[やく]として、仕様[しよう]の確認[かくにん]や進捗[しんちょく]のご報告[ほうこく]を担当[たんとう]いたします。",
+            "vi": "Đến nay tôi đã tham gia phát triển hệ thống web được 3 năm. Với vai trò cầu nối giữa quý công ty và đội phát triển tại Việt Nam, tôi sẽ phụ trách xác nhận đặc tả và báo cáo tiến độ."
+          },
+          {
+            "role": "M",
+            "jp": "日本語[にほんご]でまだ至[いた]らない点[てん]もあるかと存[ぞん]じますが、精一杯[せいいっぱい]努[つと]めますので、どうぞよろしくお願[ねが]いいたします。",
+            "vi": "Tiếng Nhật của tôi có thể còn thiếu sót, nhưng tôi sẽ cố gắng hết sức, rất mong được giúp đỡ."
+          },
+          {
+            "role": "S",
+            "jp": "こちらこそ、よろしくお願[ねが]いします。ミンさんは日本[にほん]で働[はたら]いた経験[けいけん]はありますか。",
+            "vi": "Chúng tôi cũng mong được hợp tác. Anh Minh đã từng làm việc ở Nhật chưa?"
+          },
+          {
+            "role": "M",
+            "jp": "いいえ、日本[にほん]での勤務[きんむ]経験[けいけん]はございませんが、前[まえ]のプロジェクトでも日本[にほん]のお客様[きゃくさま]を2年[ねん]ほど担当[たんとう]しておりました。",
+            "vi": "Dạ chưa, tôi chưa có kinh nghiệm làm việc tại Nhật, nhưng ở dự án trước tôi cũng đã phụ trách khách hàng Nhật khoảng 2 năm."
+          },
+          {
+            "role": "S",
+            "jp": "そうですか。それは心強[こころづよ]いですね。",
+            "vi": "Vậy à. Thế thì yên tâm rồi."
+          }
         ],
         "notes": [
           "Phong giới thiệu bạn là 「ブリッジSEのミン」, không có さん: người cùng công ty không dùng kính xưng trước mặt khách.",
@@ -262,24 +1495,84 @@
         "title": "体制と連絡窓口の説明",
         "situation": "Tiếp tục buổi kickoff. Bạn chia sẻ màn hình sơ đồ thể chế và giải thích cách liên lạc. 田中さん hỏi các câu thực tế về liên lạc hằng ngày.",
         "roles": [
-          { "key": "T", "name": "田中（あおぞら商事・担当者）", "short": "田中" },
-          { "key": "M", "name": "ミン（VNテック・ブリッジSE）", "short": "ミン" }
+          {
+            "key": "T",
+            "name": "田中（あおぞら商事・担当者）",
+            "short": "田中"
+          },
+          {
+            "key": "M",
+            "name": "ミン（VNテック・ブリッジSE）",
+            "short": "ミン"
+          }
         ],
         "you": "M",
         "lines": [
-          { "role": "M", "jp": "それでは、弊社[へいしゃ]側[がわ]の体制[たいせい]についてご説明[せつめい]いたします。画面[がめん]の体制図[たいせいず]をご覧[らん]ください。", "vi": "Vậy tôi xin giải thích về thể chế phía công ty chúng tôi. Xin mời xem sơ đồ thể chế trên màn hình." },
-          { "role": "M", "jp": "弊社[へいしゃ]はPMのフォン、ブリッジSEの私[わたくし]、開発者[かいはつしゃ]3名[めい]、テスター1名[めい]の計[けい]6名[めい]体制[たいせい]となっております。", "vi": "Phía chúng tôi gồm PM Phong, tôi là BrSE, 3 lập trình viên và 1 tester, tổng cộng 6 người." },
-          { "role": "T", "jp": "開発[かいはつ]メンバーの方[かた]に直接[ちょくせつ]質問[しつもん]してもよろしいでしょうか。", "vi": "Tôi hỏi trực tiếp các thành viên phát triển có được không?" },
-          { "role": "M", "jp": "恐[おそ]れ入[い]りますが、ご連絡[れんらく]は私[わたくし]を窓口[まどぐち]としていただけますでしょうか。開発[かいはつ]メンバーは日本語[にほんご]での対応[たいおう]が難[むずか]しいため、私[わたくし]が内容[ないよう]を整理[せいり]してチームに共有[きょうゆう]いたします。", "vi": "Xin lỗi làm phiền, anh có thể liên lạc qua tôi làm đầu mối được không ạ? Các thành viên phát triển khó trao đổi bằng tiếng Nhật, nên tôi sẽ sắp xếp nội dung rồi chia sẻ cho đội." },
-          { "role": "T", "jp": "わかりました。ミンさんがお休[やす]みの場合[ばあい]はどうすればよいですか。", "vi": "Tôi hiểu rồi. Khi anh Minh nghỉ thì tôi nên làm thế nào?" },
-          { "role": "M", "jp": "私[わたくし]が不在[ふざい]の場合[ばあい]は、PMのフォンが対応[たいおう]いたします。チャットのプロジェクトチャンネルにご連絡[れんらく]いただければ、どちらかが必[かなら]ず確認[かくにん]いたします。", "vi": "Khi tôi vắng mặt, PM Phong sẽ xử lý. Nếu anh nhắn vào kênh dự án trên chat thì chắc chắn một trong hai chúng tôi sẽ kiểm tra." },
-          { "role": "T", "jp": "緊急[きんきゅう]のときはどうしましょうか。", "vi": "Lúc khẩn cấp thì làm thế nào?" },
-          { "role": "M", "jp": "緊急[きんきゅう]の場合[ばあい]は、チャットでメンションのうえ、お電話[でんわ]をいただければと存[ぞん]じます。連絡先[れんらくさき]は体制図[たいせいず]の下[した]に記載[きさい]しております。", "vi": "Trường hợp khẩn cấp, rất mong anh mention trên chat rồi gọi điện cho tôi. Thông tin liên lạc được ghi ở phía dưới sơ đồ thể chế." },
-          { "role": "T", "jp": "承知[しょうち]しました。対応[たいおう]時間[じかん]は何時[なんじ]から何時[なんじ]までですか。", "vi": "Tôi hiểu. Giờ hỗ trợ là từ mấy giờ đến mấy giờ?" },
-          { "role": "M", "jp": "日本[にほん]時間[じかん]の10時[じ]から19時[じ]まで対応[たいおう]可能[かのう]です。ベトナムとは2時間[じかん]の時差[じさ]がございますので、午前[ごぜん]10時[じ]より前[まえ]のご連絡[れんらく]は、返信[へんしん]が少[すこ]し遅[おく]れる場合[ばあい]がございます。", "vi": "Chúng tôi có thể hỗ trợ từ 10 giờ đến 19 giờ theo giờ Nhật. Vì lệch 2 tiếng so với Việt Nam nên các liên lạc trước 10 giờ sáng có thể được trả lời chậm một chút." },
-          { "role": "T", "jp": "わかりました。定例会[ていれいかい]はどのように進[すす]めますか。", "vi": "Tôi hiểu rồi. Họp định kỳ sẽ tiến hành thế nào?" },
-          { "role": "M", "jp": "毎週[まいしゅう]火曜日[かようび]の15時[じ]から、進捗[しんちょく]と課題[かだい]をご報告[ほうこく]する定例会[ていれいかい]を設[もう]けさせていただければと考[かんが]えております。ご都合[つごう]はいかがでしょうか。", "vi": "Chúng tôi mong được tổ chức họp định kỳ từ 15 giờ thứ Ba hằng tuần để báo cáo tiến độ và các vấn đề. Lịch như vậy có tiện cho anh không ạ?" },
-          { "role": "T", "jp": "火曜[かよう]の15時[じ]で問題[もんだい]ありません。", "vi": "15 giờ thứ Ba thì không vấn đề gì." }
+          {
+            "role": "M",
+            "jp": "それでは、弊社[へいしゃ]側[がわ]の体制[たいせい]についてご説明[せつめい]いたします。画面[がめん]の体制図[たいせいず]をご覧[らん]ください。",
+            "vi": "Vậy tôi xin giải thích về thể chế phía công ty chúng tôi. Xin mời xem sơ đồ thể chế trên màn hình."
+          },
+          {
+            "role": "M",
+            "jp": "弊社[へいしゃ]はPMのフォン、ブリッジSEの私[わたくし]、開発者[かいはつしゃ]3名[めい]、テスター1名[めい]の計[けい]6名[めい]体制[たいせい]となっております。",
+            "vi": "Phía chúng tôi gồm PM Phong, tôi là BrSE, 3 lập trình viên và 1 tester, tổng cộng 6 người."
+          },
+          {
+            "role": "T",
+            "jp": "開発[かいはつ]メンバーの方[かた]に直接[ちょくせつ]質問[しつもん]してもよろしいでしょうか。",
+            "vi": "Tôi hỏi trực tiếp các thành viên phát triển có được không?"
+          },
+          {
+            "role": "M",
+            "jp": "恐[おそ]れ入[い]りますが、ご連絡[れんらく]は私[わたくし]を窓口[まどぐち]としていただけますでしょうか。開発[かいはつ]メンバーは日本語[にほんご]での対応[たいおう]が難[むずか]しいため、私[わたくし]が内容[ないよう]を整理[せいり]してチームに共有[きょうゆう]いたします。",
+            "vi": "Xin lỗi làm phiền, anh có thể liên lạc qua tôi làm đầu mối được không ạ? Các thành viên phát triển khó trao đổi bằng tiếng Nhật, nên tôi sẽ sắp xếp nội dung rồi chia sẻ cho đội."
+          },
+          {
+            "role": "T",
+            "jp": "わかりました。ミンさんがお休[やす]みの場合[ばあい]はどうすればよいですか。",
+            "vi": "Tôi hiểu rồi. Khi anh Minh nghỉ thì tôi nên làm thế nào?"
+          },
+          {
+            "role": "M",
+            "jp": "私[わたくし]が不在[ふざい]の場合[ばあい]は、PMのフォンが対応[たいおう]いたします。チャットのプロジェクトチャンネルにご連絡[れんらく]いただければ、どちらかが必[かなら]ず確認[かくにん]いたします。",
+            "vi": "Khi tôi vắng mặt, PM Phong sẽ xử lý. Nếu anh nhắn vào kênh dự án trên chat thì chắc chắn một trong hai chúng tôi sẽ kiểm tra."
+          },
+          {
+            "role": "T",
+            "jp": "緊急[きんきゅう]のときはどうしましょうか。",
+            "vi": "Lúc khẩn cấp thì làm thế nào?"
+          },
+          {
+            "role": "M",
+            "jp": "緊急[きんきゅう]の場合[ばあい]は、チャットでメンションのうえ、お電話[でんわ]をいただければと存[ぞん]じます。連絡先[れんらくさき]は体制図[たいせいず]の下[した]に記載[きさい]しております。",
+            "vi": "Trường hợp khẩn cấp, rất mong anh mention trên chat rồi gọi điện cho tôi. Thông tin liên lạc được ghi ở phía dưới sơ đồ thể chế."
+          },
+          {
+            "role": "T",
+            "jp": "承知[しょうち]しました。対応[たいおう]時間[じかん]は何時[なんじ]から何時[なんじ]までですか。",
+            "vi": "Tôi hiểu. Giờ hỗ trợ là từ mấy giờ đến mấy giờ?"
+          },
+          {
+            "role": "M",
+            "jp": "日本[にほん]時間[じかん]の10時[じ]から19時[じ]まで対応[たいおう]可能[かのう]です。ベトナムとは2時間[じかん]の時差[じさ]がございますので、午前[ごぜん]10時[じ]より前[まえ]のご連絡[れんらく]は、返信[へんしん]が少[すこ]し遅[おく]れる場合[ばあい]がございます。",
+            "vi": "Chúng tôi có thể hỗ trợ từ 10 giờ đến 19 giờ theo giờ Nhật. Vì lệch 2 tiếng so với Việt Nam nên các liên lạc trước 10 giờ sáng có thể được trả lời chậm một chút."
+          },
+          {
+            "role": "T",
+            "jp": "わかりました。定例会[ていれいかい]はどのように進[すす]めますか。",
+            "vi": "Tôi hiểu rồi. Họp định kỳ sẽ tiến hành thế nào?"
+          },
+          {
+            "role": "M",
+            "jp": "毎週[まいしゅう]火曜日[かようび]の15時[じ]から、進捗[しんちょく]と課題[かだい]をご報告[ほうこく]する定例会[ていれいかい]を設[もう]けさせていただければと考[かんが]えております。ご都合[つごう]はいかがでしょうか。",
+            "vi": "Chúng tôi mong được tổ chức họp định kỳ từ 15 giờ thứ Ba hằng tuần để báo cáo tiến độ và các vấn đề. Lịch như vậy có tiện cho anh không ạ?"
+          },
+          {
+            "role": "T",
+            "jp": "火曜[かよう]の15時[じ]で問題[もんだい]ありません。",
+            "vi": "15 giờ thứ Ba thì không vấn đề gì."
+          }
         ],
         "notes": [
           "Khi từ chối đề nghị “hỏi thẳng developer”, bạn không nói だめです. Cấu trúc đúng: クッション言葉 (恐れ入りますが) → đề nghị thay thế (私を窓口として) → lý do → lợi ích cho khách.",
@@ -292,22 +1585,74 @@
         "title": "契約形態と追加要望の扱い",
         "situation": "Cuối buổi kickoff, 佐藤部長 hỏi về cách xử lý khi phát sinh yêu cầu mới giữa chừng. Bạn phải trả lời đúng theo kiểu hợp đồng ラボ型 (準委任).",
         "roles": [
-          { "key": "S", "name": "佐藤（あおぞら商事・責任者）", "short": "佐藤" },
-          { "key": "M", "name": "ミン（VNテック・ブリッジSE）", "short": "ミン" }
+          {
+            "key": "S",
+            "name": "佐藤（あおぞら商事・責任者）",
+            "short": "佐藤"
+          },
+          {
+            "key": "M",
+            "name": "ミン（VNテック・ブリッジSE）",
+            "short": "ミン"
+          }
         ],
         "you": "M",
         "lines": [
-          { "role": "S", "jp": "一点[いってん]確認[かくにん]させてください。開発[かいはつ]の途中[とちゅう]で追加[ついか]の要望[ようぼう]が出[で]た場合[ばあい]は、対応[たいおう]してもらえますか。", "vi": "Cho tôi xác nhận một điểm. Nếu giữa chừng phát sinh yêu cầu bổ sung thì bên anh có xử lý được không?" },
-          { "role": "M", "jp": "はい。今回[こんかい]はラボ型[がた]の準委任[じゅんいにん]契約[けいやく]ですので、月[つき]ごとの工数[こうすう]の範囲内[はんいない]であれば、優先[ゆうせん]順位[じゅんい]を調整[ちょうせい]しながら対応[たいおう]いたします。", "vi": "Vâng. Lần này là hợp đồng 準委任 kiểu labo, nên nếu trong phạm vi công số hằng tháng thì chúng tôi sẽ vừa điều chỉnh thứ tự ưu tiên vừa xử lý." },
-          { "role": "S", "jp": "工数[こうすう]を超[こ]えそうな場合[ばあい]はどうなりますか。", "vi": "Trường hợp có vẻ vượt công số thì thế nào?" },
-          { "role": "M", "jp": "その場合[ばあい]は、影響[えいきょう]を調査[ちょうさ]したうえで、他[ほか]の作業[さぎょう]との優先[ゆうせん]順位[じゅんい]や体制[たいせい]の増員[ぞういん]について、事前[じぜん]にご相談[そうだん]させていただきます。", "vi": "Trường hợp đó, sau khi điều tra ảnh hưởng, chúng tôi sẽ xin trao đổi trước về thứ tự ưu tiên với các việc khác hoặc việc tăng người." },
-          { "role": "S", "jp": "なるほど。請負[うけおい]とは違[ちが]って、成果物[せいかぶつ]の完成[かんせい]を約束[やくそく]する契約[けいやく]ではない、という理解[りかい]でよろしいですか。", "vi": "Ra vậy. Khác với hợp đồng khoán, đây không phải hợp đồng cam kết hoàn thành sản phẩm, tôi hiểu vậy có đúng không?" },
-          { "role": "M", "jp": "おっしゃるとおりです。準委任[じゅんいにん]契約[けいやく]では、完成[かんせい]義務[ぎむ]ではなく、専門家[せんもんか]として誠実[せいじつ]に業務[ぎょうむ]を遂行[すいこう]する義務[ぎむ]を負[お]います。", "vi": "Đúng như anh nói. Với hợp đồng 準委任, chúng tôi không mang nghĩa vụ hoàn thành, mà mang nghĩa vụ thực hiện công việc một cách trung thực với tư cách người có chuyên môn." },
-          { "role": "M", "jp": "ただ、弊社[へいしゃ]としましては、毎月[まいつき]の計画[けいかく]と実績[じっせき]をご報告[ほうこく]し、品質[ひんしつ]と納期[のうき]に責任[せきにん]を持[も]って進[すす]めてまいります。", "vi": "Tuy vậy, về phía công ty chúng tôi, chúng tôi sẽ báo cáo kế hoạch và thực tế hằng tháng, và triển khai với trách nhiệm về chất lượng và thời hạn." },
-          { "role": "S", "jp": "わかりました。月次[げつじ]の報告[ほうこく]はどのような形[かたち]になりますか。", "vi": "Tôi hiểu rồi. Báo cáo hằng tháng sẽ theo hình thức nào?" },
-          { "role": "M", "jp": "月末[げつまつ]に作業[さぎょう]報告書[ほうこくしょ]を提出[ていしゅつ]いたします。稼働[かどう]時間[じかん]と完了[かんりょう]した作業[さぎょう]、翌月[よくげつ]の予定[よてい]を記載[きさい]いたします。", "vi": "Cuối tháng chúng tôi sẽ nộp báo cáo công việc, trong đó ghi thời gian làm việc, các việc đã hoàn thành và dự định của tháng sau." },
-          { "role": "S", "jp": "承知[しょうち]しました。細[こま]かい点[てん]は田中[たなか]と詰[つ]めてください。", "vi": "Tôi hiểu. Các điểm chi tiết anh hãy chốt với Tanaka." },
-          { "role": "M", "jp": "かしこまりました。不明点[ふめいてん]がございましたら、その都度[つど]確認[かくにん]させていただきます。引[ひ]き続[つづ]きよろしくお願[ねが]いいたします。", "vi": "Vâng ạ. Nếu có điểm chưa rõ, tôi xin phép xác nhận từng lần. Mong tiếp tục nhận được sự hợp tác." }
+          {
+            "role": "S",
+            "jp": "一点[いってん]確認[かくにん]させてください。開発[かいはつ]の途中[とちゅう]で追加[ついか]の要望[ようぼう]が出[で]た場合[ばあい]は、対応[たいおう]してもらえますか。",
+            "vi": "Cho tôi xác nhận một điểm. Nếu giữa chừng phát sinh yêu cầu bổ sung thì bên anh có xử lý được không?"
+          },
+          {
+            "role": "M",
+            "jp": "はい。今回[こんかい]はラボ型[がた]の準委任[じゅんいにん]契約[けいやく]ですので、月[つき]ごとの工数[こうすう]の範囲内[はんいない]であれば、優先[ゆうせん]順位[じゅんい]を調整[ちょうせい]しながら対応[たいおう]いたします。",
+            "vi": "Vâng. Lần này là hợp đồng 準委任 kiểu labo, nên nếu trong phạm vi công số hằng tháng thì chúng tôi sẽ vừa điều chỉnh thứ tự ưu tiên vừa xử lý."
+          },
+          {
+            "role": "S",
+            "jp": "工数[こうすう]を超[こ]えそうな場合[ばあい]はどうなりますか。",
+            "vi": "Trường hợp có vẻ vượt công số thì thế nào?"
+          },
+          {
+            "role": "M",
+            "jp": "その場合[ばあい]は、影響[えいきょう]を調査[ちょうさ]したうえで、他[ほか]の作業[さぎょう]との優先[ゆうせん]順位[じゅんい]や体制[たいせい]の増員[ぞういん]について、事前[じぜん]にご相談[そうだん]させていただきます。",
+            "vi": "Trường hợp đó, sau khi điều tra ảnh hưởng, chúng tôi sẽ xin trao đổi trước về thứ tự ưu tiên với các việc khác hoặc việc tăng người."
+          },
+          {
+            "role": "S",
+            "jp": "なるほど。請負[うけおい]とは違[ちが]って、成果物[せいかぶつ]の完成[かんせい]を約束[やくそく]する契約[けいやく]ではない、という理解[りかい]でよろしいですか。",
+            "vi": "Ra vậy. Khác với hợp đồng khoán, đây không phải hợp đồng cam kết hoàn thành sản phẩm, tôi hiểu vậy có đúng không?"
+          },
+          {
+            "role": "M",
+            "jp": "おっしゃるとおりです。準委任[じゅんいにん]契約[けいやく]では、完成[かんせい]義務[ぎむ]ではなく、専門家[せんもんか]として誠実[せいじつ]に業務[ぎょうむ]を遂行[すいこう]する義務[ぎむ]を負[お]います。",
+            "vi": "Đúng như anh nói. Với hợp đồng 準委任, chúng tôi không mang nghĩa vụ hoàn thành, mà mang nghĩa vụ thực hiện công việc một cách trung thực với tư cách người có chuyên môn."
+          },
+          {
+            "role": "M",
+            "jp": "ただ、弊社[へいしゃ]としましては、毎月[まいつき]の計画[けいかく]と実績[じっせき]をご報告[ほうこく]し、品質[ひんしつ]と納期[のうき]に責任[せきにん]を持[も]って進[すす]めてまいります。",
+            "vi": "Tuy vậy, về phía công ty chúng tôi, chúng tôi sẽ báo cáo kế hoạch và thực tế hằng tháng, và triển khai với trách nhiệm về chất lượng và thời hạn."
+          },
+          {
+            "role": "S",
+            "jp": "わかりました。月次[げつじ]の報告[ほうこく]はどのような形[かたち]になりますか。",
+            "vi": "Tôi hiểu rồi. Báo cáo hằng tháng sẽ theo hình thức nào?"
+          },
+          {
+            "role": "M",
+            "jp": "月末[げつまつ]に作業[さぎょう]報告書[ほうこくしょ]を提出[ていしゅつ]いたします。稼働[かどう]時間[じかん]と完了[かんりょう]した作業[さぎょう]、翌月[よくげつ]の予定[よてい]を記載[きさい]いたします。",
+            "vi": "Cuối tháng chúng tôi sẽ nộp báo cáo công việc, trong đó ghi thời gian làm việc, các việc đã hoàn thành và dự định của tháng sau."
+          },
+          {
+            "role": "S",
+            "jp": "承知[しょうち]しました。細[こま]かい点[てん]は田中[たなか]と詰[つ]めてください。",
+            "vi": "Tôi hiểu. Các điểm chi tiết anh hãy chốt với Tanaka."
+          },
+          {
+            "role": "M",
+            "jp": "かしこまりました。不明点[ふめいてん]がございましたら、その都度[つど]確認[かくにん]させていただきます。引[ひ]き続[つづ]きよろしくお願[ねが]いいたします。",
+            "vi": "Vâng ạ. Nếu có điểm chưa rõ, tôi xin phép xác nhận từng lần. Mong tiếp tục nhận được sự hợp tác."
+          }
         ],
         "notes": [
           "Câu trả lời cho yêu cầu phát sinh bám đúng kiểu hợp đồng: ラボ型 thì “được, trong phạm vi công số, bằng cách sắp lại ưu tiên”. Nếu là 請負, câu trả lời sẽ là “xin điều tra ảnh hưởng và ước lượng riêng”.",
@@ -316,27 +1661,443 @@
         ]
       }
     ],
+    "situations": [
+      {
+        "id": "B01-S1",
+        "title": "Khách hỏi điều bạn chưa biết ngay trong kickoff",
+        "context": "Giữa buổi kickoff, 田中さん hỏi: 「テスト環境[かんきょう]はいつから使[つか]えますか。」 Bạn chưa nghe PM nói gì về lịch chuẩn bị môi trường test. Cả phòng họp đang chờ bạn trả lời.",
+        "approach": [
+          "Không đoán và không nói “chắc là…”: một con số nói bừa trong kickoff sẽ bị ghi vào biên bản họp.",
+          "Nói thật là đang xác nhận, kèm một lời xin lỗi ngắn.",
+          "Tự hẹn thời hạn trả lời và kênh trả lời cụ thể.",
+          "Sau họp ghi việc này thành ticket hoặc mục 宿題 và trả lời đúng hẹn."
+        ],
+        "model": [
+          {
+            "jp": "申[もう]し訳[わけ]ございません。テスト環境[かんきょう]の準備[じゅんび]日程[にってい]は、現在[げんざい]確認[かくにん]しているところです。",
+            "vi": "Tôi xin lỗi. Lịch chuẩn bị môi trường test hiện tôi đang xác nhận."
+          },
+          {
+            "jp": "本日中[ほんじつちゅう]に確認[かくにん]のうえ、チャットでご連絡[れんらく]いたします。",
+            "vi": "Trong hôm nay tôi sẽ xác nhận rồi liên lạc qua chat."
+          }
+        ],
+        "avoid": [
+          {
+            "jp": "たぶん来週[らいしゅう]から使[つか]えると思[おも]います。",
+            "why": "Đoán mò. Nếu sai, khách sẽ lên kế hoạch dựa trên thông tin sai và mất lòng tin ngay từ đầu."
+          },
+          {
+            "jp": "それは分[わ]かりません。",
+            "why": "Thật thà nhưng bỏ lửng: không cho khách biết khi nào sẽ có câu trả lời."
+          }
+        ]
+      },
+      {
+        "id": "B01-S2",
+        "title": "Nghe không kịp câu khách nói",
+        "context": "佐藤部長 nói khá nhanh một câu dài về mong muốn của ban giám đốc, bạn chỉ nghe được nửa đầu. Sau câu đó ông dừng lại chờ phản hồi.",
+        "approach": [
+          "Không gật đầu cho qua và không trả lời はい khi chưa hiểu.",
+          "Xin nhắc lại đúng phần bị lỡ, không bắt khách nói lại toàn bộ.",
+          "Khi khách nói lại, tóm tắt bằng lời của mình và xác nhận."
+        ],
+        "model": [
+          {
+            "jp": "恐[おそ]れ入[い]りますが、後半[こうはん]の部分[ぶぶん]をもう一度[いちど]お願[ねが]いできますでしょうか。",
+            "vi": "Xin lỗi, anh có thể nhắc lại phần sau một lần nữa được không ạ?"
+          },
+          {
+            "jp": "ありがとうございます。経営層[けいえいそう]への報告[ほうこく]が3月[がつ]にあるため、それまでに主要[しゅよう]な機能[きのう]を確認[かくにん]したい、という理解[りかい]でよろしいでしょうか。",
+            "vi": "Cảm ơn anh. Tôi hiểu là vì tháng 3 có buổi báo cáo với ban giám đốc nên anh muốn xác nhận được các chức năng chính trước thời điểm đó, như vậy có đúng không ạ?"
+          }
+        ],
+        "avoid": [
+          {
+            "jp": "はい、分[わ]かりました。",
+            "why": "Trả lời “đã hiểu” khi chưa hiểu là nguồn gốc của phần lớn sự cố lệch nhận thức."
+          },
+          {
+            "jp": "え？もう一回[いっかい]言[い]ってください。",
+            "why": "Quá suồng sã với khách, và bắt khách nói lại tất cả."
+          }
+        ]
+      },
+      {
+        "id": "B01-S3",
+        "title": "PM vào họp trễ, bạn phải mở đầu thay",
+        "context": "Đến giờ kickoff, phía khách đã vào đủ. PM フォン nhắn riêng cho bạn là cuộc họp trước bị kéo dài, khoảng 10 phút nữa mới vào được. Bạn là người duy nhất của VNテック trong phòng họp.",
+        "approach": [
+          "Báo ngay và xin lỗi thay PM, nêu rõ trễ khoảng bao lâu.",
+          "Không để khách ngồi chờ: đề xuất bắt đầu bằng phần mình làm được (tự giới thiệu, giải thích thể chế).",
+          "Để khách quyết định: bắt đầu luôn hay chờ.",
+          "Khi PM vào, tóm tắt một câu những gì đã trao đổi."
+        ],
+        "model": [
+          {
+            "jp": "申[もう]し訳[わけ]ございません。PMのフォンは前[まえ]の会議[かいぎ]が長引[ながび]いており、10分[ぷん]ほど遅[おく]れてまいります。",
+            "vi": "Tôi xin lỗi. PM Phong do cuộc họp trước kéo dài nên sẽ vào trễ khoảng 10 phút."
+          },
+          {
+            "jp": "よろしければ、先[さき]に私[わたくし]から弊社[へいしゃ]の体制[たいせい]についてご説明[せつめい]させていただいてもよろしいでしょうか。",
+            "vi": "Nếu được, tôi xin phép giải thích trước về thể chế của công ty chúng tôi có được không ạ?"
+          }
+        ],
+        "avoid": [
+          {
+            "jp": "フォンさんはまだ来[き]ていません。少[すこ]し待[ま]ってください。",
+            "why": "Gắn さん cho người cùng công ty, không xin lỗi, không nêu thời gian và bắt khách chờ."
+          }
+        ]
+      },
+      {
+        "id": "B01-S4",
+        "title": "Khách thăm dò năng lực kỹ thuật của bạn",
+        "context": "Cuối buổi kickoff, 田中さん hỏi: 「ミンさんは技術的[ぎじゅつてき]な質問[しつもん]にも答[こた]えられますか。それとも通訳[つうやく]が中心[ちゅうしん]ですか。」 Đây là lúc khách đánh giá có nên tin tưởng trao đổi kỹ thuật trực tiếp với bạn hay không.",
+        "approach": [
+          "Trả lời tự tin nhưng trung thực, dựa trên kinh nghiệm thật.",
+          "Nói rõ phần nào mình trả lời ngay được và phần nào cần xác nhận với đội.",
+          "Biến giới hạn thành cam kết: với phần cần xác nhận, sẽ trả lời trong thời hạn nào."
+        ],
+        "model": [
+          {
+            "jp": "開発[かいはつ]経験[けいけん]が3年[ねん]ございますので、仕様[しよう]や設計[せっけい]に関[かん]するご質問[しつもん]は、基本的[きほんてき]に私[わたくし]からお答[こた]えいたします。",
+            "vi": "Tôi có 3 năm kinh nghiệm phát triển, nên các câu hỏi về đặc tả và thiết kế về cơ bản tôi sẽ trả lời."
+          },
+          {
+            "jp": "実装[じっそう]の詳細[しょうさい]など確認[かくにん]が必要[ひつよう]な場合[ばあい]は、開発[かいはつ]メンバーに確認[かくにん]のうえ、当日中[とうじつちゅう]に回答[かいとう]いたします。",
+            "vi": "Với những điểm cần xác nhận như chi tiết cài đặt, tôi sẽ hỏi lại thành viên phát triển rồi trả lời trong ngày."
+          }
+        ],
+        "avoid": [
+          {
+            "jp": "はい、何[なん]でも答[こた]えられます。",
+            "why": "Hứa quá mức. Lần đầu không trả lời được là mất uy tín."
+          },
+          {
+            "jp": "いいえ、私[わたくし]は通訳[つうやく]だけです。",
+            "why": "Tự hạ vai trò xuống comtor; khách sẽ tìm cách trao đổi thẳng với developer."
+          }
+        ]
+      }
+    ],
+    "mails": [
+      {
+        "id": "B01-M1",
+        "title": "着任のご挨拶 — Mail chào hỏi lần đầu trước kickoff",
+        "situation": "Bạn vừa được phân công làm BrSE của dự án. Một tuần trước kickoff, bạn gửi mail chào 田中さん, người sẽ là đầu mối phía khách. Hai bên chưa từng liên lạc.",
+        "subject": "【ご挨拶[あいさつ]】勤怠[きんたい]管理[かんり]システム刷新[さっしん]プロジェクト担当[たんとう]のミン（VNテック）",
+        "subjectVi": "[Chào hỏi] Minh (VN Tech), phụ trách dự án làm mới hệ thống quản lý chấm công",
+        "body": [
+          {
+            "jp": "株式会社[かぶしきがいしゃ]あおぞら商事[しょうじ]　情報[じょうほう]システム部[ぶ]　田中[たなか]様[さま]",
+            "vi": "Kính gửi anh Tanaka, phòng Hệ thống thông tin, công ty Aozora Shoji"
+          },
+          {
+            "jp": "初[はじ]めてご連絡[れんらく]いたします。VNテックのミンと申[もう]します。",
+            "vi": "Lần đầu tôi xin được liên lạc. Tôi là Minh của VN Tech."
+          },
+          {
+            "jp": "このたび、勤怠[きんたい]管理[かんり]システム刷新[さっしん]プロジェクトのブリッジSEを担当[たんとう]することになりました。",
+            "vi": "Lần này tôi được phân công phụ trách vai trò BrSE của dự án làm mới hệ thống quản lý chấm công."
+          },
+          {
+            "jp": "貴社[きしゃ]と弊社[へいしゃ]開発[かいはつ]チームの窓口[まどぐち]として、仕様[しよう]の確認[かくにん]や進捗[しんちょく]のご報告[ほうこく]を担当[たんとう]いたします。",
+            "vi": "Với vai trò đầu mối giữa quý công ty và đội phát triển của chúng tôi, tôi sẽ phụ trách xác nhận đặc tả và báo cáo tiến độ."
+          },
+          {
+            "jp": "来週[らいしゅう]のキックオフでは、弊社[へいしゃ]の体制[たいせい]と今後[こんご]の進[すす]め方[かた]についてご説明[せつめい]させていただく予定[よてい]です。",
+            "vi": "Trong buổi kickoff tuần sau, tôi dự định xin giải thích về thể chế của chúng tôi và cách triển khai sắp tới."
+          },
+          {
+            "jp": "事前[じぜん]に確認[かくにん]しておきたい点[てん]などございましたら、お気軽[きがる]にお知[し]らせください。",
+            "vi": "Nếu có điểm nào anh muốn xác nhận trước, xin cứ cho tôi biết."
+          },
+          {
+            "jp": "まずはメールにてご挨拶[あいさつ]申[もう]し上[あ]げます。何卒[なにとぞ]よろしくお願[ねが]い申[もう]し上[あ]げます。",
+            "vi": "Trước mắt tôi xin gửi lời chào qua mail. Rất mong nhận được sự giúp đỡ của anh."
+          },
+          {
+            "jp": "VNテック　ブリッジSE　ミン",
+            "vi": "VN Tech, BrSE Minh (phần chữ ký; thực tế ghi thêm mail và số điện thoại)"
+          }
+        ],
+        "points": [
+          "Cấu trúc chuẩn của mọi mail công việc: 宛名 (công ty, bộ phận, tên + 様) → lời chào và xưng danh → nội dung → lời kết → chữ ký.",
+          "Lần đầu liên lạc dùng 「初めてご連絡いたします」, không dùng 「いつもお世話になっております」 vì hai bên chưa có quan hệ.",
+          "Trong mail gọi công ty khách là 貴社 (khi nói là 御社).",
+          "件名 nêu rõ mục đích và người gửi; ngoặc 【】 ở đầu giúp khách phân loại mail nhanh.",
+          "「まずはメールにてご挨拶申し上げます」 là câu kết quen thuộc của mail chào hỏi, hàm ý sẽ chào trực tiếp khi gặp."
+        ]
+      },
+      {
+        "id": "B01-M2",
+        "title": "キックオフのお礼と体制図の送付 — Mail cảm ơn sau kickoff, gửi sơ đồ thể chế",
+        "situation": "Buổi kickoff vừa kết thúc. Trong ngày, bạn gửi mail cho 佐藤部長 và 田中さん để cảm ơn, gửi 体制図 và ghi lại các quy tắc liên lạc đã thống nhất.",
+        "subject": "【勤怠[きんたい]管理[かんり]システム刷新[さっしん]】キックオフのお礼[れい]と体制図[たいせいず]送付[そうふ]の件[けん]",
+        "subjectVi": "[Làm mới hệ thống quản lý chấm công] Về việc cảm ơn buổi kickoff và gửi sơ đồ thể chế",
+        "body": [
+          {
+            "jp": "株式会社[かぶしきがいしゃ]あおぞら商事[しょうじ]　情報[じょうほう]システム部[ぶ]　佐藤[さとう]様[さま]、田中[たなか]様[さま]",
+            "vi": "Kính gửi anh Sato, anh Tanaka, phòng Hệ thống thông tin, công ty Aozora Shoji"
+          },
+          {
+            "jp": "いつもお世話[せわ]になっております。VNテックのミンでございます。",
+            "vi": "Cảm ơn anh chị luôn giúp đỡ. Tôi là Minh của VN Tech."
+          },
+          {
+            "jp": "本日[ほんじつ]はお忙[いそが]しい中[なか]、キックオフにご参加[さんか]いただき、誠[まこと]にありがとうございました。",
+            "vi": "Hôm nay dù bận rộn anh chị vẫn tham dự buổi kickoff, tôi xin chân thành cảm ơn."
+          },
+          {
+            "jp": "打[う]ち合[あ]わせでご説明[せつめい]した体制図[たいせいず]を添付[てんぷ]にてお送[おく]りいたします。",
+            "vi": "Tôi xin gửi kèm sơ đồ thể chế đã giải thích trong buổi họp."
+          },
+          {
+            "jp": "また、本日[ほんじつ]確認[かくにん]した連絡[れんらく]方法[ほうほう]は以下[いか]のとおりです。",
+            "vi": "Ngoài ra, cách liên lạc đã xác nhận hôm nay như sau."
+          },
+          {
+            "jp": "・日常[にちじょう]のご連絡[れんらく]：プロジェクトのチャット（窓口[まどぐち]：ミン、不在[ふざい]時[じ]：フォン）",
+            "vi": "・Liên lạc hằng ngày: chat của dự án (đầu mối: Minh, khi vắng: Phong)"
+          },
+          {
+            "jp": "・対応[たいおう]時間[じかん]：日本[にほん]時間[じかん]10時[じ]〜19時[じ]",
+            "vi": "・Giờ hỗ trợ: 10 giờ đến 19 giờ theo giờ Nhật"
+          },
+          {
+            "jp": "・定例会[ていれいかい]：毎週[まいしゅう]火曜日[かようび]15時[じ]〜",
+            "vi": "・Họp định kỳ: từ 15 giờ thứ Ba hằng tuần"
+          },
+          {
+            "jp": "内容[ないよう]に相違[そうい]がございましたら、ご指摘[してき]いただけますと幸[さいわ]いです。",
+            "vi": "Nếu nội dung có điểm nào khác với nhận thức của anh chị, rất mong anh chị chỉ ra giúp."
+          },
+          {
+            "jp": "今後[こんご]ともどうぞよろしくお願[ねが]いいたします。",
+            "vi": "Từ nay rất mong tiếp tục nhận được sự giúp đỡ của anh chị."
+          },
+          {
+            "jp": "VNテック　ブリッジSE　ミン",
+            "vi": "VN Tech, BrSE Minh (phần chữ ký)"
+          }
+        ],
+        "points": [
+          "Gửi trong ngày họp. Mail sau họp có hai việc: cảm ơn và ghi lại điều đã thống nhất bằng văn bản.",
+          "Người có chức vụ cao hơn viết trước trong 宛名: 佐藤様 rồi tới 田中様.",
+          "Đã gặp nhau trong buổi họp nên dùng được 「いつもお世話になっております」.",
+          "Nội dung đã thống nhất viết dạng gạch đầu dòng cho dễ soát, và kết bằng 「相違がございましたら…」 để mời khách đính chính.",
+          "「添付にてお送りいたします」 là cách nói chuẩn khi có file đính kèm. Kiểm tra đã đính kèm thật trước khi bấm gửi."
+        ]
+      }
+    ],
     "practice": [
-      { "id": "B01-Q01", "type": "choice", "question": "Lần đầu gặp khách, câu nêu tên nào phù hợp nhất?", "options": ["ミンさんです。", "ミンと申します。", "ミンでいらっしゃいます。", "ミンとおっしゃいます。"], "answer": 1, "explain": "申す là khiêm nhường ngữ của 言う. いらっしゃる và おっしゃる là tôn kính ngữ, không dùng cho bản thân. Không gắn さん vào tên mình." },
-      { "id": "B01-Q02", "type": "choice", "question": "Khi nói với khách về công ty mình, dùng từ nào?", "options": ["御社", "貴社", "弊社", "会社さん"], "answer": 2, "explain": "弊社 là cách nói khiêm nhường về công ty mình. 御社 và 貴社 chỉ công ty đối phương." },
-      { "id": "B01-Q03", "type": "choice", "question": "Trong mail gửi khách, gọi công ty khách là gì?", "options": ["貴社", "御社", "弊社", "当社"], "answer": 0, "explain": "Văn viết dùng 貴社 (きしゃ), văn nói dùng 御社 (おんしゃ). 当社 là cách nói trung tính về công ty mình, dùng trong nội bộ hoặc tài liệu." },
-      { "id": "B01-Q04", "type": "choice", "question": "Hợp đồng nào có nghĩa vụ hoàn thành sản phẩm và chịu 契約不適合責任?", "options": ["準委任契約（履行割合型）", "請負契約", "派遣契約", "ラボ型開発"], "answer": 1, "explain": "請負契約 cam kết 仕事の完成. Nếu sản phẩm không đúng nội dung hợp đồng, bên nhận phải sửa, giảm giá hoặc bồi thường." },
-      { "id": "B01-Q05", "type": "choice", "question": "Trong 準委任契約, bên nhận việc mang nghĩa vụ gì?", "options": ["完成義務", "善管注意義務", "検収義務", "守秘義務のみ"], "answer": 1, "explain": "善管注意義務 (ぜんかんちゅういぎむ): thực hiện công việc với sự cẩn trọng mà người có chuyên môn được kỳ vọng." },
-      { "id": "B01-Q06", "type": "choice", "question": "Cách đọc đúng của 「進捗」 là gì?", "options": ["しんぽ", "しんちょく", "しんしょう", "すすみ"], "answer": 1, "explain": "進捗 (しんちょく): tiến độ. Hay bị đọc nhầm thành しんぽ (進歩: tiến bộ)." },
-      { "id": "B01-Q07", "type": "choice", "question": "Cách đọc đúng của 「検収」 là gì?", "options": ["けんしゅ", "けんしゅう", "けんじゅう", "けんさ"], "answer": 1, "explain": "検収 (けんしゅう): khách kiểm tra và chấp nhận sản phẩm đã bàn giao." },
-      { "id": "B01-Q08", "type": "choice", "question": "「ご連絡は私を＿＿としていただけますでしょうか。」 Chọn từ phù hợp.", "options": ["責任者", "窓口", "担当", "体制"], "answer": 1, "explain": "〜を窓口とする: lấy ai đó làm đầu mối liên lạc." },
-      { "id": "B01-Q09", "type": "choice", "question": "Khách hỏi một điều bạn chưa nắm chắc. Câu trả lời nào đúng nhất?", "options": ["たぶん大丈夫だと思います。", "わかりません。", "確認して、後ほどご連絡いたします。", "それは開発者に聞いてください。"], "answer": 2, "explain": "Không đoán và không đẩy việc cho khách. Nhận việc xác nhận về mình và hẹn trả lời; tốt hơn nữa là nêu thời hạn (本日中に, 明日の午前中までに)." },
-      { "id": "B01-Q10", "type": "choice", "question": "Câu nào dùng kính ngữ đúng khi bạn giải thích cho khách?", "options": ["体制についてご説明されます。", "体制について説明してあげます。", "体制についてご説明いたします。", "体制についてご説明になります。"], "answer": 2, "explain": "Hành động của mình hướng tới khách dùng ご〜いたします. 〜される và ご〜になる là tôn kính ngữ cho hành động của đối phương. 〜てあげる nghe như ban ơn." },
-      { "id": "B01-Q11", "type": "choice", "question": "Dự án ký ラボ型. Khách hỏi có thêm được một chức năng nhỏ không. Câu trả lời nào đúng hướng nhất?", "options": ["契約にないので対応できません。", "月の工数の範囲内で、優先順位を調整して対応いたします。", "無料ですぐに対応いたします。", "別途お見積りが必ず必要です。"], "answer": 1, "explain": "ラボ型 linh hoạt trong phạm vi công số hằng tháng; việc cần làm là thống nhất việc nào ưu tiên trước, việc nào lùi lại." },
-      { "id": "B01-Q12", "type": "choice", "question": "PM của bạn tên Phong. Khi nói với khách rằng Phong sẽ xử lý, câu nào đúng?", "options": ["フォンさんが対応されます。", "フォンが対応いたします。", "フォン様が対応いたします。", "フォンさんが対応してくださいます。"], "answer": 1, "explain": "Người cùng công ty: không さん, không tôn kính ngữ. Dùng khiêm nhường ngữ cho hành động của phía mình." },
-      { "id": "B01-Q13", "type": "write", "prompt": "Tự giới thiệu: nêu tên, công ty và vai trò BrSE trong dự án này (2 câu).", "answer": "はじめまして。VNテックのミンと申[もう]します。本[ほん]プロジェクトでブリッジSEを担当[たんとう]させていただきます。", "explain": "Thay tên và công ty bằng thông tin của bạn." },
-      { "id": "B01-Q14", "type": "write", "prompt": "Nói với khách: “Tôi xin giải thích về thể chế phía công ty chúng tôi.”", "answer": "弊社[へいしゃ]側[がわ]の体制[たいせい]についてご説明[せつめい]いたします。" },
-      { "id": "B01-Q15", "type": "write", "prompt": "Nói với khách: “Khi tôi vắng mặt, PM Phong sẽ xử lý.”", "answer": "私[わたくし]が不在[ふざい]の場合[ばあい]は、PMのフォンが対応[たいおう]いたします。" },
-      { "id": "B01-Q16", "type": "write", "prompt": "Đề nghị khách liên lạc qua bạn làm đầu mối, mở đầu bằng một クッション言葉.", "answer": "恐[おそ]れ入[い]りますが、ご連絡[れんらく]は私[わたくし]を窓口[まどぐち]としていただけますでしょうか。" },
-      { "id": "B01-Q17", "type": "write", "prompt": "Nói với khách: “Giờ hỗ trợ là từ 10 giờ đến 19 giờ theo giờ Nhật.”", "answer": "対応[たいおう]時間[じかん]は日本[にほん]時間[じかん]の10時[じ]から19時[じ]までとなっております。", "explain": "Cũng có thể nói: 日本時間の10時から19時まで対応可能です。" },
-      { "id": "B01-Q18", "type": "write", "prompt": "Trả lời khách: “Lần này là hợp đồng 準委任 kiểu labo, nên nếu trong phạm vi công số hằng tháng thì chúng tôi sẽ điều chỉnh thứ tự ưu tiên để xử lý.”", "answer": "今回[こんかい]はラボ型[がた]の準委任[じゅんいにん]契約[けいやく]ですので、月[つき]ごとの工数[こうすう]の範囲内[はんいない]であれば、優先[ゆうせん]順位[じゅんい]を調整[ちょうせい]しながら対応[たいおう]いたします。" },
-      { "id": "B01-Q19", "type": "write", "prompt": "Khách hỏi một điều bạn chưa chắc. Nói rằng bạn sẽ kiểm tra và liên lạc lại trong hôm nay.", "answer": "確認[かくにん]して、本日中[ほんじつちゅう]にご連絡[れんらく]いたします。" },
-      { "id": "B01-Q20", "type": "write", "prompt": "Xác nhận lại với khách: “Họp định kỳ là 15 giờ thứ Ba hằng tuần, như vậy được không ạ?”", "answer": "定例会[ていれいかい]は毎週[まいしゅう]火曜日[かようび]の15時[じ]でよろしいでしょうか。" }
+      {
+        "id": "B01-Q01",
+        "type": "choice",
+        "question": "Lần đầu gặp khách, câu nêu tên nào phù hợp nhất?",
+        "options": [
+          "ミンさんです。",
+          "ミンと申します。",
+          "ミンでいらっしゃいます。",
+          "ミンとおっしゃいます。"
+        ],
+        "answer": 1,
+        "explain": "申す là khiêm nhường ngữ của 言う. いらっしゃる và おっしゃる là tôn kính ngữ, không dùng cho bản thân. Không gắn さん vào tên mình."
+      },
+      {
+        "id": "B01-Q02",
+        "type": "choice",
+        "question": "Khi nói với khách về công ty mình, dùng từ nào?",
+        "options": [
+          "御社",
+          "貴社",
+          "弊社",
+          "会社さん"
+        ],
+        "answer": 2,
+        "explain": "弊社 là cách nói khiêm nhường về công ty mình. 御社 và 貴社 chỉ công ty đối phương."
+      },
+      {
+        "id": "B01-Q03",
+        "type": "choice",
+        "question": "Trong mail gửi khách, gọi công ty khách là gì?",
+        "options": [
+          "貴社",
+          "御社",
+          "弊社",
+          "当社"
+        ],
+        "answer": 0,
+        "explain": "Văn viết dùng 貴社 (きしゃ), văn nói dùng 御社 (おんしゃ). 当社 là cách nói trung tính về công ty mình, dùng trong nội bộ hoặc tài liệu."
+      },
+      {
+        "id": "B01-Q04",
+        "type": "choice",
+        "question": "Hợp đồng nào có nghĩa vụ hoàn thành sản phẩm và chịu 契約不適合責任?",
+        "options": [
+          "準委任契約（履行割合型）",
+          "請負契約",
+          "派遣契約",
+          "ラボ型開発"
+        ],
+        "answer": 1,
+        "explain": "請負契約 cam kết 仕事の完成. Nếu sản phẩm không đúng nội dung hợp đồng, bên nhận phải sửa, giảm giá hoặc bồi thường."
+      },
+      {
+        "id": "B01-Q05",
+        "type": "choice",
+        "question": "Trong 準委任契約, bên nhận việc mang nghĩa vụ gì?",
+        "options": [
+          "完成義務",
+          "善管注意義務",
+          "検収義務",
+          "守秘義務のみ"
+        ],
+        "answer": 1,
+        "explain": "善管注意義務 (ぜんかんちゅういぎむ): thực hiện công việc với sự cẩn trọng mà người có chuyên môn được kỳ vọng."
+      },
+      {
+        "id": "B01-Q06",
+        "type": "choice",
+        "question": "Cách đọc đúng của 「進捗」 là gì?",
+        "options": [
+          "しんぽ",
+          "しんちょく",
+          "しんしょう",
+          "すすみ"
+        ],
+        "answer": 1,
+        "explain": "進捗 (しんちょく): tiến độ. Hay bị đọc nhầm thành しんぽ (進歩: tiến bộ)."
+      },
+      {
+        "id": "B01-Q07",
+        "type": "choice",
+        "question": "Cách đọc đúng của 「検収」 là gì?",
+        "options": [
+          "けんしゅ",
+          "けんしゅう",
+          "けんじゅう",
+          "けんさ"
+        ],
+        "answer": 1,
+        "explain": "検収 (けんしゅう): khách kiểm tra và chấp nhận sản phẩm đã bàn giao."
+      },
+      {
+        "id": "B01-Q08",
+        "type": "choice",
+        "question": "「ご連絡は私を＿＿としていただけますでしょうか。」 Chọn từ phù hợp.",
+        "options": [
+          "責任者",
+          "窓口",
+          "担当",
+          "体制"
+        ],
+        "answer": 1,
+        "explain": "〜を窓口とする: lấy ai đó làm đầu mối liên lạc."
+      },
+      {
+        "id": "B01-Q09",
+        "type": "choice",
+        "question": "Khách hỏi một điều bạn chưa nắm chắc. Câu trả lời nào đúng nhất?",
+        "options": [
+          "たぶん大丈夫だと思います。",
+          "わかりません。",
+          "確認して、後ほどご連絡いたします。",
+          "それは開発者に聞いてください。"
+        ],
+        "answer": 2,
+        "explain": "Không đoán và không đẩy việc cho khách. Nhận việc xác nhận về mình và hẹn trả lời; tốt hơn nữa là nêu thời hạn (本日中に, 明日の午前中までに)."
+      },
+      {
+        "id": "B01-Q10",
+        "type": "choice",
+        "question": "Câu nào dùng kính ngữ đúng khi bạn giải thích cho khách?",
+        "options": [
+          "体制についてご説明されます。",
+          "体制について説明してあげます。",
+          "体制についてご説明いたします。",
+          "体制についてご説明になります。"
+        ],
+        "answer": 2,
+        "explain": "Hành động của mình hướng tới khách dùng ご〜いたします. 〜される và ご〜になる là tôn kính ngữ cho hành động của đối phương. 〜てあげる nghe như ban ơn."
+      },
+      {
+        "id": "B01-Q11",
+        "type": "choice",
+        "question": "Dự án ký ラボ型. Khách hỏi có thêm được một chức năng nhỏ không. Câu trả lời nào đúng hướng nhất?",
+        "options": [
+          "契約にないので対応できません。",
+          "月の工数の範囲内で、優先順位を調整して対応いたします。",
+          "無料ですぐに対応いたします。",
+          "別途お見積りが必ず必要です。"
+        ],
+        "answer": 1,
+        "explain": "ラボ型 linh hoạt trong phạm vi công số hằng tháng; việc cần làm là thống nhất việc nào ưu tiên trước, việc nào lùi lại."
+      },
+      {
+        "id": "B01-Q12",
+        "type": "choice",
+        "question": "PM của bạn tên Phong. Khi nói với khách rằng Phong sẽ xử lý, câu nào đúng?",
+        "options": [
+          "フォンさんが対応されます。",
+          "フォンが対応いたします。",
+          "フォン様が対応いたします。",
+          "フォンさんが対応してくださいます。"
+        ],
+        "answer": 1,
+        "explain": "Người cùng công ty: không さん, không tôn kính ngữ. Dùng khiêm nhường ngữ cho hành động của phía mình."
+      },
+      {
+        "id": "B01-Q13",
+        "type": "write",
+        "prompt": "Tự giới thiệu: nêu tên, công ty và vai trò BrSE trong dự án này (2 câu).",
+        "answer": "はじめまして。VNテックのミンと申[もう]します。本[ほん]プロジェクトでブリッジSEを担当[たんとう]させていただきます。",
+        "explain": "Thay tên và công ty bằng thông tin của bạn."
+      },
+      {
+        "id": "B01-Q14",
+        "type": "write",
+        "prompt": "Nói với khách: “Tôi xin giải thích về thể chế phía công ty chúng tôi.”",
+        "answer": "弊社[へいしゃ]側[がわ]の体制[たいせい]についてご説明[せつめい]いたします。"
+      },
+      {
+        "id": "B01-Q15",
+        "type": "write",
+        "prompt": "Nói với khách: “Khi tôi vắng mặt, PM Phong sẽ xử lý.”",
+        "answer": "私[わたくし]が不在[ふざい]の場合[ばあい]は、PMのフォンが対応[たいおう]いたします。"
+      },
+      {
+        "id": "B01-Q16",
+        "type": "write",
+        "prompt": "Đề nghị khách liên lạc qua bạn làm đầu mối, mở đầu bằng một クッション言葉.",
+        "answer": "恐[おそ]れ入[い]りますが、ご連絡[れんらく]は私[わたくし]を窓口[まどぐち]としていただけますでしょうか。"
+      },
+      {
+        "id": "B01-Q17",
+        "type": "write",
+        "prompt": "Nói với khách: “Giờ hỗ trợ là từ 10 giờ đến 19 giờ theo giờ Nhật.”",
+        "answer": "対応[たいおう]時間[じかん]は日本[にほん]時間[じかん]の10時[じ]から19時[じ]までとなっております。",
+        "explain": "Cũng có thể nói: 日本時間の10時から19時まで対応可能です。"
+      },
+      {
+        "id": "B01-Q18",
+        "type": "write",
+        "prompt": "Trả lời khách: “Lần này là hợp đồng 準委任 kiểu labo, nên nếu trong phạm vi công số hằng tháng thì chúng tôi sẽ điều chỉnh thứ tự ưu tiên để xử lý.”",
+        "answer": "今回[こんかい]はラボ型[がた]の準委任[じゅんいにん]契約[けいやく]ですので、月[つき]ごとの工数[こうすう]の範囲内[はんいない]であれば、優先[ゆうせん]順位[じゅんい]を調整[ちょうせい]しながら対応[たいおう]いたします。"
+      },
+      {
+        "id": "B01-Q19",
+        "type": "write",
+        "prompt": "Khách hỏi một điều bạn chưa chắc. Nói rằng bạn sẽ kiểm tra và liên lạc lại trong hôm nay.",
+        "answer": "確認[かくにん]して、本日中[ほんじつちゅう]にご連絡[れんらく]いたします。"
+      },
+      {
+        "id": "B01-Q20",
+        "type": "write",
+        "prompt": "Xác nhận lại với khách: “Họp định kỳ là 15 giờ thứ Ba hằng tuần, như vậy được không ạ?”",
+        "answer": "定例会[ていれいかい]は毎週[まいしゅう]火曜日[かようび]の15時[じ]でよろしいでしょうか。"
+      }
     ]
   }
 }

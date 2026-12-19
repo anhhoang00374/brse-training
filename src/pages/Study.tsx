@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { DialogueView, MailCard, SimilarList, SituationCard } from '../components/content';
 import { cx, Empty, Icon, Jp, ProgressBar, SpeakButton } from '../components/ui';
 import { builtLessons, useLessons } from '../lib/data';
 import { setMark, useAppState, type Mark } from '../lib/store';
-import type { Lesson } from '../lib/types';
+import type { Dialogue, Lesson, Mail, Similar, Situation } from '../lib/types';
 
-type Kind = 'vocab' | 'phrases';
+const KINDS = [
+  { key: 'vocab', label: 'Từ vựng', unit: 'từ', cards: true },
+  { key: 'phrases', label: 'Mẫu câu', unit: 'câu', cards: true },
+  { key: 'dialogues', label: 'Hội thoại', unit: 'hội thoại', cards: false },
+  { key: 'situations', label: 'Tình huống xử lý', unit: 'tình huống', cards: false },
+  { key: 'mails', label: 'Viết mail', unit: 'mail', cards: false },
+] as const;
+type Kind = (typeof KINDS)[number]['key'];
 type Filter = 'todo' | 'all' | 'known';
 type Mode = 'jp-vi' | 'vi-jp' | 'quiz';
 
@@ -17,14 +25,29 @@ interface Card {
   vi: string;
   detail?: { jp: string; vi: string };
   note?: string;
+  similar?: Similar[];
 }
 
+/** Một mục ôn tập dạng bài (không phải thẻ): hội thoại, tình huống hoặc mail. */
+type Scenario =
+  | { id: string; lessonId: string; kind: 'dialogues'; data: Dialogue }
+  | { id: string; lessonId: string; kind: 'situations'; data: Situation }
+  | { id: string; lessonId: string; kind: 'mails'; data: Mail };
+
 function toCards(lessons: Lesson[], kind: Kind): Card[] {
-  return lessons.flatMap((l) =>
-    kind === 'vocab'
-      ? l.jp.vocab.map((v) => ({ id: v.id, lessonId: l.id, jp: v.word, reading: v.reading, vi: v.meaning, detail: { jp: v.example, vi: v.exampleVi }, note: v.note }))
-      : l.jp.phrases.map((p) => ({ id: p.id, lessonId: l.id, jp: p.jp, vi: p.vi, note: p.note })),
-  );
+  if (kind === 'vocab')
+    return lessons.flatMap((l) =>
+      l.jp.vocab.map((v) => ({ id: v.id, lessonId: l.id, jp: v.word, reading: v.reading, vi: v.meaning, detail: { jp: v.example, vi: v.exampleVi }, note: v.note, similar: v.similar })),
+    );
+  if (kind === 'phrases') return lessons.flatMap((l) => l.jp.phrases.map((p) => ({ id: p.id, lessonId: l.id, jp: p.jp, vi: p.vi, note: p.note })));
+  return [];
+}
+
+function toScenarios(lessons: Lesson[], kind: Kind): Scenario[] {
+  if (kind === 'dialogues') return lessons.flatMap((l) => l.jp.dialogues.map((d) => ({ id: d.id, lessonId: l.id, kind, data: d })));
+  if (kind === 'situations') return lessons.flatMap((l) => l.jp.situations.map((d) => ({ id: d.id, lessonId: l.id, kind, data: d })));
+  if (kind === 'mails') return lessons.flatMap((l) => l.jp.mails.map((d) => ({ id: d.id, lessonId: l.id, kind, data: d })));
+  return [];
 }
 
 function shuffled<T>(list: T[]): T[] {
@@ -40,22 +63,28 @@ export default function Study() {
   const state = useAppState();
   const [params, setParams] = useSearchParams();
   const fallback = state.lastLesson && builtLessons.some((l) => l.id === state.lastLesson) ? state.lastLesson : builtLessons[0]?.id;
-  const selected = useMemo(() => {
-    const ids = (params.get('bai') ?? fallback ?? '').split(',').filter((id) => builtLessons.some((l) => l.id === id));
-    return ids;
-  }, [params, fallback]);
-  const kind: Kind = params.get('loai') === 'phrases' ? 'phrases' : 'vocab';
+  const selected = useMemo(
+    () => (params.get('bai') ?? fallback ?? '').split(',').filter((id) => builtLessons.some((l) => l.id === id)),
+    [params, fallback],
+  );
+  const kindInfo = KINDS.find((k) => k.key === params.get('loai')) ?? KINDS[0];
+  const kind = kindInfo.key;
   const [filter, setFilter] = useState<Filter>('todo');
   const [mode, setMode] = useState<Mode>('jp-vi');
   const [deck, setDeck] = useState<Card[] | null>(null);
+  const [scenarios, setScenarios] = useState<Scenario[] | null>(null);
 
   const { lessons, loading } = useLessons(selected);
   const cards = useMemo(() => toCards(lessons, kind), [lessons, kind]);
+  const items = useMemo(() => toScenarios(lessons, kind), [lessons, kind]);
+  const pool: { id: string }[] = kindInfo.cards ? cards : items;
+  const inFilter = (id: string, f: Filter) => (f === 'all' ? true : f === 'known' ? state.marks[id] === 'known' : state.marks[id] !== 'known');
   const counts = {
-    all: cards.length,
-    known: cards.filter((c) => state.marks[c.id] === 'known').length,
-    todo: cards.filter((c) => state.marks[c.id] !== 'known').length,
+    all: pool.length,
+    known: pool.filter((c) => inFilter(c.id, 'known')).length,
+    todo: pool.filter((c) => inFilter(c.id, 'todo')).length,
   };
+  const labels = kindInfo.cards ? { todo: 'Chưa thuộc', known: 'Đã thuộc' } : { todo: 'Cần luyện', known: 'Đã vững' };
 
   const setParam = (key: string, value: string) => {
     const next = new URLSearchParams(params);
@@ -68,20 +97,24 @@ export default function Study() {
   };
 
   const start = () => {
-    const pool = cards.filter((c) => (filter === 'all' ? true : filter === 'known' ? state.marks[c.id] === 'known' : state.marks[c.id] !== 'known'));
-    setDeck(shuffled(pool));
+    if (kindInfo.cards) setDeck(shuffled(cards.filter((c) => inFilter(c.id, filter))));
+    else setScenarios(items.filter((c) => inFilter(c.id, filter)));
   };
 
   if (builtLessons.length === 0) return <Empty title="Chưa có bài học nào">Hãy dựng bài đầu tiên trước.</Empty>;
 
-  if (deck) return <Session deck={deck} all={cards} mode={mode} kind={kind} onExit={() => setDeck(null)} />;
+  if (deck && (kind === 'vocab' || kind === 'phrases')) return <Session deck={deck} all={cards} mode={mode} kind={kind} onExit={() => setDeck(null)} />;
+  if (scenarios) return <ScenarioSession items={scenarios} unit={kindInfo.unit} onExit={() => setScenarios(null)} />;
 
   return (
     <>
       <div className="lesson-head">
         <p className="eyebrow">Học tiếng Nhật</p>
-        <h1>Ôn từ vựng và mẫu câu</h1>
-        <p className="lead">Chọn bài, chọn nội dung và cách học. Kết quả “đã thuộc / chưa thuộc” được lưu lại và dùng chung với trang bài học.</p>
+        <h1>Ôn tập tiếng Nhật theo bài</h1>
+        <p className="lead">
+          Chọn bài, chọn nội dung muốn ôn: thẻ từ vựng và mẫu câu, nhập vai hội thoại, xử lý tình huống, hoặc viết mail. Kết quả đánh dấu được lưu lại và dùng chung với
+          trang bài học.
+        </p>
       </div>
 
       <section className="card">
@@ -106,15 +139,14 @@ export default function Study() {
       <section className="card">
         <h2>2. Nội dung và cách học</h2>
         <div className="option-grid">
-          <fieldset>
+          <fieldset className="wide">
             <legend>Nội dung</legend>
             <div className="chips">
-              <button type="button" className={cx('chip', kind === 'vocab' && 'on')} aria-pressed={kind === 'vocab'} onClick={() => setParam('loai', 'vocab')}>
-                Từ vựng
-              </button>
-              <button type="button" className={cx('chip', kind === 'phrases' && 'on')} aria-pressed={kind === 'phrases'} onClick={() => setParam('loai', 'phrases')}>
-                Mẫu câu
-              </button>
+              {KINDS.map((k) => (
+                <button key={k.key} type="button" className={cx('chip', kind === k.key && 'on')} aria-pressed={kind === k.key} onClick={() => setParam('loai', k.key)}>
+                  {k.label}
+                </button>
+              ))}
             </div>
           </fieldset>
           <fieldset>
@@ -122,8 +154,8 @@ export default function Study() {
             <div className="chips">
               {(
                 [
-                  ['todo', `Chưa thuộc ${counts.todo}`],
-                  ['known', `Đã thuộc ${counts.known}`],
+                  ['todo', `${labels.todo} ${counts.todo}`],
+                  ['known', `${labels.known} ${counts.known}`],
                   ['all', `Tất cả ${counts.all}`],
                 ] as const
               ).map(([key, label]) => (
@@ -133,26 +165,31 @@ export default function Study() {
               ))}
             </div>
           </fieldset>
-          <fieldset>
-            <legend>Cách học</legend>
-            <div className="chips">
-              {(
-                [
-                  ['jp-vi', 'Thẻ: Nhật → Việt'],
-                  ['vi-jp', 'Thẻ: Việt → Nhật'],
-                  ['quiz', 'Trắc nghiệm'],
-                ] as const
-              ).map(([key, label]) => (
-                <button key={key} type="button" className={cx('chip', mode === key && 'on')} aria-pressed={mode === key} onClick={() => setMode(key)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+          {kindInfo.cards && (
+            <fieldset>
+              <legend>Cách học</legend>
+              <div className="chips">
+                {(
+                  [
+                    ['jp-vi', 'Thẻ: Nhật → Việt'],
+                    ['vi-jp', 'Thẻ: Việt → Nhật'],
+                    ['quiz', 'Trắc nghiệm'],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button key={key} type="button" className={cx('chip', mode === key && 'on')} aria-pressed={mode === key} onClick={() => setMode(key)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
         </div>
+        {kind === 'dialogues' && <p className="muted small">Mỗi hội thoại mở ở chế độ nhập vai: lời của khách tự đọc lên, tới lượt bạn thì dừng chờ bạn nói.</p>}
+        {kind === 'situations' && <p className="muted small">Mỗi tình huống: đọc bối cảnh, tự nói câu trả lời, rồi mở cách xử lý và câu mẫu để so sánh.</p>}
+        {kind === 'mails' && <p className="muted small">Mỗi mail: đọc bối cảnh, tự viết, rồi mở mail mẫu để so sánh cấu trúc và cách diễn đạt.</p>}
         <div className="row">
           <button type="button" className="btn primary" onClick={start} disabled={loading || counts[filter] === 0}>
-            <Icon name="play" /> Bắt đầu học {counts[filter]} {kind === 'vocab' ? 'từ' : 'câu'}
+            <Icon name="play" /> Bắt đầu {counts[filter]} {kindInfo.unit}
           </button>
           {!loading && selected.length > 0 && counts[filter] === 0 && <span className="muted small">Không có mục nào trong phạm vi này.</span>}
           {selected.length === 0 && <span className="muted small">Chọn ít nhất một bài.</span>}
@@ -162,7 +199,64 @@ export default function Study() {
   );
 }
 
-function Session({ deck, all, mode, kind, onExit }: { deck: Card[]; all: Card[]; mode: Mode; kind: Kind; onExit: () => void }) {
+/** Lượt ôn dạng bài: lần lượt từng hội thoại, tình huống hoặc mail, tự chấm sau mỗi mục. */
+function ScenarioSession({ items, unit, onExit }: { items: Scenario[]; unit: string; onExit: () => void }) {
+  const [pos, setPos] = useState(0);
+  const [result, setResult] = useState({ known: 0, unknown: 0 });
+  const item = items[pos];
+
+  const grade = (mark: Mark) => {
+    setMark(item.id, mark);
+    setResult((r) => ({ ...r, [mark]: r[mark] + 1 }));
+    setPos(pos + 1);
+    window.scrollTo(0, 0);
+  };
+
+  if (!item)
+    return (
+      <section className="card center">
+        <h1>Xong lượt ôn</h1>
+        <p className="lead">
+          Đã vững <b>{result.known}</b> / {items.length} {unit}. Còn <b>{result.unknown}</b> mục cần luyện lại.
+        </p>
+        <div className="row center">
+          <button type="button" className="btn primary" onClick={onExit}>
+            Chọn nội dung khác
+          </button>
+        </div>
+      </section>
+    );
+
+  return (
+    <div className="session wide">
+      <div className="toolbar">
+        <button type="button" className="btn ghost" onClick={onExit}>
+          <Icon name="back" /> Thoát
+        </button>
+        <span className="muted">
+          {pos + 1} / {items.length} · {item.lessonId}
+        </span>
+      </div>
+      <ProgressBar value={pos} max={items.length} label="Tiến độ lượt ôn" />
+      <div className="scenario" key={item.id}>
+        {item.kind === 'dialogues' && <DialogueView dialogue={item.data} startMode="role" />}
+        {item.kind === 'situations' && <SituationCard situation={item.data} />}
+        {item.kind === 'mails' && <MailCard mail={item.data} />}
+      </div>
+      <p className="muted small">Làm xong mục này, tự chấm để sang mục tiếp theo:</p>
+      <div className="grade-row">
+        <button type="button" className="btn grade unknown" onClick={() => grade('unknown')}>
+          Cần luyện lại
+        </button>
+        <button type="button" className="btn grade known" onClick={() => grade('known')}>
+          Đã vững
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Session({ deck, all, mode, kind, onExit }: { deck: Card[]; all: Card[]; mode: Mode; kind: 'vocab' | 'phrases'; onExit: () => void }) {
   const [queue, setQueue] = useState(deck);
   const [pos, setPos] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -324,6 +418,9 @@ function Session({ deck, all, mode, kind, onExit }: { deck: Card[]; all: Card[];
                   </div>
                 )}
                 {card.note && <div className="note">{card.note}</div>}
+                <div className="flash-similar" onClick={(e) => e.stopPropagation()}>
+                  <SimilarList items={card.similar} />
+                </div>
               </div>
             ) : (
               <p className="muted small">Tự trả lời trong đầu rồi bấm vào thẻ (hoặc phím Space) để lật.</p>

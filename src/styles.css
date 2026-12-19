@@ -1007,6 +1007,97 @@ a.lesson-row:hover {
   background: var(--you-soft);
 }
 
+/* Cách nói gần nghĩa */
+.similar {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.similar-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+.similar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.similar li + li {
+  margin-top: 0.3rem;
+}
+.similar .jp {
+  margin-right: 0.5rem;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.9;
+}
+.similar-note {
+  color: var(--muted);
+}
+.card > .similar {
+  margin-top: 1rem;
+  font-size: 0.93rem;
+}
+.jp.inline {
+  font-size: 1em;
+  line-height: inherit;
+}
+
+/* Tình huống và mail */
+.model-line {
+  margin-top: 0.5rem;
+}
+.model-line + .model-line {
+  padding-top: 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.callout ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.3rem;
+}
+.mail {
+  margin: 0.2rem 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.mail-subject {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-weight: 600;
+}
+.mail-label {
+  flex: none;
+  margin-top: 0.55rem;
+  padding: 0 0.45rem;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.mail-body {
+  padding: 0.6rem 1rem 0.9rem;
+}
+.mail-line {
+  padding: 0.25rem 0;
+}
+.mail-line .row {
+  justify-content: space-between;
+}
+
 /* Ngữ pháp, mẫu câu */
 .pattern {
   display: flex;
@@ -1211,6 +1302,20 @@ legend {
 .session {
   max-width: 720px;
   margin: 0 auto;
+}
+.session.wide {
+  max-width: 900px;
+}
+.scenario {
+  margin-top: 1.25rem;
+}
+fieldset.wide {
+  grid-column: 1 / -1;
+}
+.flash-similar {
+  width: 100%;
+  text-align: left;
+  cursor: default;
 }
 .flash {
   margin: 1.25rem 0;

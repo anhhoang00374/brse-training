@@ -31,6 +31,12 @@ export interface Exercise {
   answer: string;
 }
 
+/** Cách nói trùng nghĩa hoặc gần nghĩa, kèm khác biệt về sắc thái và hoàn cảnh dùng. */
+export interface Similar {
+  jp: string;
+  note: string;
+}
+
 export interface Vocab {
   id: string;
   word: string;
@@ -40,6 +46,7 @@ export interface Vocab {
   example: string;
   exampleVi: string;
   note?: string;
+  similar?: Similar[];
 }
 
 export interface Grammar {
@@ -47,6 +54,7 @@ export interface Grammar {
   pattern: string;
   meaning: string;
   usage: string;
+  similar?: Similar[];
   examples: { jp: string; vi: string }[];
 }
 
@@ -66,6 +74,27 @@ export interface Dialogue {
   you: string;
   lines: { role: string; jp: string; vi: string }[];
   notes?: string[];
+}
+
+/** Tình huống xử lý: bối cảnh, cách xử lý đúng của BrSE, câu trả lời mẫu và câu nên tránh. */
+export interface Situation {
+  id: string;
+  title: string;
+  context: string;
+  approach: string[];
+  model: { jp: string; vi: string }[];
+  avoid?: { jp: string; why: string }[];
+}
+
+/** Mẫu mail công việc: mỗi phần tử của body là một dòng hoặc một đoạn. */
+export interface Mail {
+  id: string;
+  title: string;
+  situation: string;
+  subject: string;
+  subjectVi: string;
+  body: { jp: string; vi: string }[];
+  points: string[];
 }
 
 export type Practice =
@@ -92,6 +121,8 @@ export interface Lesson {
     grammar: Grammar[];
     phrases: Phrase[];
     dialogues: Dialogue[];
+    situations: Situation[];
+    mails: Mail[];
     practice: Practice[];
   };
 }

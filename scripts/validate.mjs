@@ -16,8 +16,8 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
 // Ngưỡng tối thiểu cho một bài thường (bài checkpoint thiên về thực hành nên ngưỡng thấp hơn).
 const MIN = {
-  normal: { vocab: 35, grammar: 4, phrases: 15, dialogues: 2, practice: 15, exercises: 3, sections: 3 },
-  checkpoint: { vocab: 15, grammar: 0, phrases: 10, dialogues: 3, practice: 15, exercises: 3, sections: 1 },
+  normal: { vocab: 35, grammar: 4, phrases: 15, dialogues: 2, situations: 3, mails: 1, practice: 15, exercises: 3, sections: 3, vocabSimilar: 15 },
+  checkpoint: { vocab: 15, grammar: 0, phrases: 10, dialogues: 3, situations: 3, mails: 1, practice: 15, exercises: 3, sections: 1, vocabSimilar: 0 },
 };
 
 const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -41,6 +41,17 @@ function checkJp(where, value) {
   const missing = uncoveredKanji(value);
   if (missing.length) err(where, `kanji chưa có furigana: ${[...new Set(missing)].join(' ')}  →  ${value}`);
   if (/\[[^\]]*[\u4E00-\u9FFF][^\]]*\]/.test(value)) err(where, `furigana chứa kanji  →  ${value}`);
+}
+
+// Cách nói gần nghĩa: mỗi mục phải có câu tiếng Nhật (đủ furigana) và ghi chú khác biệt.
+function checkSimilar(where, list) {
+  if (list === undefined) return 0;
+  if (!Array.isArray(list)) return err(where, 'similar phải là mảng'), 0;
+  for (const s of list) {
+    checkJp(`${where} similar`, s.jp);
+    if (!isStr(s.note)) err(where, `similar "${s.jp}" thiếu note (khác biệt về nghĩa, sắc thái, hoàn cảnh dùng)`);
+  }
+  return list.length;
 }
 
 function checkIds(where, items, prefix) {
@@ -98,10 +109,13 @@ for (const file of files) {
   count('jp.grammar', jp.grammar, min.grammar);
   count('jp.phrases', jp.phrases, min.phrases);
   count('jp.dialogues', jp.dialogues, min.dialogues);
+  count('jp.situations', jp.situations, min.situations);
+  count('jp.mails', jp.mails, min.mails);
   count('jp.practice', jp.practice, min.practice);
 
   checkIds(`${id} vocab`, jp.vocab ?? [], `${id}-V`);
   const words = new Set();
+  let vocabWithSimilar = 0;
   for (const v of jp.vocab ?? []) {
     for (const k of ['word', 'reading', 'type', 'meaning', 'example', 'exampleVi']) if (!isStr(v[k])) err(v.id, `từ vựng thiếu ${k}`);
     if (isStr(v.word) && /[[\]{}|]/.test(v.word)) err(v.id, 'word không được chứa cú pháp furigana');
@@ -113,12 +127,16 @@ for (const file of files) {
       else taught.set(v.word, id);
     }
     checkJp(`${v.id} example`, v.example);
+    if (checkSimilar(v.id, v.similar) > 0) vocabWithSimilar++;
   }
+  if (vocabWithSimilar < min.vocabSimilar)
+    err(id, `mới có ${vocabWithSimilar} từ có similar (cách nói gần nghĩa), cần ít nhất ${min.vocabSimilar}. Từ nào có từ trùng nghĩa, gần nghĩa hoặc dễ nhầm thì phải liệt kê`);
 
   checkIds(`${id} grammar`, jp.grammar ?? [], `${id}-G`);
   for (const g of jp.grammar ?? []) {
     for (const k of ['pattern', 'meaning', 'usage']) if (!isStr(g[k])) err(g.id, `ngữ pháp thiếu ${k}`);
     checkJp(`${g.id} pattern`, g.pattern);
+    if (checkSimilar(g.id, g.similar) === 0) err(g.id, 'mẫu ngữ pháp cần similar: ít nhất 1 cách nói tương tự kèm khác biệt');
     if (!Array.isArray(g.examples) || g.examples.length < 2) err(g.id, 'cần ít nhất 2 ví dụ');
     for (const ex of g.examples ?? []) {
       checkJp(`${g.id} example`, ex.jp);
@@ -147,6 +165,34 @@ for (const file of files) {
       if (!isStr(line.vi)) err(d.id, `lượt ${i + 1}: thiếu bản dịch`);
     });
     if (!Array.isArray(d.notes) || d.notes.length < 2) warn(d.id, 'nên có ít nhất 2 ghi chú phân tích hội thoại');
+  }
+
+  checkIds(`${id} situations`, jp.situations ?? [], `${id}-S`);
+  for (const st of jp.situations ?? []) {
+    for (const k of ['title', 'context']) if (!isStr(st[k])) err(st.id, `tình huống thiếu ${k}`);
+    if (!Array.isArray(st.approach) || st.approach.length < 2) err(st.id, 'cần ít nhất 2 bước xử lý (approach)');
+    if (!Array.isArray(st.model) || st.model.length < 1) err(st.id, 'cần ít nhất 1 câu trả lời mẫu (model)');
+    for (const m of st.model ?? []) {
+      checkJp(`${st.id} model`, m.jp);
+      if (!isStr(m.vi)) err(st.id, 'câu mẫu thiếu bản dịch');
+    }
+    if (!Array.isArray(st.avoid) || st.avoid.length < 1) err(st.id, 'cần ít nhất 1 câu nên tránh (avoid) kèm lý do');
+    for (const a of st.avoid ?? []) {
+      checkJp(`${st.id} avoid`, a.jp);
+      if (!isStr(a.why)) err(st.id, 'câu nên tránh thiếu lý do (why)');
+    }
+  }
+
+  checkIds(`${id} mails`, jp.mails ?? [], `${id}-M`);
+  for (const mail of jp.mails ?? []) {
+    for (const k of ['title', 'situation', 'subjectVi']) if (!isStr(mail[k])) err(mail.id, `mail thiếu ${k}`);
+    checkJp(`${mail.id} subject`, mail.subject);
+    if (!Array.isArray(mail.body) || mail.body.length < 5) err(mail.id, `thân mail cần ít nhất 5 dòng (có ${mail.body?.length ?? 0})`);
+    (mail.body ?? []).forEach((line, i) => {
+      checkJp(`${mail.id} dòng ${i + 1}`, line.jp);
+      if (!isStr(line.vi)) err(mail.id, `dòng ${i + 1}: thiếu bản dịch`);
+    });
+    if (!Array.isArray(mail.points) || mail.points.length < 2) err(mail.id, 'cần ít nhất 2 ghi chú (points) về cấu trúc và cách diễn đạt');
   }
 
   checkIds(`${id} practice`, jp.practice ?? [], `${id}-Q`);

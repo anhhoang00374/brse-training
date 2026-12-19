@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { DialogueView, MailCard, SimilarList, SituationCard } from '../components/content';
 import { cx, Empty, Icon, Jp, Markdown, MarkButtons, SectionDone, SpeakButton } from '../components/ui';
 import { allLessons, builtIds, docUrl, phaseOf, useLessons } from '../lib/data';
 import { update, useAppState, type Section } from '../lib/store';
-import { speak, stopSpeaking, ttsSupported } from '../lib/tts';
-import type { Dialogue, Exercise, Lesson, Practice } from '../lib/types';
+import type { Exercise, Lesson, Practice } from '../lib/types';
 
 const TABS: { key: string; label: string; section?: Section }[] = [
   { key: 'tong-quan', label: 'Tổng quan' },
@@ -13,6 +13,7 @@ const TABS: { key: string; label: string; section?: Section }[] = [
   { key: 'ngu-phap', label: 'Ngữ pháp', section: 'grammar' },
   { key: 'mau-cau', label: 'Mẫu câu', section: 'phrases' },
   { key: 'hoi-thoai', label: 'Hội thoại', section: 'dialogues' },
+  { key: 'tinh-huong', label: 'Tình huống, mail', section: 'situations' },
   { key: 'luyen-tap', label: 'Luyện tập', section: 'practice' },
 ];
 
@@ -85,6 +86,7 @@ export default function LessonPage() {
         {active.key === 'ngu-phap' && <GrammarTab lesson={lesson} />}
         {active.key === 'mau-cau' && <PhraseTab lesson={lesson} />}
         {active.key === 'hoi-thoai' && <DialogueTab lesson={lesson} />}
+        {active.key === 'tinh-huong' && <ApplyTab lesson={lesson} />}
         {active.key === 'luyen-tap' && <PracticeTab lesson={lesson} />}
       </div>
 
@@ -115,7 +117,8 @@ function Overview({ lesson }: { lesson: Lesson }) {
     { tab: 'tu-vung', section: 'vocab', title: 'Từ vựng', detail: `${lesson.jp.vocab.length} từ dùng trong chủ đề này. Học bằng danh sách, sau đó luyện flashcard.` },
     { tab: 'ngu-phap', section: 'grammar', title: 'Ngữ pháp', detail: `${lesson.jp.grammar.length} mẫu diễn đạt cần dùng thành thạo.` },
     { tab: 'mau-cau', section: 'phrases', title: 'Mẫu câu', detail: `${lesson.jp.phrases.length} câu nói sẵn, đọc to theo giọng đọc.` },
-    { tab: 'hoi-thoai', section: 'dialogues', title: 'Hội thoại', detail: `${lesson.jp.dialogues.length} tình huống với khách. Nghe, đọc theo, rồi nhập vai.` },
+    { tab: 'hoi-thoai', section: 'dialogues', title: 'Hội thoại', detail: `${lesson.jp.dialogues.length} hội thoại với khách. Nghe, đọc theo, rồi nhập vai.` },
+    { tab: 'tinh-huong', section: 'situations', title: 'Tình huống và mail', detail: `${lesson.jp.situations.length} tình huống cần xử lý và ${lesson.jp.mails.length} mẫu mail. Tự làm trước, xem mẫu sau.` },
     { tab: 'luyen-tap', section: 'practice', title: 'Luyện tập', detail: `${lesson.jp.practice.length} câu ôn, gồm trắc nghiệm và nói/viết câu.` },
   ] as const;
   return (
@@ -292,6 +295,7 @@ function VocabTab({ lesson }: { lesson: Lesson }) {
                 {v.type}
               </div>
               {v.note && <div className="note">{v.note}</div>}
+              <SimilarList items={v.similar} />
             </div>
             <div className="vocab-example">
               <div className="row tight">
@@ -337,6 +341,7 @@ function GrammarTab({ lesson }: { lesson: Lesson }) {
               </li>
             ))}
           </ul>
+          <SimilarList items={g.similar} label="Cách nói tương tự và khác biệt" />
         </section>
       ))}
       <SectionDone lessonId={lesson.id} section="grammar">
@@ -407,165 +412,27 @@ function DialogueTab({ lesson }: { lesson: Lesson }) {
   );
 }
 
-function DialogueView({ dialogue }: { dialogue: Dialogue }) {
-  const { settings } = useAppState();
-  const lines = dialogue.lines;
-  const [mode, setMode] = useState<'read' | 'role'>('read');
-  const [shown, setShown] = useState(0); // chế độ nhập vai: số lượt lời đã hiện
-  const [playing, setPlaying] = useState<number | null>(null);
-  const nameOf = (key: string) => {
-    const role = dialogue.roles.find((r) => r.key === key);
-    return role?.short ?? role?.name ?? key;
-  };
-
-  useEffect(() => stopSpeaking, []);
-
-  const stop = () => {
-    stopSpeaking();
-    setPlaying(null);
-  };
-
-  const playAll = (from = 0) => {
-    if (from >= lines.length) return setPlaying(null);
-    setPlaying(from);
-    speak(lines[from].jp, settings.rate, (ok) => (ok ? playAll(from + 1) : setPlaying(null)));
-  };
-
-  // Nhập vai: tự hiện và đọc lời của người đối diện, dừng lại khi tới lượt của người học.
-  // silent = không đọc nữa (người học vừa bấm nghe câu khác hoặc bấm dừng), chỉ hiện lời cho tới lượt kế tiếp.
-  const runFrom = (i: number, silent = false) => {
-    if (i >= lines.length || lines[i].role === dialogue.you) {
-      setShown(i);
-      setPlaying(null);
-      return;
-    }
-    setShown(i + 1);
-    if (silent || !ttsSupported) return runFrom(i + 1, silent);
-    setPlaying(i);
-    speak(lines[i].jp, settings.rate, (ok) => runFrom(i + 1, !ok));
-  };
-
-  const switchMode = (next: 'read' | 'role') => {
-    stop();
-    setMode(next);
-    setShown(0);
-  };
-
-  const visible = mode === 'read' ? lines.length : shown;
-  const yourTurn = mode === 'role' && shown < lines.length && lines[shown].role === dialogue.you && playing === null;
-  const notStarted = mode === 'role' && shown === 0 && playing === null && lines[0].role !== dialogue.you;
-  const finished = mode === 'role' && shown >= lines.length;
-
+function ApplyTab({ lesson }: { lesson: Lesson }) {
   return (
-    <section className="card dialogue">
-      <h3 lang="ja">{dialogue.title}</h3>
-      <p className="situation">
-        <b>Tình huống.</b> {dialogue.situation}
-      </p>
-      <p className="roles">
-        {dialogue.roles.map((r) => (
-          <span key={r.key} className={cx('role-tag', r.key === dialogue.you && 'you')} lang="ja">
-            {r.name}
-            {r.key === dialogue.you && <span lang="vi"> · vai của bạn</span>}
-          </span>
-        ))}
-      </p>
-
+    <>
       <div className="toolbar">
-        <div className="chips" role="group" aria-label="Chế độ học hội thoại">
-          <button type="button" className={cx('chip', mode === 'read' && 'on')} aria-pressed={mode === 'read'} onClick={() => switchMode('read')}>
-            Đọc và nghe
-          </button>
-          <button type="button" className={cx('chip', mode === 'role' && 'on')} aria-pressed={mode === 'role'} onClick={() => switchMode('role')}>
-            Nhập vai
-          </button>
-        </div>
-        <div className="row">
-          <label className="check">
-            <input type="checkbox" checked={settings.translation} onChange={(e) => update((s) => void (s.settings.translation = e.target.checked))} />
-            Hiện bản dịch
-          </label>
-          {mode === 'read' &&
-            ttsSupported &&
-            (playing === null ? (
-              <button type="button" className="btn ghost" onClick={() => playAll(0)}>
-                <Icon name="play" /> Nghe cả hội thoại
-              </button>
-            ) : (
-              <button type="button" className="btn ghost" onClick={stop}>
-                <Icon name="stop" /> Dừng
-              </button>
-            ))}
-        </div>
+        <p className="muted">Mỗi tình huống và mỗi mail: tự làm trước, sau đó mới mở phần mẫu để so sánh.</p>
+        <Link to={`/hoc?bai=${lesson.id}&loai=situations`} className="btn primary">
+          Ôn ở trang Học tiếng Nhật
+        </Link>
       </div>
-
-      {mode === 'role' && (
-        <p className="muted small">
-          Lời của người đối diện tự hiện ra và được đọc lên. Tới lượt bạn, hãy nói to câu của mình dựa trên gợi ý tiếng Việt, rồi mới xem câu mẫu.
-        </p>
-      )}
-
-      <ol className="lines">
-        {lines.slice(0, visible).map((line, i) => (
-          <li key={i} className={cx('line', line.role === dialogue.you && 'you', playing === i && 'playing')}>
-            <span className="speaker" lang="ja">
-              {nameOf(line.role)}
-            </span>
-            <div className="bubble">
-              <div className="row tight">
-                <Jp text={line.jp} />
-                <SpeakButton text={line.jp} />
-              </div>
-              {settings.translation && <div className="vi">{line.vi}</div>}
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      {notStarted && (
-        <button type="button" className="btn primary" onClick={() => runFrom(0)}>
-          <Icon name="play" /> Bắt đầu nhập vai
-        </button>
-      )}
-      {yourTurn && (
-        <div className="your-turn">
-          <strong>Lượt của bạn ({nameOf(dialogue.you)})</strong>
-          <p>Hãy nói bằng tiếng Nhật: “{lines[shown].vi}”</p>
-          <button
-            type="button"
-            className="btn primary"
-            onClick={() => {
-              setShown(shown + 1);
-              setPlaying(shown);
-              if (!ttsSupported) return runFrom(shown + 1);
-              speak(lines[shown].jp, settings.rate, (ok) => runFrom(shown + 1, !ok));
-            }}
-          >
-            <Icon name="eye" /> Xem và nghe câu mẫu
-          </button>
-        </div>
-      )}
-      {finished && (
-        <div className="your-turn">
-          <strong>Hết hội thoại.</strong>
-          <p>Lặp lại cho tới khi bạn nói được các câu của mình mà không cần xem câu mẫu.</p>
-          <button type="button" className="btn ghost" onClick={() => switchMode('role')}>
-            Nhập vai lại từ đầu
-          </button>
-        </div>
-      )}
-
-      {dialogue.notes && dialogue.notes.length > 0 && (mode === 'read' || finished) && (
-        <div className="callout">
-          <strong>Điểm cần chú ý</strong>
-          <ul>
-            {dialogue.notes.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </section>
+      <h2 className="tab-title">Tình huống xử lý</h2>
+      {lesson.jp.situations.map((s, i) => (
+        <SituationCard key={s.id} situation={s} index={i + 1} />
+      ))}
+      <h2 className="tab-title">Mẫu mail</h2>
+      {lesson.jp.mails.map((m, i) => (
+        <MailCard key={m.id} mail={m} index={i + 1} />
+      ))}
+      <SectionDone lessonId={lesson.id} section="situations">
+        Tự xử lý được các tình huống và tự viết lại được mail mà không nhìn mẫu thì đánh dấu hoàn thành.
+      </SectionDone>
+    </>
   );
 }
 

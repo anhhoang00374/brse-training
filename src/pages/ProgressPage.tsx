@@ -10,6 +10,7 @@ const SECTION_LABEL: Record<(typeof SECTIONS)[number], string> = {
   grammar: 'Ngữ pháp',
   phrases: 'Mẫu câu',
   dialogues: 'Hội thoại',
+  situations: 'Tình huống, mail',
   practice: 'Luyện tập',
 };
 

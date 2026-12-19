@@ -1,4 +1,6 @@
 // Xuất tài liệu Word (A4, để in) cho từng bài học từ content/lessons/*.json
+// Tài liệu in chỉ gồm phần tiếng Nhật để học thuộc: từ vựng, ngữ pháp, mẫu câu, hội thoại.
+// Phần kỹ thuật, bài tập ôn, tình huống và mail học trên web app.
 // Dùng: node scripts/build-docs.mjs          -> xuất tất cả các bài
 //       node scripts/build-docs.mjs B01 B02  -> chỉ xuất các bài chỉ định
 import fs from 'node:fs';
@@ -11,7 +13,6 @@ import {
   Footer,
   HeadingLevel,
   ImportedXmlComponent,
-  LeaderType,
   LevelFormat,
   Packer,
   PageNumber,
@@ -20,7 +21,6 @@ import {
   Table,
   TableCell,
   TableRow,
-  TabStopType,
   TextRun,
   WidthType,
 } from 'docx';
@@ -125,6 +125,17 @@ function table(widths, rows) {
 
 const gap = (after = 120) => new Paragraph({ children: [], spacing: { after } });
 
+/** Các dòng "cách nói gần nghĩa": từ/mẫu tiếng Nhật in đậm, theo sau là ghi chú khác biệt. */
+function similarParas(list, { before = 60, indent = 0, size = 19 } = {}) {
+  if (!list?.length) return [];
+  return list.map((s, i) =>
+    para([text('≈ ', { size, color: C.accent, bold: true }), ...jpRuns(s.jp, { size, bold: true }), text('　', { size }), ...viRuns(s.note, { size: size - 2, color: C.muted })], {
+      spacing: { before: i === 0 ? before : 0, after: 20 },
+      indent: { left: indent },
+    }),
+  );
+}
+
 function vocabSection(lesson) {
   const widths = [520, 2300, 2500, 4426];
   const rows = lesson.jp.vocab.map((v, i) =>
@@ -151,6 +162,7 @@ function vocabSection(lesson) {
           [
             para(jpRuns(v.example, { size: 22 }), { spacing: { after: 30 } }),
             para(text(v.exampleVi, { size: 18, color: C.muted, italics: true }), { spacing: { after: 0 } }),
+            ...similarParas(v.similar, { before: 80 }),
           ],
           widths[3],
         ),
@@ -169,6 +181,11 @@ function grammarSection(lesson) {
     out.push(h2([text(`${i + 1}. `, { bold: true, size: 24, color: C.accent }), ...jpRuns(g.pattern, { bold: true, size: 24, color: C.accent })]));
     out.push(para([text('Ý nghĩa: ', { bold: true }), ...viRuns(g.meaning)]));
     out.push(para([text('Cách dùng: ', { bold: true }), ...viRuns(g.usage)]));
+    if (g.similar?.length) {
+      out.push(para(text('Cách nói tương tự', { bold: true }), { spacing: { after: 20 } }));
+      out.push(...similarParas(g.similar, { before: 0, indent: 360, size: 21 }));
+      out.push(para(text('Ví dụ', { bold: true }), { spacing: { before: 80, after: 20 } }));
+    }
     for (const ex of g.examples) {
       out.push(para(jpRuns(ex.jp, { size: 23 }), { indent: { left: 360 }, spacing: { after: 20 } }));
       out.push(para(text(ex.vi, { size: 19, color: C.muted, italics: true }), { indent: { left: 360 }, spacing: { after: 100 } }));
@@ -265,50 +282,6 @@ function dialogueSection(lesson) {
   return out;
 }
 
-function techSection(lesson) {
-  const out = [h1('5. Kiến thức kỹ thuật cần nắm của bài')];
-  out.push(para(text(lesson.tech.title, { bold: true, size: 22 })));
-  for (const point of lesson.tech.keyPoints) out.push(bullet(viRuns(point, { size: 20 })));
-  out.push(para(text('Bài tập thực hành (làm trên web app, xem đáp án mẫu tại đó)', { bold: true, size: 20 }), { spacing: { before: 160, after: 60 } }));
-  lesson.tech.exercises.forEach((ex, i) => out.push(para(text(`${i + 1}. ${ex.title}`, { size: 20 }), { indent: { left: 360 }, spacing: { after: 40 } })));
-  return out;
-}
-
-function practiceSection(lesson) {
-  const out = [h1('6. 練習 — Bài tập ôn')];
-  const letters = ['A', 'B', 'C', 'D', 'E'];
-  lesson.jp.practice.forEach((q, i) => {
-    if (q.type === 'choice') {
-      out.push(para([text(`${i + 1}. `, { bold: true }), ...mixedRuns(q.question, { size: 21 })], { spacing: { before: 100, after: 40 }, keepNext: true }));
-      q.options.forEach((opt, k) =>
-        out.push(para([text(`${letters[k]}. `, { size: 20 }), ...jpRuns(opt, { size: 20 })], { indent: { left: 360 }, spacing: { after: 30 } })),
-      );
-    } else {
-      out.push(para([text(`${i + 1}. `, { bold: true }), text('Nói / viết bằng tiếng Nhật: ', { bold: true, size: 20 }), ...viRuns(q.prompt, { size: 20 })], { spacing: { before: 100, after: 40 } }));
-      for (let n = 0; n < 2; n++)
-        out.push(
-          new Paragraph({
-            children: [new TextRun({ text: '\t', font: FONT, size: 16, color: C.line })],
-            tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_W, leader: LeaderType.DOT }],
-            spacing: { before: 200, after: 0 },
-          }),
-        );
-    }
-  });
-
-  out.push(new Paragraph({ children: [], pageBreakBefore: true }));
-  out.push(h1('Đáp án bài tập ôn'));
-  lesson.jp.practice.forEach((q, i) => {
-    if (q.type === 'choice') {
-      out.push(para([text(`${i + 1}. `, { bold: true }), text(`${letters[q.answer]}. `, { bold: true, color: C.accent }), ...jpRuns(q.options[q.answer], { size: 20 })], { spacing: { after: 20 } }));
-    } else {
-      out.push(para([text(`${i + 1}. `, { bold: true }), ...jpRuns(q.answer, { size: 21 })], { spacing: { after: 20 } }));
-    }
-    if (q.explain) out.push(para(viRuns(q.explain, { size: 18, color: C.muted, italics: true }), { indent: { left: 360 }, spacing: { after: 100 } }));
-  });
-  return out;
-}
-
 function buildDoc(lesson) {
   const children = [
     para(text(`BrSE Training　·　Bài ${lesson.id}`, { size: 18, color: C.muted, bold: true }), { spacing: { after: 40 } }),
@@ -325,9 +298,6 @@ function buildDoc(lesson) {
     ...grammarSection(lesson),
     ...phraseSection(lesson),
     ...dialogueSection(lesson),
-    ...techSection(lesson),
-    gap(),
-    ...practiceSection(lesson),
   ];
 
   return new Document({

@@ -41,13 +41,19 @@ Mỗi bài là một file `content/lessons/Bxx.json`, luôn có đủ hai phần
 
 1. **Kỹ thuật**: lý thuyết chia mục, phần “Cần nhớ”, ít nhất 3 bài tập thực hành có gợi ý và đáp án mẫu, nguồn tham khảo.
 2. **Tiếng Nhật** gắn với đúng chủ đề kỹ thuật đó:
-   - Từ vựng (từ 35 từ trở lên, có cách đọc, nghĩa, câu ví dụ).
-   - Ngữ pháp và cách diễn đạt (từ 4 mẫu).
+   - Từ vựng (từ 35 từ trở lên, có cách đọc, nghĩa, câu ví dụ, và các cách nói trùng nghĩa hoặc gần nghĩa kèm khác biệt).
+   - Ngữ pháp và cách diễn đạt (từ 4 mẫu, mỗi mẫu kèm các cách nói tương tự).
    - Mẫu câu nói sẵn theo nhóm tình huống (từ 15 câu).
    - Hội thoại tình huống với khách (từ 2 hội thoại, mỗi hội thoại từ 8 lượt lời). Đây là trọng tâm.
+   - Tình huống xử lý (từ 3 tình huống: bối cảnh, cách xử lý, câu mẫu, câu nên tránh).
+   - Mẫu viết mail (từ 1 mail hoàn chỉnh có ghi chú cấu trúc).
    - Bài tập ôn (từ 15 câu, trong đó ít nhất 5 câu nói/viết).
 
-Từ một file bài học, hệ thống tự sinh ra: trang bài học trên web app, thẻ flashcard, và file Word để in (`public/tai-lieu/Bxx.docx`).
+Từ một file bài học, hệ thống tự sinh ra:
+
+- Trang bài học trên web app (8 tab).
+- Trang Học tiếng Nhật: thẻ từ vựng, thẻ mẫu câu, nhập vai hội thoại, xử lý tình huống, viết mail; chọn theo bài và lọc theo đã thuộc / chưa thuộc.
+- File Word để in (`public/tai-lieu/Bxx.docx`): chỉ gồm từ vựng, ngữ pháp, mẫu câu và hội thoại. Phần kỹ thuật, tình huống, mail và bài tập ôn học trên web app.
 
 Bài **checkpoint** ở cuối mỗi phần không dạy kiến thức mới mà kiểm tra tổng hợp: bài tập lớn, hội thoại dài nhiều tình huống, từ vựng ôn lại.
 
@@ -389,3 +395,7 @@ Lệnh hay dùng:
 
 - 2026-12-19: nhịp học 3 giờ/ngày; deploy GitHub Pages (repo public); tiến độ lưu trên trình duyệt; chuyên sâu Web 業務システム, Cloud/AWS, AI/生成AI; nhấn mạnh giao tiếp tình huống với khách.
 - 2026-12-19: mỗi lần dựng xong một bài thì commit và push thẳng vào `main` để deploy ngay, không cần hỏi lại.
+- 2026-12-19, góp ý của người học sau bài B01:
+  - Từ vựng và ngữ pháp nào có cách nói trùng nghĩa, gần nghĩa thì phải liệt kê luôn, kèm khác biệt, để biết nhiều cách diễn đạt.
+  - File Word bỏ phần kiến thức kỹ thuật và bài tập ôn; chỉ giữ từ vựng, ngữ pháp, mẫu câu, hội thoại.
+  - Phần ôn tập tiếng Nhật trên app có thêm hội thoại, tình huống xử lý và mẫu viết mail; mỗi bài mới phải có dữ liệu cho cả ba.

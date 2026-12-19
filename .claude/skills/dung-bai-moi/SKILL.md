@@ -46,8 +46,15 @@ Theo đúng cấu trúc của B01. `title` phải trùng với `content/curricul
 
 ### Phần tiếng Nhật (`jp`)
 
-- `vocab`: từ 35 từ, là từ thật sự xuất hiện trong chủ đề của bài. `word` không có furigana, `reading` viết bằng kana, `example` là câu công việc tự nhiên có furigana. Dùng `note` cho chỗ dễ nhầm (đọc sai, từ gần nghĩa, khác biệt nói và viết).
+- `vocab`: từ 35 từ, là từ thật sự xuất hiện trong chủ đề của bài. `word` không có furigana, `reading` viết bằng kana, `example` là câu công việc tự nhiên có furigana. Dùng `note` cho chỗ dễ nhầm (đọc sai, khác biệt nói và viết).
 - `grammar`: từ 4 mẫu, chọn mẫu phục vụ đúng chức năng giao tiếp của bài (nhờ vả, xin lỗi, báo cáo, đề xuất, từ chối…). Mỗi mẫu có ý nghĩa, cách dùng (khi nào dùng, khi nào không) và từ 2 ví dụ.
+- `similar` (**cách nói trùng nghĩa, gần nghĩa**; người học yêu cầu rõ điều này):
+  - Với **mỗi** từ vựng và **mỗi** mẫu ngữ pháp, tự hỏi: người Nhật còn cách nào khác để nói ý này không? Có thì liệt kê hết các cách thông dụng vào `similar`, mỗi mục gồm `jp` (có furigana) và `note`.
+  - `note` phải nói được **khác nhau ở đâu**: mức độ lịch sự, nói hay viết, khẩu ngữ hay trang trọng, phạm vi nghĩa rộng hẹp, dùng trong hoàn cảnh nào. Không ghi chung chung “nghĩa tương tự”.
+  - Gồm cả: từ Hán, từ thuần Nhật và từ katakana cùng nghĩa (確認・確かめる・チェック); cách viết tắt và tiếng lóng công sở (リスケ, MTG); cặp nói/viết (御社・貴社).
+  - Từ dễ nhầm là đồng nghĩa nhưng thực ra khác (仕様 và 要件) cũng đưa vào, mở đầu `note` bằng “KHÔNG đồng nghĩa:”.
+  - Mọi mẫu ngữ pháp phải có `similar`. Với từ vựng, chỉ bỏ trống khi thật sự không có cách nói khác; một bài thường phải có ít nhất 15 từ có `similar`.
+  - Không bịa từ cho đủ số. Chỉ đưa cách nói có thật và đang được dùng.
 - `phrases`: từ 15 câu nói sẵn, chia `group` theo tình huống, tên nhóm dạng `日本語 — Tiếng Việt`.
 - `dialogues`: từ 2 hội thoại, mỗi hội thoại từ 8 lượt lời, người học (`you`) có ít nhất 3 lượt. Yêu cầu:
   - Tình huống cụ thể trong dự án mẫu, có mục đích rõ và có ít nhất một chỗ khó (khách hỏi vặn, không đồng ý, hỏi điều chưa biết, tin xấu).
@@ -55,6 +62,8 @@ Theo đúng cấu trúc của B01. `title` phải trùng với `content/curricul
   - Trong hội thoại phải có chỗ ミン giải thích nội dung kỹ thuật của bài bằng tiếng Nhật.
   - `notes`: 2 đến 4 ý phân tích vì sao nói như vậy.
   - Tùy chủ đề, thay hội thoại nói bằng trao đổi chat hoặc đọc to một mail là được, nhưng mỗi bài phải có ít nhất một hội thoại nói.
+- `situations` (**tình huống xử lý**): từ 3 tình huống ngắn, khác với các hội thoại, mỗi tình huống là một khoảnh khắc khó mà BrSE phải phản ứng ngay. Gồm `context` (bối cảnh, có thể trích lời khách bằng tiếng Nhật có furigana), `approach` (2 đến 4 bước xử lý đúng), `model` (1 đến 3 câu trả lời mẫu) và `avoid` (câu người mới hay nói sai, kèm lý do). Chọn tình huống đúng chủ đề kỹ thuật và chức năng giao tiếp của bài.
+- `mails` (**mẫu viết mail**): từ 1 mail hoàn chỉnh gắn với chủ đề của bài (bài về báo cáo thì mail báo cáo, bài về sự cố thì mail báo sự cố…). Gồm `situation`, `subject` và `subjectVi`, `body` (mỗi phần tử là một dòng hoặc một đoạn, có bản dịch: 宛名, lời chào, nội dung, lời kết, chữ ký) và `points` (ghi chú về cấu trúc và cách diễn đạt). Trong mail dùng văn viết: 貴社, 〜いただけますと幸いです, 〜申し上げます. Bài mà kênh chính là chat thì thêm một mail vẫn bắt buộc, có thể thêm mẫu tin nhắn chat như một mail thứ hai (ghi rõ trong `title`).
 - `practice`: từ 15 câu. Câu `choice` kiểm tra cách đọc, nghĩa, kính ngữ và kiến thức kỹ thuật, luôn có `explain`. Ít nhất 5 câu `write` yêu cầu nói/viết câu tiếng Nhật trong tình huống.
 
 ### Cú pháp furigana (bắt buộc ở mọi câu tiếng Nhật trong `jp`)
@@ -73,7 +82,7 @@ Theo đúng cấu trúc của B01. `title` phải trùng với `content/curricul
 
 ### Bài checkpoint
 
-Bài có `"checkpoint": true` trong lộ trình không dạy kiến thức mới. Phần kỹ thuật là một đề bài tổng hợp có tiêu chí tự chấm; phần tiếng Nhật có từ 3 hội thoại dài nối tiếp nhau thành một câu chuyện, từ vựng là các từ quan trọng nhất của phần đó (được lặp lại từ các bài trước), bài tập ôn phủ toàn bộ phần. Ngưỡng kiểm tra của bài checkpoint nằm trong `scripts/validate.mjs`.
+Bài có `"checkpoint": true` trong lộ trình không dạy kiến thức mới. Phần kỹ thuật là một đề bài tổng hợp có tiêu chí tự chấm; phần tiếng Nhật có từ 3 hội thoại dài nối tiếp nhau thành một câu chuyện, từ 3 tình huống xử lý và 1 mail tổng hợp, từ vựng là các từ quan trọng nhất của phần đó (được lặp lại từ các bài trước), bài tập ôn phủ toàn bộ phần. Ngưỡng kiểm tra của bài checkpoint nằm trong `scripts/validate.mjs`.
 
 ## Bước 5. Tự soát trước khi chạy kiểm tra
 
@@ -81,6 +90,7 @@ Bài có `"checkpoint": true` trong lộ trình không dạy kiến thức mới
 
 - Học xong phần tiếng Nhật, người học có tự nói được về đúng chủ đề kỹ thuật này với khách không? Nếu thiếu từ hay mẫu câu nào để làm việc đó thì bổ sung.
 - Có câu tiếng Nhật nào nghe như dịch máy, sai kính ngữ, sai cách đọc không? Đọc thầm từng câu hội thoại.
+- Rà lại từng từ vựng và mẫu ngữ pháp: còn cách nói trùng nghĩa, gần nghĩa nào thông dụng mà chưa có trong `similar` không?
 - Mỗi con số, tên dịch vụ, quy định trong phần kỹ thuật có nguồn trong `tech.sources` hoặc là kiến thức nền chắc chắn không?
 - Bài tập có làm được với những gì bài đã dạy không? Đáp án mẫu có đúng không?
 
@@ -91,6 +101,8 @@ npm run check
 ```
 
 Lệnh này chạy lần lượt: kiểm tra dữ liệu, xuất Word cho mọi bài, cập nhật PLAN.md, build web app. Có lỗi thì sửa dữ liệu rồi chạy lại cho tới khi sạch. Không hạ ngưỡng trong `validate.mjs` để cho qua.
+
+File Word chỉ gồm phần để học thuộc: từ vựng (kèm cách nói gần nghĩa), ngữ pháp, mẫu câu, hội thoại. Người học đã yêu cầu **không** đưa phần kỹ thuật và bài tập ôn vào file Word; tình huống, mail và bài tập học trên web app.
 
 Nếu máy có Word hoặc LibreOffice và có điều kiện, mở thử `public/tai-lieu/Bxx.docx` để xem furigana và bảng hiển thị đúng.
 
@@ -113,7 +125,7 @@ Sau khi workflow xong, kiểm tra trang web đã có bài mới (địa chỉ �
 
 Ngắn gọn, bằng tiếng Việt:
 
-- Bài vừa dựng và những gì bài có (số từ, số hội thoại, số bài tập).
+- Bài vừa dựng và những gì bài có (số từ, số hội thoại, số tình huống, số mail, số bài tập).
 - Link trang bài học và đường dẫn file Word.
 - Gợi ý chia thời gian học cho 2 đến 3 ngày.
 - Bài tiếp theo trong lộ trình.

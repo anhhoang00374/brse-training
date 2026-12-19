@@ -4,12 +4,12 @@ import { useSyncExternalStore } from 'react';
 const KEY = 'brse-training:v1';
 
 export type Mark = 'known' | 'unknown';
-export const SECTIONS = ['tech', 'vocab', 'grammar', 'phrases', 'dialogues', 'practice'] as const;
+export const SECTIONS = ['tech', 'vocab', 'grammar', 'phrases', 'dialogues', 'situations', 'practice'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export interface AppState {
   version: 1;
-  /** Trạng thái thuộc/chưa thuộc của từ vựng và mẫu câu, theo id. */
+  /** Trạng thái thuộc/chưa thuộc của từ vựng, mẫu câu, hội thoại, tình huống và mail, theo id. */
   marks: Record<string, Mark>;
   /** Bài tập kỹ thuật đã làm xong, theo id. */
   exercises: Record<string, boolean>;

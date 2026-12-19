@@ -11,8 +11,10 @@ Dự án đào tạo một người học (tiếng Nhật khoảng N3+, nền IT
 ## Quy tắc
 
 - Trả lời người học bằng tiếng Việt. Tiếng Nhật trong bài luôn kèm furigana (cú pháp `漢字[かんじ]`, xem `shared/furigana.js`) và bản dịch.
+- Khi dạy hoặc giải thích một từ hay một mẫu tiếng Nhật (trong bài học lẫn khi trả lời trực tiếp), luôn nêu kèm các cách nói trùng nghĩa, gần nghĩa và khác nhau ở đâu. Người học muốn biết nhiều cách diễn đạt cho cùng một ý.
 - Nội dung bài phải được nghiên cứu từ nguồn hiện hành trước khi viết; không viết từ trí nhớ, không tự nghĩ ra URL nguồn.
 - B01 là bài mẫu chuẩn về cấu trúc, độ sâu và giọng văn. Kiểu dữ liệu ở `src/lib/types.ts`.
+- File Word chỉ gồm từ vựng, ngữ pháp, mẫu câu, hội thoại (người học đã yêu cầu bỏ phần kỹ thuật và bài tập ôn). Không thêm phần khác vào file Word khi chưa được yêu cầu.
 - Trước mỗi lần commit chạy `npm run check`. Không hạ ngưỡng trong `scripts/validate.mjs` để cho dữ liệu qua.
 - Dựng xong một bài thì commit và push vào `main` để GitHub Actions deploy (người học đã đồng ý từ trước cho việc này). Các thay đổi khác ngoài việc dựng bài thì hỏi trước khi push.
 - Không sửa tay phần lộ trình trong PLAN.md (giữa hai dòng `ROADMAP`); sửa `content/curriculum.json` rồi chạy `npm run plan`.
