@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { DialogueView, MailCard, ModeBadge, SimilarList, SituationCard } from '../components/content';
+import { Counterpart, DialogueView, MailCard, ModeBadge, SimilarList, SituationCard } from '../components/content';
 import { cx, Empty, Icon, Jp, ProgressBar, SpeakButton } from '../components/ui';
 import { builtLessons, useLessons } from '../lib/data';
 import { setMark, useAppState, type Mark } from '../lib/store';
@@ -26,6 +26,7 @@ interface Card {
   detail?: { jp: string; vi: string };
   note?: string;
   mode?: UseMode; // chỉ dùng khi nói hoặc chỉ dùng khi viết
+  counterpart?: string;
   similar?: Similar[];
 }
 
@@ -38,9 +39,9 @@ type Scenario =
 function toCards(lessons: Lesson[], kind: Kind): Card[] {
   if (kind === 'vocab')
     return lessons.flatMap((l) =>
-      l.jp.vocab.map((v) => ({ id: v.id, lessonId: l.id, jp: v.word, reading: v.reading, vi: v.meaning, detail: { jp: v.example, vi: v.exampleVi }, note: v.note, mode: v.mode, similar: v.similar })),
+      l.jp.vocab.map((v) => ({ id: v.id, lessonId: l.id, jp: v.word, reading: v.reading, vi: v.meaning, detail: { jp: v.example, vi: v.exampleVi }, note: v.note, mode: v.mode, counterpart: v.counterpart, similar: v.similar })),
     );
-  if (kind === 'phrases') return lessons.flatMap((l) => l.jp.phrases.map((p) => ({ id: p.id, lessonId: l.id, jp: p.jp, vi: p.vi, note: p.note, mode: p.mode })));
+  if (kind === 'phrases') return lessons.flatMap((l) => l.jp.phrases.map((p) => ({ id: p.id, lessonId: l.id, jp: p.jp, vi: p.vi, note: p.note, mode: p.mode, counterpart: p.counterpart })));
   return [];
 }
 
@@ -419,8 +420,9 @@ function Session({ deck, all, mode, kind, onExit }: { deck: Card[]; all: Card[];
                   </div>
                 )}
                 {card.mode && (
-                  <div>
+                  <div onClick={(e) => e.stopPropagation()}>
                     <ModeBadge mode={card.mode} />
+                    <Counterpart mode={card.mode} text={card.counterpart} />
                   </div>
                 )}
                 {card.note && <div className="note">{card.note}</div>}

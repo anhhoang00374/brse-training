@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { DialogueView, MailCard, ModeBadge, ModeLegend, SimilarList, SituationCard, TipCard } from '../components/content';
+import { Counterpart, DialogueView, MailCard, ModeBadge, ModeLegend, SimilarList, SituationCard, TipCard } from '../components/content';
 import { cx, Empty, Icon, Jp, Markdown, MarkButtons, SectionDone, SpeakButton } from '../components/ui';
 import { allLessons, builtIds, docUrl, phaseOf, useLessons } from '../lib/data';
 import { update, useAppState, type Section } from '../lib/store';
@@ -330,6 +330,7 @@ function VocabTab({ lesson }: { lesson: Lesson }) {
                 {v.type}
               </div>
               {v.note && <div className="note">{v.note}</div>}
+              <Counterpart mode={v.mode} text={v.counterpart} />
               <SimilarList items={v.similar} />
             </div>
             <div className="vocab-example">
@@ -361,6 +362,7 @@ function GrammarTab({ lesson }: { lesson: Lesson }) {
             <Jp text={g.pattern} />
             <ModeBadge mode={g.mode} />
           </h3>
+          <Counterpart mode={g.mode} text={g.counterpart} />
           <p>
             <b>Ý nghĩa.</b> {g.meaning}
           </p>
@@ -414,6 +416,7 @@ function PhraseTab({ lesson }: { lesson: Lesson }) {
                       <ModeBadge mode={p.mode} />
                     </div>
                     <div className="vi">{p.vi}</div>
+                    <Counterpart mode={p.mode} text={p.counterpart} />
                     {p.note && <div className="note">{p.note}</div>}
                   </div>
                   <MarkButtons id={p.id} compact />

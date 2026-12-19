@@ -12,7 +12,7 @@ Dự án đào tạo một người học (tiếng Nhật khoảng N3+, nền IT
 
 - Trả lời người học bằng tiếng Việt. Tiếng Nhật trong bài luôn kèm furigana (cú pháp `漢字[かんじ]`, xem `shared/furigana.js`) và bản dịch.
 - Khi dạy hoặc giải thích một từ hay một mẫu tiếng Nhật (trong bài học lẫn khi trả lời trực tiếp), nêu kèm các cách nói đồng nghĩa. Chỉ tính là đồng nghĩa khi thay thế được cho nhau, hoặc chỉ khác mức độ lịch sự (khi đó ghi rõ khác thế nào). Từ khác nghĩa, rộng hẹp hơn hay chỉ cùng chủ đề thì không nêu.
-- Từ, mẫu ngữ pháp, mẫu câu nào chỉ dùng khi nói hoặc chỉ dùng khi viết thì phải ghi rõ (trường `mode` trong dữ liệu bài). Người học hiểu rằng không ghi gì nghĩa là dùng được cả khi nói lẫn khi viết, nên bỏ sót nhãn là dạy sai.
+- Từ, mẫu ngữ pháp, mẫu câu nào chỉ dùng khi nói hoặc chỉ dùng khi viết thì phải ghi rõ (trường `mode` trong dữ liệu bài). Người học hiểu rằng không ghi gì nghĩa là dùng được cả khi nói lẫn khi viết, nên bỏ sót nhãn là dạy sai. Đã ghi là chỉ nói hoặc chỉ viết thì luôn nêu kèm cách diễn đạt ở phía còn lại (trường `counterpart`; với mail là `writtenOnly`), kể cả khi trả lời trực tiếp.
 - Mỗi bài phải có phần kinh nghiệm và lưu ý cho BrSE (`tips`): nên làm gì, cẩn thận chỗ nào, sai lầm nào hay gặp khi làm chủ đề đó trong dự án thật.
 - Nội dung bài phải được nghiên cứu từ nguồn hiện hành trước khi viết; không viết từ trí nhớ, không tự nghĩ ra URL nguồn.
 - B01 là bài mẫu chuẩn về cấu trúc, độ sâu và giọng văn. Kiểu dữ liệu ở `src/lib/types.ts`.

@@ -46,6 +46,8 @@ export interface Similar {
   jp: string;
   note?: string;
   mode?: Mode;
+  /** Bắt buộc khi có mode: cách nói tương ứng ở phía còn lại (có mode 'spoken' thì đây là cách viết, và ngược lại). */
+  counterpart?: string;
 }
 
 /** Kinh nghiệm và lưu ý cho BrSE: nên làm gì, cẩn thận chỗ nào, sai lầm nào hay gặp. */
@@ -55,7 +57,7 @@ export interface Tip {
   title: string;
   body: string;
   /** Câu tiếng Nhật nên dùng trong hoàn cảnh đó (nếu có). */
-  say?: { jp: string; vi: string; mode?: Mode };
+  say?: { jp: string; vi: string; mode?: Mode; counterpart?: string };
 }
 
 export interface Vocab {
@@ -68,6 +70,7 @@ export interface Vocab {
   exampleVi: string;
   note?: string;
   mode?: Mode;
+  counterpart?: string;
   similar?: Similar[];
 }
 
@@ -77,6 +80,7 @@ export interface Grammar {
   meaning: string;
   usage: string;
   mode?: Mode;
+  counterpart?: string;
   similar?: Similar[];
   examples: { jp: string; vi: string }[];
 }
@@ -88,6 +92,7 @@ export interface Phrase {
   vi: string;
   note?: string;
   mode?: Mode;
+  counterpart?: string;
 }
 
 export interface Dialogue {
@@ -118,6 +123,8 @@ export interface Mail {
   subject: string;
   subjectVi: string;
   body: { jp: string; vi: string }[];
+  /** Các cách nói trong mail chỉ dùng khi viết, kèm cách nói tương ứng khi nói. */
+  writtenOnly?: { jp: string; spoken: string; note?: string }[];
   points: string[];
 }
 

@@ -132,6 +132,13 @@ function modeRuns(mode, size = 16) {
   return mode ? [text(` [${MODE_LABEL[mode]}]`, { size, bold: true, color: C.mode })] : [];
 }
 
+/** "khi viết: …" hoặc "khi nói: …": cách diễn đạt ở phía còn lại của một mục có nhãn. */
+function counterpartRuns(item, size = 17) {
+  if (!item?.mode || !item.counterpart) return [];
+  return [text(item.mode === 'spoken' ? 'Khi viết: ' : 'Khi nói: ', { size: size - 1, bold: true, color: C.mode }), ...jpRuns(item.counterpart, { size })];
+}
+const counterpartPara = (item, opts = {}, size = 19) => (item?.mode && item.counterpart ? [para(counterpartRuns(item, size), { spacing: { before: 40, after: 0 }, ...opts })] : []);
+
 /** Các dòng "cách nói đồng nghĩa": từ/mẫu tiếng Nhật in đậm; ghi chú (nếu có) nêu khác biệt về mức độ lịch sự. */
 function similarParas(list, { before = 60, indent = 0, size = 19 } = {}) {
   if (!list?.length) return [];
@@ -141,6 +148,7 @@ function similarParas(list, { before = 60, indent = 0, size = 19 } = {}) {
         text('≈ ', { size, color: C.accent, bold: true }),
         ...jpRuns(s.jp, { size, bold: true }),
         ...modeRuns(s.mode, size - 3),
+        ...(s.mode && s.counterpart ? [text('　', { size }), ...counterpartRuns(s, size - 1)] : []),
         ...(s.note ? [text('　', { size }), ...viRuns(s.note, { size: size - 2, color: C.muted })] : []),
       ],
       { spacing: { before: i === 0 ? before : 0, after: 20 }, indent: { left: indent } },
@@ -157,7 +165,7 @@ const legend = () =>
       text('[chỉ nói]', { size: 17, bold: true, color: C.mode }),
       text(' / ', { size: 17, color: C.muted }),
       text('[chỉ viết]', { size: 17, bold: true, color: C.mode }),
-      text(': chỉ dùng khi nói hoặc chỉ dùng khi viết; không ghi gì là dùng được cả hai.', { size: 17, color: C.muted }),
+      text(': chỉ dùng khi nói hoặc chỉ dùng khi viết, kèm cách diễn đạt ở phía còn lại; không ghi gì là dùng được cả hai.', { size: 17, color: C.muted }),
     ],
     { spacing: { after: 100 } },
   );
@@ -173,6 +181,7 @@ function vocabSection(lesson) {
           [
             para(text(v.word, { bold: true, size: 24, font: JP_FONT }), { spacing: { after: 20 } }),
             para([text(v.reading, { size: 18, color: C.muted, font: JP_FONT }), ...modeRuns(v.mode)], { spacing: { after: 0 } }),
+            ...counterpartPara(v),
           ],
           widths[1],
         ),
@@ -205,6 +214,7 @@ function grammarSection(lesson) {
   const out = [h1('2. 文法 — Ngữ pháp và cách diễn đạt')];
   lesson.jp.grammar.forEach((g, i) => {
     out.push(h2([text(`${i + 1}. `, { bold: true, size: 24, color: C.accent }), ...jpRuns(g.pattern, { bold: true, size: 24, color: C.accent }), ...modeRuns(g.mode, 18)]));
+    out.push(...counterpartPara(g, { spacing: { before: 0, after: 80 } }, 21));
     out.push(para([text('Ý nghĩa: ', { bold: true }), ...viRuns(g.meaning)]));
     out.push(para([text('Cách dùng: ', { bold: true }), ...viRuns(g.usage)]));
     if (g.similar?.length) {
@@ -236,7 +246,7 @@ function phraseSection(lesson) {
               new TableRow({
                 cantSplit: true,
                 children: [
-                  cell(para([...jpRuns(p.jp, { size: 22 }), ...modeRuns(p.mode)], { spacing: { after: 0 } }), widths[0]),
+                  cell([para([...jpRuns(p.jp, { size: 22 }), ...modeRuns(p.mode)], { spacing: { after: 0 } }), ...counterpartPara(p, {}, 20)], widths[0]),
                   cell(
                     [
                       para(text(p.vi, { size: 19 }), { spacing: { after: 0 } }),

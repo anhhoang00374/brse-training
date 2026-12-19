@@ -44,7 +44,7 @@ Mỗi bài là một file `content/lessons/Bxx.json`, luôn có đủ ba phần 
 3. **Tiếng Nhật** gắn với đúng chủ đề kỹ thuật đó:
    - Từ vựng (từ 35 từ trở lên, có cách đọc, nghĩa, câu ví dụ, và các cách nói đồng nghĩa: chỉ những cách thay thế được, hoặc chỉ khác mức độ lịch sự).
    - Ngữ pháp và cách diễn đạt (từ 4 mẫu, mỗi mẫu kèm các cách nói thay thế được).
-   - Nhãn “chỉ dùng khi nói” / “chỉ dùng khi viết” cho mọi từ, mẫu, câu bị giới hạn; không có nhãn nghĩa là dùng được cả hai.
+   - Nhãn “chỉ dùng khi nói” / “chỉ dùng khi viết” cho mọi từ, mẫu, câu bị giới hạn, kèm cách diễn đạt ở phía còn lại; không có nhãn nghĩa là dùng được cả hai.
    - Mẫu câu nói sẵn theo nhóm tình huống (từ 15 câu).
    - Hội thoại tình huống với khách (từ 2 hội thoại, mỗi hội thoại từ 8 lượt lời). Đây là trọng tâm.
    - Tình huống xử lý (từ 3 tình huống: bối cảnh, cách xử lý, câu mẫu, câu nên tránh).
@@ -405,3 +405,4 @@ Lệnh hay dùng:
   - Từ đồng nghĩa phải thực sự thay thế được cho nhau, hoặc chỉ khác mức độ lịch sự. Từ khác nghĩa, gần nghĩa nhưng dùng khác thì bỏ, không liệt kê.
   - Từ, mẫu câu chỉ dùng khi nói hoặc chỉ dùng khi viết thì phải ghi rõ. Không ghi gì nghĩa là dùng được cả khi nói lẫn khi viết.
   - Mỗi bài phải có phần kinh nghiệm và lưu ý cho BrSE: cần chú ý gì, cẩn thận chỗ nào để đạt kết quả tốt nhất.
+- 2026-12-19, góp ý lần ba: chỗ nào ghi chỉ dùng khi nói hoặc chỉ dùng khi viết thì phải nêu luôn chuyển sang văn viết hoặc văn nói sẽ diễn đạt thế nào.

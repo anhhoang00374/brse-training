@@ -14,11 +14,23 @@ export function ModeBadge({ mode }: { mode?: Mode }) {
   return <span className={cx('mode-badge', mode)}>{MODE_LABEL[mode]}</span>;
 }
 
+/** Cách nói tương ứng ở phía còn lại: mục chỉ dùng khi nói thì hiện cách viết, mục chỉ dùng khi viết thì hiện cách nói. */
+export function Counterpart({ mode, text }: { mode?: Mode; text?: string }) {
+  if (!mode || !text) return null;
+  return (
+    <div className="counterpart">
+      <span className="counterpart-label">{mode === 'spoken' ? 'Khi viết' : 'Khi nói'}</span>
+      <Jp text={text} />
+      {mode === 'written' && <SpeakButton text={text} label="Nghe cách nói" />}
+    </div>
+  );
+}
+
 /** Dòng chú giải nhãn, đặt ở đầu các danh sách tiếng Nhật. */
 export function ModeLegend() {
   return (
     <p className="mode-legend muted small">
-      <ModeBadge mode="spoken" /> <ModeBadge mode="written" /> Từ và câu không có nhãn thì dùng được cả khi nói lẫn khi viết.
+      <ModeBadge mode="spoken" /> <ModeBadge mode="written" /> Từ và câu không có nhãn thì dùng được cả khi nói lẫn khi viết. Mục có nhãn luôn kèm cách diễn đạt ở phía còn lại.
     </p>
   );
 }
@@ -38,6 +50,7 @@ export function SimilarList({ items, label = 'Cách nói đồng nghĩa' }: { it
             <Jp text={s.jp} />
             <ModeBadge mode={s.mode} />
             {s.note && <span className="similar-note">{s.note}</span>}
+            <Counterpart mode={s.mode} text={s.counterpart} />
           </li>
         ))}
       </ul>
@@ -63,6 +76,7 @@ export function TipCard({ tip }: { tip: Tip }) {
             <ModeBadge mode={tip.say.mode} />
           </div>
           <div className="vi">{tip.say.vi}</div>
+          <Counterpart mode={tip.say.mode} text={tip.say.counterpart} />
         </div>
       )}
     </section>
@@ -363,6 +377,20 @@ export function MailCard({ mail, index }: { mail: Mail; index?: number }) {
               {copied ? 'Đã sao chép' : 'Sao chép mail (không furigana)'}
             </button>
           </div>
+          {mail.writtenOnly && mail.writtenOnly.length > 0 && (
+            <div className="written-only">
+              <strong>Cách nói chỉ dùng khi viết trong mail này</strong>
+              <ul>
+                {mail.writtenOnly.map((w) => (
+                  <li key={w.jp}>
+                    <Jp text={w.jp} />
+                    <Counterpart mode="written" text={w.spoken} />
+                    {w.note && <div className="similar-note">{w.note}</div>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="callout">
             <strong>Điểm cần chú ý</strong>
             <ul>

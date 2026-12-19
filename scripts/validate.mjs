@@ -51,8 +51,14 @@ function checkJp(where, value) {
 }
 
 // mode: chỉ ghi khi từ hoặc cách nói chỉ dùng khi nói ('spoken') hoặc chỉ dùng khi viết ('written').
-function checkMode(where, mode) {
+// Đã có mode thì bắt buộc có counterpart: cách nói tương ứng ở phía còn lại (người học cần biết chuyển sang nói hoặc viết thì nói thế nào).
+function checkMode(where, item) {
+  const { mode, counterpart } = item ?? {};
   if (mode !== undefined && !MODES.has(mode)) err(where, `mode phải là "spoken" hoặc "written" (bỏ trống nếu dùng được cả hai), đang là "${mode}"`);
+  if (mode !== undefined && counterpart === undefined)
+    err(where, `có mode "${mode}" thì phải có counterpart: ${mode === 'spoken' ? 'khi viết' : 'khi nói'} thì diễn đạt thế nào`);
+  if (mode === undefined && counterpart !== undefined) err(where, 'có counterpart nhưng thiếu mode');
+  if (counterpart !== undefined) checkJp(`${where} counterpart`, counterpart);
 }
 
 // Cách nói đồng nghĩa: phải thay được cho từ hoặc mẫu gốc. note không bắt buộc, chỉ ghi khác biệt về mức độ lịch sự.
@@ -61,7 +67,7 @@ function checkSimilar(where, list) {
   if (!Array.isArray(list)) return err(where, 'similar phải là mảng'), 0;
   for (const s of list) {
     checkJp(`${where} similar`, s.jp);
-    checkMode(`${where} similar "${s.jp}"`, s.mode);
+    checkMode(`${where} similar "${s.jp}"`, s);
     if (s.note !== undefined && !isStr(s.note)) err(where, `similar "${s.jp}": note rỗng, bỏ hẳn khóa note nếu thay thế được hoàn toàn`);
     if (isStr(s.note) && NOT_SYNONYM.test(s.note))
       err(where, `similar "${s.jp}" không phải từ đồng nghĩa ("${s.note}"). Chỉ giữ cách nói thay thế được hoặc chỉ khác mức độ lịch sự`);
@@ -127,7 +133,7 @@ for (const file of files) {
     if (tip.say !== undefined) {
       checkJp(`${tip.id} say`, tip.say.jp);
       if (!isStr(tip.say.vi)) err(tip.id, 'say thiếu bản dịch');
-      checkMode(`${tip.id} say`, tip.say.mode);
+      checkMode(`${tip.id} say`, tip.say);
     }
   }
   if (Array.isArray(lesson.tips) && lesson.tips.length && !lesson.tips.some((x) => x.kind !== 'do'))
@@ -157,7 +163,7 @@ for (const file of files) {
       else taught.set(v.word, id);
     }
     checkJp(`${v.id} example`, v.example);
-    checkMode(v.id, v.mode);
+    checkMode(v.id, v);
     if (checkSimilar(v.id, v.similar) > 0) vocabWithSimilar++;
   }
   if (!plan?.checkpoint && vocabWithSimilar < VOCAB_SIMILAR_HINT)
@@ -167,7 +173,7 @@ for (const file of files) {
   for (const g of jp.grammar ?? []) {
     for (const k of ['pattern', 'meaning', 'usage']) if (!isStr(g[k])) err(g.id, `ngữ pháp thiếu ${k}`);
     checkJp(`${g.id} pattern`, g.pattern);
-    checkMode(g.id, g.mode);
+    checkMode(g.id, g);
     if (checkSimilar(g.id, g.similar) === 0) warn(g.id, 'mẫu ngữ pháp chưa có similar: soát lại xem có cách nói thay thế được hoặc khác mức độ lịch sự không');
     if (!Array.isArray(g.examples) || g.examples.length < 2) err(g.id, 'cần ít nhất 2 ví dụ');
     for (const ex of g.examples ?? []) {
@@ -180,7 +186,7 @@ for (const file of files) {
   for (const p of jp.phrases ?? []) {
     for (const k of ['group', 'vi']) if (!isStr(p[k])) err(p.id, `mẫu câu thiếu ${k}`);
     checkJp(p.id, p.jp);
-    checkMode(p.id, p.mode);
+    checkMode(p.id, p);
   }
 
   checkIds(`${id} dialogues`, jp.dialogues ?? [], `${id}-D`);
@@ -225,6 +231,12 @@ for (const file of files) {
       checkJp(`${mail.id} dòng ${i + 1}`, line.jp);
       if (!isStr(line.vi)) err(mail.id, `dòng ${i + 1}: thiếu bản dịch`);
     });
+    if (mail.writtenOnly !== undefined && !Array.isArray(mail.writtenOnly)) err(mail.id, 'writtenOnly phải là mảng');
+    for (const w of Array.isArray(mail.writtenOnly) ? mail.writtenOnly : []) {
+      checkJp(`${mail.id} writtenOnly`, w.jp);
+      checkJp(`${mail.id} writtenOnly spoken`, w.spoken);
+    }
+    if (!mail.writtenOnly?.length) warn(mail.id, 'mail chưa có writtenOnly: soát lại các cách nói chỉ dùng khi viết trong mail và ghi kèm cách nói tương ứng khi nói');
     if (!Array.isArray(mail.points) || mail.points.length < 2) err(mail.id, 'cần ít nhất 2 ghi chú (points) về cấu trúc và cách diễn đạt');
   }
 

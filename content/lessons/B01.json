@@ -205,7 +205,8 @@
       "say": {
         "jp": "内容[ないよう]に相違[そうい]がございましたら、ご指摘[してき]いただけますと幸[さいわ]いです。",
         "vi": "Nếu nội dung có chỗ nào khác, rất mong anh chị chỉ ra giúp.",
-        "mode": "written"
+        "mode": "written",
+        "counterpart": "内容[ないよう]に相違[そうい]がございましたら、ご指摘[してき]いただけますでしょうか。"
       }
     },
     {
@@ -233,7 +234,8 @@
           {
             "jp": "BrSE",
             "note": "cách viết tắt",
-            "mode": "written"
+            "mode": "written",
+            "counterpart": "ブリッジSE"
           }
         ]
       },
@@ -577,7 +579,8 @@
           {
             "jp": "MTG",
             "note": "cách viết tắt của ミーティング",
-            "mode": "written"
+            "mode": "written",
+            "counterpart": "ミーティング"
           }
         ]
       },
@@ -751,11 +754,12 @@
         "exampleVi": "Chúng tôi sẽ đáp ứng theo nguyện vọng của quý công ty.",
         "note": "Khi nói dùng 御社; trong mail và tài liệu viết dùng 貴社.",
         "mode": "spoken",
+        "counterpart": "貴社[きしゃ]",
         "similar": [
           {
             "jp": "貴社[きしゃ]",
-            "note": "cùng nghĩa, cùng mức lịch sự",
-            "mode": "written"
+            "mode": "written",
+            "counterpart": "御社[おんしゃ]"
           }
         ]
       },
@@ -936,8 +940,8 @@
           },
           {
             "jp": "〜ていただけますと幸[さいわ]いです",
-            "note": "cùng mức lịch sự; khi nói thì dùng 〜ていただけますでしょうか",
-            "mode": "written"
+            "mode": "written",
+            "counterpart": "〜ていただけますでしょうか"
           },
           {
             "jp": "〜てください",
@@ -1050,8 +1054,9 @@
         "group": "自己紹介 — Tự giới thiệu",
         "jp": "御社[おんしゃ]と開発[かいはつ]チームの橋渡[はしわた]し役[やく]を務[つと]めます。",
         "vi": "Tôi sẽ làm cầu nối giữa quý công ty và đội phát triển.",
-        "note": "Có 御社 nên chỉ dùng khi nói; trong mail đổi thành 貴社.",
-        "mode": "spoken"
+        "note": "Có 御社 nên chỉ dùng khi nói.",
+        "mode": "spoken",
+        "counterpart": "貴社[きしゃ]と開発[かいはつ]チームの橋渡[はしわた]し役[やく]を務[つと]めます。"
       },
       {
         "id": "B01-P05",
@@ -1071,8 +1076,7 @@
         "group": "キックオフの進行 — Điều hành buổi kickoff",
         "jp": "それでは、始[はじ]めさせていただきます。",
         "vi": "Vậy tôi xin phép bắt đầu.",
-        "note": "Câu mở đầu buổi họp.",
-        "mode": "spoken"
+        "note": "Câu mở đầu buổi họp."
       },
       {
         "id": "B01-P08",
@@ -1086,7 +1090,8 @@
         "jp": "以上[いじょう]で弊社[へいしゃ]からの説明[せつめい]は終[お]わりです。ご質問[しつもん]はございますか。",
         "vi": "Phần giải thích từ phía chúng tôi xin hết. Anh chị có câu hỏi nào không ạ?",
         "note": "Câu chốt phần trình bày trong buổi họp.",
-        "mode": "spoken"
+        "mode": "spoken",
+        "counterpart": "弊社[へいしゃ]からのご説明[せつめい]は以上[いじょう]です。ご不明[ふめい]な点[てん]がございましたら、お知[し]らせください。"
       },
       {
         "id": "B01-P10",
@@ -1105,8 +1110,7 @@
         "group": "体制と連絡方法 — Thể chế và cách liên lạc",
         "jp": "画面[がめん]の体制図[たいせいず]をご覧[らん]ください。",
         "vi": "Xin mời xem sơ đồ thể chế trên màn hình.",
-        "note": "Dùng khi đang trình bày và chia sẻ màn hình.",
-        "mode": "spoken"
+        "note": "Dùng khi đang trình bày và chia sẻ màn hình."
       },
       {
         "id": "B01-P13",
@@ -1137,8 +1141,9 @@
         "group": "聞き返し・確認 — Hỏi lại và xác nhận",
         "jp": "恐[おそ]れ入[い]りますが、もう一度[いちど]おっしゃっていただけますでしょうか。",
         "vi": "Xin lỗi, anh chị có thể nói lại một lần nữa được không ạ?",
-        "note": "Dùng khi nghe không kịp. Trong mail, muốn hỏi lại thì viết 〜についてもう一度ご教示いただけますでしょうか.",
-        "mode": "spoken"
+        "note": "Dùng khi nghe không kịp.",
+        "mode": "spoken",
+        "counterpart": "恐[おそ]れ入[い]りますが、〜について再度[さいど]ご説明[せつめい]いただけますでしょうか。"
       },
       {
         "id": "B01-P18",
@@ -1585,12 +1590,27 @@
             "vi": "VN Tech, BrSE Minh (phần chữ ký; thực tế ghi thêm mail và số điện thoại)"
           }
         ],
+        "writtenOnly": [
+          {
+            "jp": "貴社[きしゃ]",
+            "spoken": "御社[おんしゃ]"
+          },
+          {
+            "jp": "初[はじ]めてご連絡[れんらく]いたします。",
+            "spoken": "はじめまして。",
+            "note": "khi gặp trực tiếp lần đầu"
+          },
+          {
+            "jp": "まずはメールにてご挨拶[あいさつ]申[もう]し上[あ]げます。",
+            "spoken": "まずはお電話[でんわ]でご挨拶[あいさつ]をと思[おも]い、ご連絡[れんらく]いたしました。",
+            "note": "khi gọi điện chào hỏi thay cho gửi mail"
+          }
+        ],
         "points": [
           "Cấu trúc chuẩn của mọi mail công việc: 宛名 (công ty, bộ phận, tên + 様) → lời chào và xưng danh → nội dung → lời kết → chữ ký.",
           "Lần đầu liên lạc dùng 「初めてご連絡いたします」, không dùng 「いつもお世話になっております」 vì hai bên chưa có quan hệ.",
           "件名 nêu rõ mục đích và người gửi; ngoặc 【】 ở đầu giúp khách phân loại mail nhanh.",
-          "「まずはメールにてご挨拶申し上げます」 là câu kết quen thuộc của mail chào hỏi, hàm ý sẽ chào trực tiếp khi gặp.",
-          "Cách nói chỉ dùng khi viết trong mail này: 貴社 (khi nói: 御社), 「初めてご連絡いたします」 (khi gặp trực tiếp: はじめまして), 「まずはメールにてご挨拶申し上げます」."
+          "「まずはメールにてご挨拶申し上げます」 là câu kết quen thuộc của mail chào hỏi, hàm ý sẽ chào trực tiếp khi gặp."
         ]
       },
       {
@@ -1645,13 +1665,23 @@
             "vi": "VN Tech, BrSE Minh (phần chữ ký)"
           }
         ],
+        "writtenOnly": [
+          {
+            "jp": "添付[てんぷ]にてお送[おく]りいたします。",
+            "spoken": "後[のち]ほどメールでお送[おく]りいたします。",
+            "note": "にて là cách viết trang trọng của で"
+          },
+          {
+            "jp": "ご指摘[してき]いただけますと幸[さいわ]いです。",
+            "spoken": "ご指摘[してき]いただけますでしょうか。"
+          }
+        ],
         "points": [
           "Gửi trong ngày họp. Mail sau họp có hai việc: cảm ơn và ghi lại điều đã thống nhất bằng văn bản.",
           "Người có chức vụ cao hơn viết trước trong 宛名: 佐藤様 rồi tới 田中様.",
           "Đã gặp nhau trong buổi họp nên dùng được 「いつもお世話になっております」.",
           "Nội dung đã thống nhất viết dạng gạch đầu dòng cho dễ soát, và kết bằng 「相違がございましたら…」 để mời khách đính chính.",
-          "「添付にてお送りいたします」 là cách nói chuẩn khi có file đính kèm. Kiểm tra đã đính kèm thật trước khi bấm gửi.",
-          "Cách nói chỉ dùng khi viết trong mail này: 「〜の件」 ở tiêu đề, 「添付にてお送りいたします」, 「以下のとおりです」, 「ご指摘いただけますと幸いです」 (khi nói: ご指摘いただけますでしょうか)."
+          "「添付にてお送りいたします」 là cách nói chuẩn khi có file đính kèm. Kiểm tra đã đính kèm thật trước khi bấm gửi."
         ]
       }
     ],

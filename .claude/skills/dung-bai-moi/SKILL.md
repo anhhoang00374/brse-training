@@ -70,9 +70,10 @@ Người học yêu cầu mỗi bài phải có phần này: làm chủ đề c�
 - `mode` (**chỉ dùng khi nói hoặc chỉ dùng khi viết**; người học yêu cầu rõ điều này):
   - Quy ước với người học: **không ghi gì nghĩa là dùng được cả khi nói lẫn khi viết**. Vì vậy mọi từ, mẫu ngữ pháp, mẫu câu và mục `similar` chỉ dùng được ở một phía đều **bắt buộc** phải có `mode`: `"spoken"` (chỉ khi nói: họp, điện thoại, gặp trực tiếp) hoặc `"written"` (chỉ khi viết: mail, tài liệu, chat).
   - Ví dụ `spoken`: 御社, câu điều hành buổi họp (それでは、始めさせていただきます), câu hỏi lại khi nghe không kịp. Ví dụ `written`: 貴社, 〜いただけますと幸いです, ご査収ください, 〜の件, 添付にて, 以下のとおり, cách viết tắt như MTG.
-  - Mục có `mode` thì cố gắng cho biết phía còn lại nói thế nào (trong `note` hoặc trong `similar`): ghi `written` cho 〜いただけますと幸いです thì nêu khi nói dùng 〜いただけますでしょうか.
-  - Soát cả `phrases`: câu nào chỉ nói được trong buổi họp hay chỉ viết được trong mail thì gắn `mode`.
-  - Với mail: trong `points` phải có một ý liệt kê các cách nói chỉ dùng khi viết có trong mail đó, kèm cách nói tương ứng khi nói.
+  - **Có `mode` thì bắt buộc có `counterpart`** (người học yêu cầu rõ): cách diễn đạt cùng ý ở phía còn lại, viết bằng tiếng Nhật có furigana. Mục `spoken` thì `counterpart` là cách viết; mục `written` thì `counterpart` là cách nói. Ví dụ: 御社 → `counterpart` là 貴社; 〜いただけますと幸いです → 〜いただけますでしょうか; với cả một câu thì viết lại cả câu. `validate` báo lỗi nếu thiếu. Áp dụng cho `vocab`, `grammar`, `phrases`, từng mục `similar` và `tips[].say`.
+  - Chỉ gắn `mode` khi **bản thân cách nói** không dùng được ở phía kia. Câu chỉ gắn với hoàn cảnh (câu mở đầu buổi họp, câu mời xem màn hình) mà viết ra vẫn không sai thì không gắn; nếu không tìm được `counterpart` hợp lý thì đó là dấu hiệu mục ấy không nên có `mode`.
+  - Soát cả `phrases`: câu nào có từ hoặc mẫu chỉ nói (御社, おっしゃって…) hay chỉ viết (貴社, 幸いです…) thì gắn `mode` và viết `counterpart`.
+  - Với mail: trường `writtenOnly` liệt kê các cách nói chỉ dùng khi viết có trong mail đó, mỗi mục gồm `jp` (trích đúng như trong mail), `spoken` (khi nói thì diễn đạt thế nào) và `note` (không bắt buộc). Mail nào cũng phải soát mục này.
   - Không chắc một cách nói có bị giới hạn hay không thì tra cứu trước khi gắn nhãn; không gắn theo cảm giác.
 - `phrases`: từ 15 câu nói sẵn, chia `group` theo tình huống, tên nhóm dạng `日本語 — Tiếng Việt`.
 - `dialogues`: từ 2 hội thoại, mỗi hội thoại từ 8 lượt lời, người học (`you`) có ít nhất 3 lượt. Yêu cầu:
@@ -110,7 +111,7 @@ Bài có `"checkpoint": true` trong lộ trình không dạy kiến thức mới
 - Học xong phần tiếng Nhật, người học có tự nói được về đúng chủ đề kỹ thuật này với khách không? Nếu thiếu từ hay mẫu câu nào để làm việc đó thì bổ sung.
 - Có câu tiếng Nhật nào nghe như dịch máy, sai kính ngữ, sai cách đọc không? Đọc thầm từng câu hội thoại.
 - Rà lại từng mục `similar`: thay vào câu ví dụ có còn đúng và cùng ý không? Không thì bỏ. Còn từ đồng nghĩa thật nào thông dụng mà chưa có không?
-- Rà lại từng từ, mẫu ngữ pháp, mẫu câu: cái nào chỉ dùng khi nói hoặc chỉ dùng khi viết mà chưa có `mode`? Người học sẽ hiểu mọi thứ không có nhãn là dùng được cả hai.
+- Rà lại từng từ, mẫu ngữ pháp, mẫu câu: cái nào chỉ dùng khi nói hoặc chỉ dùng khi viết mà chưa có `mode`? Người học sẽ hiểu mọi thứ không có nhãn là dùng được cả hai. Mục nào có `mode` thì `counterpart` có đúng là cách người Nhật diễn đạt ý đó ở phía còn lại không?
 - Phần `tips` có đúng là điều một BrSE làm chủ đề này cần được dặn trước không, hay chỉ là lời khuyên chung chung dùng cho bài nào cũng được?
 - Mỗi con số, tên dịch vụ, quy định trong phần kỹ thuật có nguồn trong `tech.sources` hoặc là kiến thức nền chắc chắn không?
 - Bài tập có làm được với những gì bài đã dạy không? Đáp án mẫu có đúng không?
