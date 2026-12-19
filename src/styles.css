@@ -1512,3 +1512,74 @@ fieldset.wide {
     background: #fff;
   }
 }
+
+/* Nhãn chỉ dùng khi nói / chỉ dùng khi viết */
+.mode-badge {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.mode-badge.spoken {
+  color: var(--you);
+  background: var(--you-soft);
+}
+.mode-badge.written {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+.mode-legend {
+  margin: 0 0 0.8rem;
+}
+.similar .mode-badge {
+  margin-right: 0.5rem;
+}
+.pattern .mode-badge {
+  margin-left: 0.6rem;
+}
+
+/* Kinh nghiệm và lưu ý cho BrSE */
+.tip {
+  border-left: 4px solid var(--accent);
+}
+.tip.do {
+  border-left-color: var(--ok);
+}
+.tip.caution {
+  border-left-color: var(--you);
+}
+.tip.mistake {
+  border-left-color: var(--bad);
+}
+.tip-kind {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+.tip.do .tip-kind {
+  color: var(--ok);
+}
+.tip.caution .tip-kind {
+  color: var(--you);
+}
+.tip.mistake .tip-kind {
+  color: var(--bad);
+}
+.tip h3 {
+  margin-top: 0;
+}
+.tip-say {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+}

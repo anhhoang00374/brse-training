@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 const KEY = 'brse-training:v1';
 
 export type Mark = 'known' | 'unknown';
-export const SECTIONS = ['tech', 'vocab', 'grammar', 'phrases', 'dialogues', 'situations', 'practice'] as const;
+export const SECTIONS = ['tech', 'tips', 'vocab', 'grammar', 'phrases', 'dialogues', 'situations', 'practice'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export interface AppState {

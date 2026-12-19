@@ -44,17 +44,36 @@ Theo đúng cấu trúc của B01. `title` phải trùng với `content/curricul
 - `exercises`: từ 3 bài, phải là việc làm ra sản phẩm (viết một tài liệu, một câu SQL, một ticket, một mail, xử lý một tình huống), có `hint` và `answer` mẫu đầy đủ. Ít nhất một bài yêu cầu viết hoặc nói tiếng Nhật, ít nhất một bài là tình huống phải ra quyết định.
 - Bài kỹ thuật thực hành (SQL, Git, API, Docker…) phải cho người học lệnh và dữ liệu chạy được trên máy cá nhân bằng công cụ miễn phí.
 
+### Kinh nghiệm và lưu ý cho BrSE (`tips`)
+
+Người học yêu cầu mỗi bài phải có phần này: làm chủ đề của bài trong dự án thật thì cần chú ý gì, cẩn thận chỗ nào để đạt kết quả tốt nhất.
+
+- Từ 5 mục (bài thường nên có 8 đến 11), mỗi mục gồm `id` (`Bxx-T1`…), `kind`, `title`, `body` và `say` (không bắt buộc).
+- `kind`: `"do"` (nên làm), `"caution"` (cẩn thận), `"mistake"` (sai lầm hay gặp). Mỗi bài phải có cả việc nên làm lẫn chỗ dễ vấp; không viết toàn lời khuyên chung chung.
+- `title` là một câu ngắn nhớ được. `body` từ 2 đến 4 câu tiếng Việt: chuyện gì xảy ra nếu làm sai, vì sao, và làm cụ thể thế nào. Viết như người đi trước kể lại, gắn với dự án mẫu khi được.
+- `say`: câu tiếng Nhật nên dùng đúng lúc đó (`jp` có furigana, `vi`, và `mode` nếu chỉ dùng khi nói hoặc khi viết). Mục nào có câu nói đi kèm thì nên có.
+- Nội dung phải bám chủ đề của bài (bài SQL thì là kinh nghiệm khi BrSE đụng tới dữ liệu, bài release thì là kinh nghiệm quanh việc release) và phủ cả hai mặt: việc kỹ thuật và việc giao tiếp với khách, với đội.
+- Kinh nghiệm cũng phải được nghiên cứu ở bước 3: tìm bài viết của người làm BrSE, PM offshore, công ty offshore (truy vấn kiểu `ブリッジSE 注意点`, `オフショア開発 失敗 原因`, `<chủ đề của bài> 失敗例`). Nguồn đã dùng ghi vào `tech.sources`. Không bịa “chuyện thật” và không gán số liệu không có nguồn.
+- Không lặp lại `tech.keyPoints`: `keyPoints` là kiến thức cần nhớ, `tips` là cách hành xử trong thực tế.
+
 ### Phần tiếng Nhật (`jp`)
 
-- `vocab`: từ 35 từ, là từ thật sự xuất hiện trong chủ đề của bài. `word` không có furigana, `reading` viết bằng kana, `example` là câu công việc tự nhiên có furigana. Dùng `note` cho chỗ dễ nhầm (đọc sai, khác biệt nói và viết).
+- `vocab`: từ 35 từ, là từ thật sự xuất hiện trong chủ đề của bài. `word` không có furigana, `reading` viết bằng kana, `example` là câu công việc tự nhiên có furigana. Dùng `note` cho chỗ dễ nhầm (đọc sai, dễ dùng sai).
 - `grammar`: từ 4 mẫu, chọn mẫu phục vụ đúng chức năng giao tiếp của bài (nhờ vả, xin lỗi, báo cáo, đề xuất, từ chối…). Mỗi mẫu có ý nghĩa, cách dùng (khi nào dùng, khi nào không) và từ 2 ví dụ.
-- `similar` (**cách nói trùng nghĩa, gần nghĩa**; người học yêu cầu rõ điều này):
-  - Với **mỗi** từ vựng và **mỗi** mẫu ngữ pháp, tự hỏi: người Nhật còn cách nào khác để nói ý này không? Có thì liệt kê hết các cách thông dụng vào `similar`, mỗi mục gồm `jp` (có furigana) và `note`.
-  - `note` phải nói được **khác nhau ở đâu**: mức độ lịch sự, nói hay viết, khẩu ngữ hay trang trọng, phạm vi nghĩa rộng hẹp, dùng trong hoàn cảnh nào. Không ghi chung chung “nghĩa tương tự”.
-  - Gồm cả: từ Hán, từ thuần Nhật và từ katakana cùng nghĩa (確認・確かめる・チェック); cách viết tắt và tiếng lóng công sở (リスケ, MTG); cặp nói/viết (御社・貴社).
-  - Từ dễ nhầm là đồng nghĩa nhưng thực ra khác (仕様 và 要件) cũng đưa vào, mở đầu `note` bằng “KHÔNG đồng nghĩa:”.
-  - Mọi mẫu ngữ pháp phải có `similar`. Với từ vựng, chỉ bỏ trống khi thật sự không có cách nói khác; một bài thường phải có ít nhất 15 từ có `similar`.
-  - Không bịa từ cho đủ số. Chỉ đưa cách nói có thật và đang được dùng.
+- `similar` (**cách nói đồng nghĩa**; người học yêu cầu rõ điều này và đã siết lại định nghĩa):
+  - Với **mỗi** từ vựng và **mỗi** mẫu ngữ pháp, tự hỏi: người Nhật còn cách nào khác để nói đúng ý này không? Có thì liệt kê vào `similar`, mỗi mục gồm `jp` (có furigana), `note` (không bắt buộc) và `mode` (không bắt buộc).
+  - **Chỉ đưa vào hai loại**: (1) cách nói thay thế được cho nhau trong cùng câu mà nghĩa không đổi; (2) cách nói cùng nghĩa nhưng khác mức độ lịch sự, trang trọng. Phép thử: thay vào câu ví dụ của từ đó, câu vẫn đúng và vẫn cùng ý.
+  - **Không đưa vào**: từ khác nghĩa, nghĩa rộng hơn hoặc hẹp hơn, từ chỉ cùng chủ đề, từ đối nghĩa, cặp dễ nhầm. Ví dụ với 納品 thì 提出, 引き渡し, リリース đều không phải đồng nghĩa; với 仕様 thì 要件 không phải đồng nghĩa. Người học đã nói rõ: khác nhau thì bỏ qua.
+  - `note`: loại (1) thì bỏ trống (người học hiểu không ghi gì là thay thế được hoàn toàn); loại (2) thì ghi ngắn gọn khác nhau về mức độ lịch sự: lịch sự hơn, thân mật hơn, dùng trong nội bộ, dùng với khách.
+  - Gồm cả: từ Hán, từ thuần Nhật và từ katakana cùng nghĩa (確認・確かめる・チェック); cách viết tắt (MTG); cặp nói và viết (御社・貴社).
+  - Không có từ đồng nghĩa thật thì bỏ trống. Không đặt chỉ tiêu số lượng và không thêm từ cho đủ số; `validate` chỉ nhắc khi cả bài có quá ít để soát lại.
+- `mode` (**chỉ dùng khi nói hoặc chỉ dùng khi viết**; người học yêu cầu rõ điều này):
+  - Quy ước với người học: **không ghi gì nghĩa là dùng được cả khi nói lẫn khi viết**. Vì vậy mọi từ, mẫu ngữ pháp, mẫu câu và mục `similar` chỉ dùng được ở một phía đều **bắt buộc** phải có `mode`: `"spoken"` (chỉ khi nói: họp, điện thoại, gặp trực tiếp) hoặc `"written"` (chỉ khi viết: mail, tài liệu, chat).
+  - Ví dụ `spoken`: 御社, câu điều hành buổi họp (それでは、始めさせていただきます), câu hỏi lại khi nghe không kịp. Ví dụ `written`: 貴社, 〜いただけますと幸いです, ご査収ください, 〜の件, 添付にて, 以下のとおり, cách viết tắt như MTG.
+  - Mục có `mode` thì cố gắng cho biết phía còn lại nói thế nào (trong `note` hoặc trong `similar`): ghi `written` cho 〜いただけますと幸いです thì nêu khi nói dùng 〜いただけますでしょうか.
+  - Soát cả `phrases`: câu nào chỉ nói được trong buổi họp hay chỉ viết được trong mail thì gắn `mode`.
+  - Với mail: trong `points` phải có một ý liệt kê các cách nói chỉ dùng khi viết có trong mail đó, kèm cách nói tương ứng khi nói.
+  - Không chắc một cách nói có bị giới hạn hay không thì tra cứu trước khi gắn nhãn; không gắn theo cảm giác.
 - `phrases`: từ 15 câu nói sẵn, chia `group` theo tình huống, tên nhóm dạng `日本語 — Tiếng Việt`.
 - `dialogues`: từ 2 hội thoại, mỗi hội thoại từ 8 lượt lời, người học (`you`) có ít nhất 3 lượt. Yêu cầu:
   - Tình huống cụ thể trong dự án mẫu, có mục đích rõ và có ít nhất một chỗ khó (khách hỏi vặn, không đồng ý, hỏi điều chưa biết, tin xấu).
@@ -90,7 +109,9 @@ Bài có `"checkpoint": true` trong lộ trình không dạy kiến thức mới
 
 - Học xong phần tiếng Nhật, người học có tự nói được về đúng chủ đề kỹ thuật này với khách không? Nếu thiếu từ hay mẫu câu nào để làm việc đó thì bổ sung.
 - Có câu tiếng Nhật nào nghe như dịch máy, sai kính ngữ, sai cách đọc không? Đọc thầm từng câu hội thoại.
-- Rà lại từng từ vựng và mẫu ngữ pháp: còn cách nói trùng nghĩa, gần nghĩa nào thông dụng mà chưa có trong `similar` không?
+- Rà lại từng mục `similar`: thay vào câu ví dụ có còn đúng và cùng ý không? Không thì bỏ. Còn từ đồng nghĩa thật nào thông dụng mà chưa có không?
+- Rà lại từng từ, mẫu ngữ pháp, mẫu câu: cái nào chỉ dùng khi nói hoặc chỉ dùng khi viết mà chưa có `mode`? Người học sẽ hiểu mọi thứ không có nhãn là dùng được cả hai.
+- Phần `tips` có đúng là điều một BrSE làm chủ đề này cần được dặn trước không, hay chỉ là lời khuyên chung chung dùng cho bài nào cũng được?
 - Mỗi con số, tên dịch vụ, quy định trong phần kỹ thuật có nguồn trong `tech.sources` hoặc là kiến thức nền chắc chắn không?
 - Bài tập có làm được với những gì bài đã dạy không? Đáp án mẫu có đúng không?
 
@@ -102,7 +123,7 @@ npm run check
 
 Lệnh này chạy lần lượt: kiểm tra dữ liệu, xuất Word cho mọi bài, cập nhật PLAN.md, build web app. Có lỗi thì sửa dữ liệu rồi chạy lại cho tới khi sạch. Không hạ ngưỡng trong `validate.mjs` để cho qua.
 
-File Word chỉ gồm phần để học thuộc: từ vựng (kèm cách nói gần nghĩa), ngữ pháp, mẫu câu, hội thoại. Người học đã yêu cầu **không** đưa phần kỹ thuật và bài tập ôn vào file Word; tình huống, mail và bài tập học trên web app.
+File Word chỉ gồm phần để học thuộc: từ vựng (kèm cách nói đồng nghĩa và nhãn chỉ nói / chỉ viết), ngữ pháp, mẫu câu, hội thoại. Người học đã yêu cầu **không** đưa phần kỹ thuật và bài tập ôn vào file Word; kinh nghiệm BrSE, tình huống, mail và bài tập học trên web app.
 
 Nếu máy có Word hoặc LibreOffice và có điều kiện, mở thử `public/tai-lieu/Bxx.docx` để xem furigana và bảng hiển thị đúng.
 
@@ -125,7 +146,7 @@ Sau khi workflow xong, kiểm tra trang web đã có bài mới (địa chỉ �
 
 Ngắn gọn, bằng tiếng Việt:
 
-- Bài vừa dựng và những gì bài có (số từ, số hội thoại, số tình huống, số mail, số bài tập).
+- Bài vừa dựng và những gì bài có (số từ, số mục kinh nghiệm, số hội thoại, số tình huống, số mail, số bài tập).
 - Link trang bài học và đường dẫn file Word.
 - Gợi ý chia thời gian học cho 2 đến 3 ngày.
 - Bài tiếp theo trong lộ trình.

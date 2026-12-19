@@ -31,10 +31,31 @@ export interface Exercise {
   answer: string;
 }
 
-/** Cách nói trùng nghĩa hoặc gần nghĩa, kèm khác biệt về sắc thái và hoàn cảnh dùng. */
+/**
+ * Phạm vi dùng của một từ hoặc một cách nói. Bỏ trống nghĩa là dùng được cả khi nói lẫn khi viết.
+ * 'spoken': chỉ dùng khi nói (họp, điện thoại, nói chuyện trực tiếp). 'written': chỉ dùng khi viết (mail, tài liệu, chat).
+ */
+export type Mode = 'spoken' | 'written';
+
+/**
+ * Cách nói đồng nghĩa: thay được cho từ hoặc mẫu gốc trong cùng câu.
+ * note chỉ ghi khi hai cách nói khác nhau về mức độ lịch sự, trang trọng; bỏ trống nghĩa là thay thế được hoàn toàn.
+ * Từ khác nghĩa, rộng hoặc hẹp hơn, hay chỉ cùng chủ đề thì không đưa vào đây.
+ */
 export interface Similar {
   jp: string;
-  note: string;
+  note?: string;
+  mode?: Mode;
+}
+
+/** Kinh nghiệm và lưu ý cho BrSE: nên làm gì, cẩn thận chỗ nào, sai lầm nào hay gặp. */
+export interface Tip {
+  id: string;
+  kind: 'do' | 'caution' | 'mistake';
+  title: string;
+  body: string;
+  /** Câu tiếng Nhật nên dùng trong hoàn cảnh đó (nếu có). */
+  say?: { jp: string; vi: string; mode?: Mode };
 }
 
 export interface Vocab {
@@ -46,6 +67,7 @@ export interface Vocab {
   example: string;
   exampleVi: string;
   note?: string;
+  mode?: Mode;
   similar?: Similar[];
 }
 
@@ -54,6 +76,7 @@ export interface Grammar {
   pattern: string;
   meaning: string;
   usage: string;
+  mode?: Mode;
   similar?: Similar[];
   examples: { jp: string; vi: string }[];
 }
@@ -64,6 +87,7 @@ export interface Phrase {
   jp: string;
   vi: string;
   note?: string;
+  mode?: Mode;
 }
 
 export interface Dialogue {
@@ -115,6 +139,7 @@ export interface Lesson {
     exercises: Exercise[];
     sources: { title: string; url: string }[];
   };
+  tips: Tip[];
   jp: {
     title: string;
     vocab: Vocab[];

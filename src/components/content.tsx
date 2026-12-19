@@ -3,11 +3,31 @@ import { useEffect, useState } from 'react';
 import { plainJp } from '../../shared/furigana.js';
 import { update, useAppState } from '../lib/store';
 import { speak, stopSpeaking, ttsSupported } from '../lib/tts';
-import type { Dialogue, Mail, Similar, Situation } from '../lib/types';
+import type { Dialogue, Mail, Mode, Similar, Situation, Tip } from '../lib/types';
 import { cx, Icon, Jp, SpeakButton } from './ui';
 
-/** Danh sách cách nói trùng nghĩa, gần nghĩa của một từ hoặc một mẫu ngữ pháp. */
-export function SimilarList({ items, label = 'Cách nói gần nghĩa' }: { items?: Similar[]; label?: string }) {
+const MODE_LABEL: Record<Mode, string> = { spoken: 'Chỉ dùng khi nói', written: 'Chỉ dùng khi viết' };
+
+/** Nhãn cho từ hoặc cách nói chỉ dùng khi nói hoặc chỉ dùng khi viết. Không có nhãn nghĩa là dùng được cả hai. */
+export function ModeBadge({ mode }: { mode?: Mode }) {
+  if (!mode) return null;
+  return <span className={cx('mode-badge', mode)}>{MODE_LABEL[mode]}</span>;
+}
+
+/** Dòng chú giải nhãn, đặt ở đầu các danh sách tiếng Nhật. */
+export function ModeLegend() {
+  return (
+    <p className="mode-legend muted small">
+      <ModeBadge mode="spoken" /> <ModeBadge mode="written" /> Từ và câu không có nhãn thì dùng được cả khi nói lẫn khi viết.
+    </p>
+  );
+}
+
+/**
+ * Danh sách cách nói đồng nghĩa của một từ hoặc một mẫu ngữ pháp.
+ * Mục không có ghi chú là thay thế được hoàn toàn; có ghi chú là khác về mức độ lịch sự.
+ */
+export function SimilarList({ items, label = 'Cách nói đồng nghĩa' }: { items?: Similar[]; label?: string }) {
   if (!items?.length) return null;
   return (
     <div className="similar">
@@ -16,11 +36,36 @@ export function SimilarList({ items, label = 'Cách nói gần nghĩa' }: { item
         {items.map((s) => (
           <li key={s.jp}>
             <Jp text={s.jp} />
-            <span className="similar-note">{s.note}</span>
+            <ModeBadge mode={s.mode} />
+            {s.note && <span className="similar-note">{s.note}</span>}
           </li>
         ))}
       </ul>
     </div>
+  );
+}
+
+const TIP_KIND: Record<Tip['kind'], string> = { do: 'Nên làm', caution: 'Cẩn thận', mistake: 'Sai lầm hay gặp' };
+
+/** Một mục kinh nghiệm, lưu ý cho BrSE. */
+export function TipCard({ tip }: { tip: Tip }) {
+  return (
+    <section className={cx('card tip', tip.kind)}>
+      <span className="tip-kind">{TIP_KIND[tip.kind]}</span>
+      <h3>{tip.title}</h3>
+      <p>{tip.body}</p>
+      {tip.say && (
+        <div className="tip-say">
+          <span className="similar-label">Câu nên dùng</span>
+          <div className="row tight">
+            <Jp text={tip.say.jp} />
+            <SpeakButton text={tip.say.jp} />
+            <ModeBadge mode={tip.say.mode} />
+          </div>
+          <div className="vi">{tip.say.vi}</div>
+        </div>
+      )}
+    </section>
   );
 }
 

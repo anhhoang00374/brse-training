@@ -37,12 +37,14 @@ Chuẩn đầu ra middle (dùng để soát nội dung từng bài và các bài
 
 ## 3. Khung của một bài học
 
-Mỗi bài là một file `content/lessons/Bxx.json`, luôn có đủ hai phần và theo đúng bài mẫu **B01**:
+Mỗi bài là một file `content/lessons/Bxx.json`, luôn có đủ ba phần và theo đúng bài mẫu **B01**:
 
 1. **Kỹ thuật**: lý thuyết chia mục, phần “Cần nhớ”, ít nhất 3 bài tập thực hành có gợi ý và đáp án mẫu, nguồn tham khảo.
-2. **Tiếng Nhật** gắn với đúng chủ đề kỹ thuật đó:
-   - Từ vựng (từ 35 từ trở lên, có cách đọc, nghĩa, câu ví dụ, và các cách nói trùng nghĩa hoặc gần nghĩa kèm khác biệt).
-   - Ngữ pháp và cách diễn đạt (từ 4 mẫu, mỗi mẫu kèm các cách nói tương tự).
+2. **Kinh nghiệm và lưu ý cho BrSE** (từ 5 mục): nên làm gì, cẩn thận chỗ nào, sai lầm nào hay gặp khi làm chủ đề của bài trong dự án thật; mục nào được thì kèm câu tiếng Nhật nên dùng.
+3. **Tiếng Nhật** gắn với đúng chủ đề kỹ thuật đó:
+   - Từ vựng (từ 35 từ trở lên, có cách đọc, nghĩa, câu ví dụ, và các cách nói đồng nghĩa: chỉ những cách thay thế được, hoặc chỉ khác mức độ lịch sự).
+   - Ngữ pháp và cách diễn đạt (từ 4 mẫu, mỗi mẫu kèm các cách nói thay thế được).
+   - Nhãn “chỉ dùng khi nói” / “chỉ dùng khi viết” cho mọi từ, mẫu, câu bị giới hạn; không có nhãn nghĩa là dùng được cả hai.
    - Mẫu câu nói sẵn theo nhóm tình huống (từ 15 câu).
    - Hội thoại tình huống với khách (từ 2 hội thoại, mỗi hội thoại từ 8 lượt lời). Đây là trọng tâm.
    - Tình huống xử lý (từ 3 tình huống: bối cảnh, cách xử lý, câu mẫu, câu nên tránh).
@@ -51,9 +53,9 @@ Mỗi bài là một file `content/lessons/Bxx.json`, luôn có đủ hai phần
 
 Từ một file bài học, hệ thống tự sinh ra:
 
-- Trang bài học trên web app (8 tab).
+- Trang bài học trên web app (9 tab).
 - Trang Học tiếng Nhật: thẻ từ vựng, thẻ mẫu câu, nhập vai hội thoại, xử lý tình huống, viết mail; chọn theo bài và lọc theo đã thuộc / chưa thuộc.
-- File Word để in (`public/tai-lieu/Bxx.docx`): chỉ gồm từ vựng, ngữ pháp, mẫu câu và hội thoại. Phần kỹ thuật, tình huống, mail và bài tập ôn học trên web app.
+- File Word để in (`public/tai-lieu/Bxx.docx`): chỉ gồm từ vựng, ngữ pháp, mẫu câu và hội thoại. Phần kỹ thuật, kinh nghiệm BrSE, tình huống, mail và bài tập ôn học trên web app.
 
 Bài **checkpoint** ở cuối mỗi phần không dạy kiến thức mới mà kiểm tra tổng hợp: bài tập lớn, hội thoại dài nhiều tình huống, từ vựng ôn lại.
 
@@ -399,3 +401,7 @@ Lệnh hay dùng:
   - Từ vựng và ngữ pháp nào có cách nói trùng nghĩa, gần nghĩa thì phải liệt kê luôn, kèm khác biệt, để biết nhiều cách diễn đạt.
   - File Word bỏ phần kiến thức kỹ thuật và bài tập ôn; chỉ giữ từ vựng, ngữ pháp, mẫu câu, hội thoại.
   - Phần ôn tập tiếng Nhật trên app có thêm hội thoại, tình huống xử lý và mẫu viết mail; mỗi bài mới phải có dữ liệu cho cả ba.
+- 2026-12-19, góp ý lần hai của người học (thay cho ý đầu tiên của lần trước):
+  - Từ đồng nghĩa phải thực sự thay thế được cho nhau, hoặc chỉ khác mức độ lịch sự. Từ khác nghĩa, gần nghĩa nhưng dùng khác thì bỏ, không liệt kê.
+  - Từ, mẫu câu chỉ dùng khi nói hoặc chỉ dùng khi viết thì phải ghi rõ. Không ghi gì nghĩa là dùng được cả khi nói lẫn khi viết.
+  - Mỗi bài phải có phần kinh nghiệm và lưu ý cho BrSE: cần chú ý gì, cẩn thận chỗ nào để đạt kết quả tốt nhất.

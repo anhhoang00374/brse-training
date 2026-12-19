@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { DialogueView, MailCard, SimilarList, SituationCard } from '../components/content';
+import { DialogueView, MailCard, ModeBadge, SimilarList, SituationCard } from '../components/content';
 import { cx, Empty, Icon, Jp, ProgressBar, SpeakButton } from '../components/ui';
 import { builtLessons, useLessons } from '../lib/data';
 import { setMark, useAppState, type Mark } from '../lib/store';
-import type { Dialogue, Lesson, Mail, Similar, Situation } from '../lib/types';
+import type { Dialogue, Lesson, Mail, Mode as UseMode, Similar, Situation } from '../lib/types';
 
 const KINDS = [
   { key: 'vocab', label: 'Từ vựng', unit: 'từ', cards: true },
@@ -25,6 +25,7 @@ interface Card {
   vi: string;
   detail?: { jp: string; vi: string };
   note?: string;
+  mode?: UseMode; // chỉ dùng khi nói hoặc chỉ dùng khi viết
   similar?: Similar[];
 }
 
@@ -37,9 +38,9 @@ type Scenario =
 function toCards(lessons: Lesson[], kind: Kind): Card[] {
   if (kind === 'vocab')
     return lessons.flatMap((l) =>
-      l.jp.vocab.map((v) => ({ id: v.id, lessonId: l.id, jp: v.word, reading: v.reading, vi: v.meaning, detail: { jp: v.example, vi: v.exampleVi }, note: v.note, similar: v.similar })),
+      l.jp.vocab.map((v) => ({ id: v.id, lessonId: l.id, jp: v.word, reading: v.reading, vi: v.meaning, detail: { jp: v.example, vi: v.exampleVi }, note: v.note, mode: v.mode, similar: v.similar })),
     );
-  if (kind === 'phrases') return lessons.flatMap((l) => l.jp.phrases.map((p) => ({ id: p.id, lessonId: l.id, jp: p.jp, vi: p.vi, note: p.note })));
+  if (kind === 'phrases') return lessons.flatMap((l) => l.jp.phrases.map((p) => ({ id: p.id, lessonId: l.id, jp: p.jp, vi: p.vi, note: p.note, mode: p.mode })));
   return [];
 }
 
@@ -415,6 +416,11 @@ function Session({ deck, all, mode, kind, onExit }: { deck: Card[]; all: Card[];
                       <SpeakButton text={card.detail.jp} />
                     </div>
                     <div className="vi">{card.detail.vi}</div>
+                  </div>
+                )}
+                {card.mode && (
+                  <div>
+                    <ModeBadge mode={card.mode} />
                   </div>
                 )}
                 {card.note && <div className="note">{card.note}</div>}

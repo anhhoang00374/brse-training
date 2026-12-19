@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { DialogueView, MailCard, SimilarList, SituationCard } from '../components/content';
+import { DialogueView, MailCard, ModeBadge, ModeLegend, SimilarList, SituationCard, TipCard } from '../components/content';
 import { cx, Empty, Icon, Jp, Markdown, MarkButtons, SectionDone, SpeakButton } from '../components/ui';
 import { allLessons, builtIds, docUrl, phaseOf, useLessons } from '../lib/data';
 import { update, useAppState, type Section } from '../lib/store';
@@ -9,6 +9,7 @@ import type { Exercise, Lesson, Practice } from '../lib/types';
 const TABS: { key: string; label: string; section?: Section }[] = [
   { key: 'tong-quan', label: 'Tổng quan' },
   { key: 'ky-thuat', label: 'Kỹ thuật', section: 'tech' },
+  { key: 'kinh-nghiem', label: 'Kinh nghiệm', section: 'tips' },
   { key: 'tu-vung', label: 'Từ vựng', section: 'vocab' },
   { key: 'ngu-phap', label: 'Ngữ pháp', section: 'grammar' },
   { key: 'mau-cau', label: 'Mẫu câu', section: 'phrases' },
@@ -82,6 +83,7 @@ export default function LessonPage() {
       <div className="tab-body" key={active.key}>
         {active.key === 'tong-quan' && <Overview lesson={lesson} />}
         {active.key === 'ky-thuat' && <TechTab lesson={lesson} />}
+        {active.key === 'kinh-nghiem' && <TipsTab lesson={lesson} />}
         {active.key === 'tu-vung' && <VocabTab lesson={lesson} />}
         {active.key === 'ngu-phap' && <GrammarTab lesson={lesson} />}
         {active.key === 'mau-cau' && <PhraseTab lesson={lesson} />}
@@ -114,6 +116,7 @@ function Overview({ lesson }: { lesson: Lesson }) {
   const state = useAppState();
   const steps = [
     { tab: 'ky-thuat', section: 'tech', title: 'Kỹ thuật', detail: `${lesson.tech.title}. Đọc lý thuyết rồi làm ${lesson.tech.exercises.length} bài tập thực hành.` },
+    { tab: 'kinh-nghiem', section: 'tips', title: 'Kinh nghiệm BrSE', detail: `${lesson.tips.length} lưu ý từ thực tế dự án: nên làm gì, cẩn thận chỗ nào, sai lầm nào hay gặp.` },
     { tab: 'tu-vung', section: 'vocab', title: 'Từ vựng', detail: `${lesson.jp.vocab.length} từ dùng trong chủ đề này. Học bằng danh sách, sau đó luyện flashcard.` },
     { tab: 'ngu-phap', section: 'grammar', title: 'Ngữ pháp', detail: `${lesson.jp.grammar.length} mẫu diễn đạt cần dùng thành thạo.` },
     { tab: 'mau-cau', section: 'phrases', title: 'Mẫu câu', detail: `${lesson.jp.phrases.length} câu nói sẵn, đọc to theo giọng đọc.` },
@@ -197,6 +200,36 @@ function TechTab({ lesson }: { lesson: Lesson }) {
   );
 }
 
+function TipsTab({ lesson }: { lesson: Lesson }) {
+  const groups = [
+    { kind: 'do', title: 'Nên làm' },
+    { kind: 'caution', title: 'Cẩn thận' },
+    { kind: 'mistake', title: 'Sai lầm hay gặp' },
+  ] as const;
+  return (
+    <>
+      <p className="muted">Kinh nghiệm thực tế cho chủ đề của bài: làm theo để đạt kết quả tốt, và biết trước chỗ nào dễ vấp.</p>
+      {groups.map((g) => {
+        const list = lesson.tips.filter((t) => t.kind === g.kind);
+        if (!list.length) return null;
+        return (
+          <div key={g.kind}>
+            <h2 className="tab-title">
+              {g.title} <span className="muted small">({list.length})</span>
+            </h2>
+            {list.map((t) => (
+              <TipCard key={t.id} tip={t} />
+            ))}
+          </div>
+        );
+      })}
+      <SectionDone lessonId={lesson.id} section="tips">
+        Kể lại được từng lưu ý bằng lời của mình và nói được câu tiếng Nhật đi kèm thì đánh dấu hoàn thành.
+      </SectionDone>
+    </>
+  );
+}
+
 function ExerciseCard({ exercise, index }: { exercise: Exercise; index: number }) {
   const state = useAppState();
   const [hint, setHint] = useState(false);
@@ -273,6 +306,7 @@ function VocabTab({ lesson }: { lesson: Lesson }) {
           Luyện flashcard bài này
         </Link>
       </div>
+      <ModeLegend />
       {list.length === 0 && <Empty title="Không có từ nào trong nhóm này" />}
       <ul className="vocab-list">
         {list.map((v, i) => (
@@ -283,6 +317,7 @@ function VocabTab({ lesson }: { lesson: Lesson }) {
                 <div className="word" lang="ja">
                   {v.word}
                 </div>
+                <ModeBadge mode={v.mode} />
                 <div className="reading" lang="ja">
                   {v.reading}
                 </div>
@@ -318,11 +353,13 @@ function VocabTab({ lesson }: { lesson: Lesson }) {
 function GrammarTab({ lesson }: { lesson: Lesson }) {
   return (
     <>
+      <ModeLegend />
       {lesson.jp.grammar.map((g, i) => (
         <section className="card" key={g.id}>
           <h3 className="pattern">
             <span className="pattern-no">{i + 1}</span>
             <Jp text={g.pattern} />
+            <ModeBadge mode={g.mode} />
           </h3>
           <p>
             <b>Ý nghĩa.</b> {g.meaning}
@@ -341,7 +378,7 @@ function GrammarTab({ lesson }: { lesson: Lesson }) {
               </li>
             ))}
           </ul>
-          <SimilarList items={g.similar} label="Cách nói tương tự và khác biệt" />
+          <SimilarList items={g.similar} label="Cách nói thay thế được" />
         </section>
       ))}
       <SectionDone lessonId={lesson.id} section="grammar">
@@ -361,6 +398,7 @@ function PhraseTab({ lesson }: { lesson: Lesson }) {
           Luyện flashcard mẫu câu
         </Link>
       </div>
+      <ModeLegend />
       {groups.map((group) => (
         <section className="card" key={group}>
           <h3>{group}</h3>
@@ -373,6 +411,7 @@ function PhraseTab({ lesson }: { lesson: Lesson }) {
                     <div className="row tight">
                       <Jp text={p.jp} />
                       <SpeakButton text={p.jp} />
+                      <ModeBadge mode={p.mode} />
                     </div>
                     <div className="vi">{p.vi}</div>
                     {p.note && <div className="note">{p.note}</div>}

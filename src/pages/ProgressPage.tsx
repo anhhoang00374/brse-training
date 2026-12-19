@@ -6,6 +6,7 @@ import { exportState, importState, lessonDone, resetState, SECTIONS, today, upda
 
 const SECTION_LABEL: Record<(typeof SECTIONS)[number], string> = {
   tech: 'Kỹ thuật',
+  tips: 'Kinh nghiệm',
   vocab: 'Từ vựng',
   grammar: 'Ngữ pháp',
   phrases: 'Mẫu câu',

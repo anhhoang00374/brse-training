@@ -16,9 +16,16 @@ const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
 // Ngưỡng tối thiểu cho một bài thường (bài checkpoint thiên về thực hành nên ngưỡng thấp hơn).
 const MIN = {
-  normal: { vocab: 35, grammar: 4, phrases: 15, dialogues: 2, situations: 3, mails: 1, practice: 15, exercises: 3, sections: 3, vocabSimilar: 15 },
-  checkpoint: { vocab: 15, grammar: 0, phrases: 10, dialogues: 3, situations: 3, mails: 1, practice: 15, exercises: 3, sections: 1, vocabSimilar: 0 },
+  normal: { vocab: 35, grammar: 4, phrases: 15, dialogues: 2, situations: 3, mails: 1, practice: 15, exercises: 3, sections: 3, tips: 5 },
+  checkpoint: { vocab: 15, grammar: 0, phrases: 10, dialogues: 3, situations: 3, mails: 1, practice: 15, exercises: 3, sections: 1, tips: 3 },
 };
+// Từ đồng nghĩa không đặt ngưỡng bắt buộc: ép số lượng sẽ dẫn tới việc nhét từ không thật sự đồng nghĩa.
+// Bài thường có ít hơn số này thì chỉ nhắc soát lại xem có bỏ sót không.
+const VOCAB_SIMILAR_HINT = 8;
+const MODES = new Set(['spoken', 'written']);
+const TIP_KINDS = new Set(['do', 'caution', 'mistake']);
+// Ghi chú kiểu này cho thấy mục đó không phải từ đồng nghĩa (khác nghĩa, rộng hoặc hẹp hơn): phải bỏ khỏi similar.
+const NOT_SYNONYM = /không đồng nghĩa|khác nghĩa|hẹp hơn|rộng hơn|đối nghĩa|trái nghĩa|dễ nhầm/i;
 
 const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
 const KANA_ONLY = /^[\u3040-\u309F\u30A0-\u30FFー・\s／/（）()A-Za-z0-9〜~]+$/;
@@ -43,13 +50,21 @@ function checkJp(where, value) {
   if (/\[[^\]]*[\u4E00-\u9FFF][^\]]*\]/.test(value)) err(where, `furigana chứa kanji  →  ${value}`);
 }
 
-// Cách nói gần nghĩa: mỗi mục phải có câu tiếng Nhật (đủ furigana) và ghi chú khác biệt.
+// mode: chỉ ghi khi từ hoặc cách nói chỉ dùng khi nói ('spoken') hoặc chỉ dùng khi viết ('written').
+function checkMode(where, mode) {
+  if (mode !== undefined && !MODES.has(mode)) err(where, `mode phải là "spoken" hoặc "written" (bỏ trống nếu dùng được cả hai), đang là "${mode}"`);
+}
+
+// Cách nói đồng nghĩa: phải thay được cho từ hoặc mẫu gốc. note không bắt buộc, chỉ ghi khác biệt về mức độ lịch sự.
 function checkSimilar(where, list) {
   if (list === undefined) return 0;
   if (!Array.isArray(list)) return err(where, 'similar phải là mảng'), 0;
   for (const s of list) {
     checkJp(`${where} similar`, s.jp);
-    if (!isStr(s.note)) err(where, `similar "${s.jp}" thiếu note (khác biệt về nghĩa, sắc thái, hoàn cảnh dùng)`);
+    checkMode(`${where} similar "${s.jp}"`, s.mode);
+    if (s.note !== undefined && !isStr(s.note)) err(where, `similar "${s.jp}": note rỗng, bỏ hẳn khóa note nếu thay thế được hoàn toàn`);
+    if (isStr(s.note) && NOT_SYNONYM.test(s.note))
+      err(where, `similar "${s.jp}" không phải từ đồng nghĩa ("${s.note}"). Chỉ giữ cách nói thay thế được hoặc chỉ khác mức độ lịch sự`);
   }
   return list.length;
 }
@@ -103,6 +118,21 @@ for (const file of files) {
   for (const ex of tech.exercises ?? []) for (const k of ['title', 'task', 'answer']) if (!isStr(ex[k])) err(ex.id ?? id, `bài tập thiếu ${k}`);
   for (const s of tech.sources ?? []) if (!isStr(s.title) || !/^https?:\/\//.test(s.url ?? '')) err(id, 'tech.sources: cần title và url hợp lệ');
 
+  // Kinh nghiệm và lưu ý cho BrSE
+  count('tips', lesson.tips, min.tips);
+  checkIds(`${id} tips`, lesson.tips ?? [], `${id}-T`);
+  for (const tip of lesson.tips ?? []) {
+    for (const k of ['title', 'body']) if (!isStr(tip[k])) err(tip.id, `kinh nghiệm thiếu ${k}`);
+    if (!TIP_KINDS.has(tip.kind)) err(tip.id, `kind phải là do, caution hoặc mistake, đang là "${tip.kind}"`);
+    if (tip.say !== undefined) {
+      checkJp(`${tip.id} say`, tip.say.jp);
+      if (!isStr(tip.say.vi)) err(tip.id, 'say thiếu bản dịch');
+      checkMode(`${tip.id} say`, tip.say.mode);
+    }
+  }
+  if (Array.isArray(lesson.tips) && lesson.tips.length && !lesson.tips.some((x) => x.kind !== 'do'))
+    err(id, 'tips cần ít nhất một mục "caution" hoặc "mistake": người học cần biết chỗ nào dễ vấp');
+
   // Tiếng Nhật
   if (!isStr(jp.title)) err(id, 'thiếu jp.title');
   count('jp.vocab', jp.vocab, min.vocab);
@@ -127,16 +157,18 @@ for (const file of files) {
       else taught.set(v.word, id);
     }
     checkJp(`${v.id} example`, v.example);
+    checkMode(v.id, v.mode);
     if (checkSimilar(v.id, v.similar) > 0) vocabWithSimilar++;
   }
-  if (vocabWithSimilar < min.vocabSimilar)
-    err(id, `mới có ${vocabWithSimilar} từ có similar (cách nói gần nghĩa), cần ít nhất ${min.vocabSimilar}. Từ nào có từ trùng nghĩa, gần nghĩa hoặc dễ nhầm thì phải liệt kê`);
+  if (!plan?.checkpoint && vocabWithSimilar < VOCAB_SIMILAR_HINT)
+    warn(id, `mới có ${vocabWithSimilar} từ có similar. Soát lại xem có bỏ sót từ đồng nghĩa thật không (không thêm từ khác nghĩa cho đủ số)`);
 
   checkIds(`${id} grammar`, jp.grammar ?? [], `${id}-G`);
   for (const g of jp.grammar ?? []) {
     for (const k of ['pattern', 'meaning', 'usage']) if (!isStr(g[k])) err(g.id, `ngữ pháp thiếu ${k}`);
     checkJp(`${g.id} pattern`, g.pattern);
-    if (checkSimilar(g.id, g.similar) === 0) err(g.id, 'mẫu ngữ pháp cần similar: ít nhất 1 cách nói tương tự kèm khác biệt');
+    checkMode(g.id, g.mode);
+    if (checkSimilar(g.id, g.similar) === 0) warn(g.id, 'mẫu ngữ pháp chưa có similar: soát lại xem có cách nói thay thế được hoặc khác mức độ lịch sự không');
     if (!Array.isArray(g.examples) || g.examples.length < 2) err(g.id, 'cần ít nhất 2 ví dụ');
     for (const ex of g.examples ?? []) {
       checkJp(`${g.id} example`, ex.jp);
@@ -148,6 +180,7 @@ for (const file of files) {
   for (const p of jp.phrases ?? []) {
     for (const k of ['group', 'vi']) if (!isStr(p[k])) err(p.id, `mẫu câu thiếu ${k}`);
     checkJp(p.id, p.jp);
+    checkMode(p.id, p.mode);
   }
 
   checkIds(`${id} dialogues`, jp.dialogues ?? [], `${id}-D`);

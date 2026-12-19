@@ -36,7 +36,7 @@ const JP_FONT = FONT;
 const PAGE_W = 11906;
 const MARGIN = 1080;
 const CONTENT_W = PAGE_W - MARGIN * 2; // 9746
-const C = { ink: '1F2933', muted: '5F6B7A', accent: '1D4E89', line: 'B8C2CC', head: 'E6EEF7' };
+const C = { ink: '1F2933', muted: '5F6B7A', accent: '1D4E89', line: 'B8C2CC', head: 'E6EEF7', mode: 'A1401A' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -125,16 +125,42 @@ function table(widths, rows) {
 
 const gap = (after = 120) => new Paragraph({ children: [], spacing: { after } });
 
-/** Các dòng "cách nói gần nghĩa": từ/mẫu tiếng Nhật in đậm, theo sau là ghi chú khác biệt. */
+const MODE_LABEL = { spoken: 'chỉ nói', written: 'chỉ viết' };
+
+/** Nhãn [chỉ nói] / [chỉ viết]; không có mode thì không in gì (dùng được cả khi nói lẫn khi viết). */
+function modeRuns(mode, size = 16) {
+  return mode ? [text(` [${MODE_LABEL[mode]}]`, { size, bold: true, color: C.mode })] : [];
+}
+
+/** Các dòng "cách nói đồng nghĩa": từ/mẫu tiếng Nhật in đậm; ghi chú (nếu có) nêu khác biệt về mức độ lịch sự. */
 function similarParas(list, { before = 60, indent = 0, size = 19 } = {}) {
   if (!list?.length) return [];
   return list.map((s, i) =>
-    para([text('≈ ', { size, color: C.accent, bold: true }), ...jpRuns(s.jp, { size, bold: true }), text('　', { size }), ...viRuns(s.note, { size: size - 2, color: C.muted })], {
-      spacing: { before: i === 0 ? before : 0, after: 20 },
-      indent: { left: indent },
-    }),
+    para(
+      [
+        text('≈ ', { size, color: C.accent, bold: true }),
+        ...jpRuns(s.jp, { size, bold: true }),
+        ...modeRuns(s.mode, size - 3),
+        ...(s.note ? [text('　', { size }), ...viRuns(s.note, { size: size - 2, color: C.muted })] : []),
+      ],
+      { spacing: { before: i === 0 ? before : 0, after: 20 }, indent: { left: indent } },
+    ),
   );
 }
+
+const legend = () =>
+  para(
+    [
+      text('Ký hiệu: ', { size: 17, bold: true, color: C.muted }),
+      text('≈ ', { size: 17, bold: true, color: C.accent }),
+      text('cách nói đồng nghĩa, thay thế được (ghi chú đi kèm là khác biệt về mức độ lịch sự).  ', { size: 17, color: C.muted }),
+      text('[chỉ nói]', { size: 17, bold: true, color: C.mode }),
+      text(' / ', { size: 17, color: C.muted }),
+      text('[chỉ viết]', { size: 17, bold: true, color: C.mode }),
+      text(': chỉ dùng khi nói hoặc chỉ dùng khi viết; không ghi gì là dùng được cả hai.', { size: 17, color: C.muted }),
+    ],
+    { spacing: { after: 100 } },
+  );
 
 function vocabSection(lesson) {
   const widths = [520, 2300, 2500, 4426];
@@ -146,7 +172,7 @@ function vocabSection(lesson) {
         cell(
           [
             para(text(v.word, { bold: true, size: 24, font: JP_FONT }), { spacing: { after: 20 } }),
-            para(text(v.reading, { size: 18, color: C.muted, font: JP_FONT }), { spacing: { after: 0 } }),
+            para([text(v.reading, { size: 18, color: C.muted, font: JP_FONT }), ...modeRuns(v.mode)], { spacing: { after: 0 } }),
           ],
           widths[1],
         ),
@@ -178,11 +204,11 @@ function vocabSection(lesson) {
 function grammarSection(lesson) {
   const out = [h1('2. 文法 — Ngữ pháp và cách diễn đạt')];
   lesson.jp.grammar.forEach((g, i) => {
-    out.push(h2([text(`${i + 1}. `, { bold: true, size: 24, color: C.accent }), ...jpRuns(g.pattern, { bold: true, size: 24, color: C.accent })]));
+    out.push(h2([text(`${i + 1}. `, { bold: true, size: 24, color: C.accent }), ...jpRuns(g.pattern, { bold: true, size: 24, color: C.accent }), ...modeRuns(g.mode, 18)]));
     out.push(para([text('Ý nghĩa: ', { bold: true }), ...viRuns(g.meaning)]));
     out.push(para([text('Cách dùng: ', { bold: true }), ...viRuns(g.usage)]));
     if (g.similar?.length) {
-      out.push(para(text('Cách nói tương tự', { bold: true }), { spacing: { after: 20 } }));
+      out.push(para(text('Cách nói thay thế được', { bold: true }), { spacing: { after: 20 } }));
       out.push(...similarParas(g.similar, { before: 0, indent: 360, size: 21 }));
       out.push(para(text('Ví dụ', { bold: true }), { spacing: { before: 80, after: 20 } }));
     }
@@ -210,7 +236,7 @@ function phraseSection(lesson) {
               new TableRow({
                 cantSplit: true,
                 children: [
-                  cell(para(jpRuns(p.jp, { size: 22 }), { spacing: { after: 0 } }), widths[0]),
+                  cell(para([...jpRuns(p.jp, { size: 22 }), ...modeRuns(p.mode)], { spacing: { after: 0 } }), widths[0]),
                   cell(
                     [
                       para(text(p.vi, { size: 19 }), { spacing: { after: 0 } }),
@@ -293,6 +319,7 @@ function buildDoc(lesson) {
     para(text('Học xong bài này bạn làm được', { bold: true, size: 21 }), { spacing: { after: 60 } }),
     ...lesson.objectives.map((o) => bullet(viRuns(o, { size: 20 }))),
     gap(60),
+    legend(),
     ...vocabSection(lesson),
     gap(),
     ...grammarSection(lesson),
