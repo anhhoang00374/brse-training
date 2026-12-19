@@ -1,0 +1,186 @@
+// Kiểm tra dữ liệu lộ trình và bài học trước khi build/deploy.
+// Dùng: node scripts/validate.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { uncoveredKanji } from '../shared/furigana.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const LESSON_DIR = path.join(ROOT, 'content', 'lessons');
+const curriculum = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'curriculum.json'), 'utf8'));
+
+const errors = [];
+const warnings = [];
+const err = (where, msg) => errors.push(`${where}: ${msg}`);
+const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+
+// Ngưỡng tối thiểu cho một bài thường (bài checkpoint thiên về thực hành nên ngưỡng thấp hơn).
+const MIN = {
+  normal: { vocab: 35, grammar: 4, phrases: 15, dialogues: 2, practice: 15, exercises: 3, sections: 3 },
+  checkpoint: { vocab: 15, grammar: 0, phrases: 10, dialogues: 3, practice: 15, exercises: 3, sections: 1 },
+};
+
+const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
+const KANA_ONLY = /^[\u3040-\u309F\u30A0-\u30FFー・\s／/（）()A-Za-z0-9〜~]+$/;
+
+// 1. Lộ trình
+const planIds = new Map();
+for (const phase of curriculum.phases) {
+  if (!isStr(phase.id) || !isStr(phase.title) || !isStr(phase.goal)) err(`curriculum ${phase.id}`, 'thiếu id/title/goal');
+  for (const l of phase.lessons) {
+    if (planIds.has(l.id)) err('curriculum', `trùng mã bài ${l.id}`);
+    planIds.set(l.id, l);
+    for (const k of ['id', 'title', 'tech', 'jp']) if (!isStr(l[k])) err(`curriculum ${l.id}`, `thiếu ${k}`);
+    if (!/^B\d{2}$/.test(l.id)) err(`curriculum ${l.id}`, 'mã bài phải có dạng B00');
+  }
+}
+
+// 2. Từng bài học
+function checkJp(where, value) {
+  if (!isStr(value)) return err(where, 'thiếu câu tiếng Nhật');
+  const missing = uncoveredKanji(value);
+  if (missing.length) err(where, `kanji chưa có furigana: ${[...new Set(missing)].join(' ')}  →  ${value}`);
+  if (/\[[^\]]*[\u4E00-\u9FFF][^\]]*\]/.test(value)) err(where, `furigana chứa kanji  →  ${value}`);
+}
+
+function checkIds(where, items, prefix) {
+  const seen = new Set();
+  for (const item of items) {
+    if (!isStr(item.id)) err(where, 'có mục thiếu id');
+    else if (!item.id.startsWith(prefix)) err(where, `id ${item.id} phải bắt đầu bằng ${prefix}`);
+    else if (seen.has(item.id)) err(where, `trùng id ${item.id}`);
+    seen.add(item.id);
+  }
+}
+
+const files = fs.existsSync(LESSON_DIR) ? fs.readdirSync(LESSON_DIR).filter((f) => f.endsWith('.json')).sort() : [];
+const taught = new Map(); // từ -> mã bài đầu tiên dạy từ đó
+for (const file of files) {
+  const id = path.basename(file, '.json');
+  let lesson;
+  try {
+    lesson = JSON.parse(fs.readFileSync(path.join(LESSON_DIR, file), 'utf8'));
+  } catch (e) {
+    err(file, `JSON lỗi cú pháp: ${e.message}`);
+    continue;
+  }
+  const plan = planIds.get(id);
+  if (!plan) err(file, 'mã bài không có trong curriculum.json');
+  if (lesson.id !== id) err(file, `id trong file (${lesson.id}) khác tên file`);
+  if (plan && lesson.title !== plan.title) err(file, `title khác với curriculum.json ("${plan.title}")`);
+  for (const k of ['title', 'summary', 'updatedAt']) if (!isStr(lesson[k])) err(id, `thiếu ${k}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lesson.updatedAt ?? '')) err(id, 'updatedAt phải có dạng YYYY-MM-DD');
+  if (typeof lesson.studyHours !== 'number') err(id, 'thiếu studyHours (số giờ học ước tính)');
+  if (!Array.isArray(lesson.objectives) || lesson.objectives.length < 3) err(id, 'cần ít nhất 3 objectives');
+
+  const min = plan?.checkpoint ? MIN.checkpoint : MIN.normal;
+  const tech = lesson.tech ?? {};
+  const jp = lesson.jp ?? {};
+  const count = (name, list, need) => {
+    if (!Array.isArray(list)) return err(id, `thiếu ${name}`);
+    if (list.length < need) err(id, `${name}: có ${list.length}, cần ít nhất ${need}`);
+  };
+
+  // Kỹ thuật
+  if (!isStr(tech.title)) err(id, 'thiếu tech.title');
+  count('tech.sections', tech.sections, min.sections);
+  count('tech.keyPoints', tech.keyPoints, 4);
+  count('tech.exercises', tech.exercises, min.exercises);
+  count('tech.sources', tech.sources, 1);
+  for (const s of tech.sections ?? []) if (!isStr(s.heading) || !isStr(s.body)) err(id, 'tech.sections: thiếu heading/body');
+  checkIds(`${id} tech.exercises`, tech.exercises ?? [], `${id}-E`);
+  for (const ex of tech.exercises ?? []) for (const k of ['title', 'task', 'answer']) if (!isStr(ex[k])) err(ex.id ?? id, `bài tập thiếu ${k}`);
+  for (const s of tech.sources ?? []) if (!isStr(s.title) || !/^https?:\/\//.test(s.url ?? '')) err(id, 'tech.sources: cần title và url hợp lệ');
+
+  // Tiếng Nhật
+  if (!isStr(jp.title)) err(id, 'thiếu jp.title');
+  count('jp.vocab', jp.vocab, min.vocab);
+  count('jp.grammar', jp.grammar, min.grammar);
+  count('jp.phrases', jp.phrases, min.phrases);
+  count('jp.dialogues', jp.dialogues, min.dialogues);
+  count('jp.practice', jp.practice, min.practice);
+
+  checkIds(`${id} vocab`, jp.vocab ?? [], `${id}-V`);
+  const words = new Set();
+  for (const v of jp.vocab ?? []) {
+    for (const k of ['word', 'reading', 'type', 'meaning', 'example', 'exampleVi']) if (!isStr(v[k])) err(v.id, `từ vựng thiếu ${k}`);
+    if (isStr(v.word) && /[[\]{}|]/.test(v.word)) err(v.id, 'word không được chứa cú pháp furigana');
+    if (isStr(v.reading) && !KANA_ONLY.test(v.reading)) err(v.id, `reading phải là kana: ${v.reading}`);
+    if (words.has(v.word)) err(v.id, `trùng từ ${v.word}`);
+    words.add(v.word);
+    if (!plan?.checkpoint) {
+      if (taught.has(v.word)) warn(v.id, `từ ${v.word} đã dạy ở ${taught.get(v.word)}; chỉ giữ nếu bài này dạy nghĩa hoặc cách dùng mới`);
+      else taught.set(v.word, id);
+    }
+    checkJp(`${v.id} example`, v.example);
+  }
+
+  checkIds(`${id} grammar`, jp.grammar ?? [], `${id}-G`);
+  for (const g of jp.grammar ?? []) {
+    for (const k of ['pattern', 'meaning', 'usage']) if (!isStr(g[k])) err(g.id, `ngữ pháp thiếu ${k}`);
+    checkJp(`${g.id} pattern`, g.pattern);
+    if (!Array.isArray(g.examples) || g.examples.length < 2) err(g.id, 'cần ít nhất 2 ví dụ');
+    for (const ex of g.examples ?? []) {
+      checkJp(`${g.id} example`, ex.jp);
+      if (!isStr(ex.vi)) err(g.id, 'ví dụ thiếu bản dịch');
+    }
+  }
+
+  checkIds(`${id} phrases`, jp.phrases ?? [], `${id}-P`);
+  for (const p of jp.phrases ?? []) {
+    for (const k of ['group', 'vi']) if (!isStr(p[k])) err(p.id, `mẫu câu thiếu ${k}`);
+    checkJp(p.id, p.jp);
+  }
+
+  checkIds(`${id} dialogues`, jp.dialogues ?? [], `${id}-D`);
+  for (const d of jp.dialogues ?? []) {
+    for (const k of ['title', 'situation', 'you']) if (!isStr(d[k])) err(d.id, `hội thoại thiếu ${k}`);
+    const keys = new Set((d.roles ?? []).map((r) => r.key));
+    if (keys.size < 2) err(d.id, 'cần ít nhất 2 vai');
+    if (!keys.has(d.you)) err(d.id, `vai của người học (${d.you}) không có trong roles`);
+    if (!Array.isArray(d.lines) || d.lines.length < 8) err(d.id, `hội thoại cần ít nhất 8 lượt lời (có ${d.lines?.length ?? 0})`);
+    const yours = (d.lines ?? []).filter((l) => l.role === d.you).length;
+    if (yours < 3) err(d.id, 'vai của người học cần ít nhất 3 lượt lời');
+    (d.lines ?? []).forEach((line, i) => {
+      if (!keys.has(line.role)) err(d.id, `lượt ${i + 1}: vai ${line.role} không tồn tại`);
+      checkJp(`${d.id} lượt ${i + 1}`, line.jp);
+      if (!isStr(line.vi)) err(d.id, `lượt ${i + 1}: thiếu bản dịch`);
+    });
+    if (!Array.isArray(d.notes) || d.notes.length < 2) warn(d.id, 'nên có ít nhất 2 ghi chú phân tích hội thoại');
+  }
+
+  checkIds(`${id} practice`, jp.practice ?? [], `${id}-Q`);
+  let writes = 0;
+  for (const q of jp.practice ?? []) {
+    if (q.type === 'choice') {
+      if (!isStr(q.question)) err(q.id, 'thiếu question');
+      if (!Array.isArray(q.options) || q.options.length < 3) err(q.id, 'cần ít nhất 3 lựa chọn');
+      if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= (q.options?.length ?? 0)) err(q.id, 'answer phải là chỉ số hợp lệ của options');
+      if (!isStr(q.explain)) err(q.id, 'câu trắc nghiệm cần explain');
+    } else if (q.type === 'write') {
+      writes++;
+      if (!isStr(q.prompt)) err(q.id, 'thiếu prompt');
+      checkJp(`${q.id} answer`, q.answer);
+    } else {
+      err(q.id ?? id, `type không hợp lệ: ${q.type}`);
+    }
+  }
+  if (writes < 5) err(id, `cần ít nhất 5 câu luyện nói/viết (type "write"), hiện có ${writes}`);
+}
+
+// 3. Thứ tự dựng bài: không bỏ cách
+const built = new Set(files.map((f) => path.basename(f, '.json')));
+const order = [...planIds.keys()];
+const firstMissing = order.findIndex((id) => !built.has(id));
+if (firstMissing >= 0) {
+  const skipped = order.slice(firstMissing).filter((id) => built.has(id));
+  if (skipped.length) warn('curriculum', `đã dựng ${skipped.join(', ')} trong khi ${order[firstMissing]} chưa có`);
+}
+
+for (const w of warnings) console.log(`⚠ ${w}`);
+if (errors.length) {
+  for (const e of errors) console.error(`✗ ${e}`);
+  console.error(`\nCó ${errors.length} lỗi. Sửa xong rồi chạy lại.`);
+  process.exit(1);
+}
+console.log(`✓ Dữ liệu hợp lệ: ${built.size}/${order.length} bài đã dựng${firstMissing >= 0 ? `, bài tiếp theo là ${order[firstMissing]}` : ''}.`);

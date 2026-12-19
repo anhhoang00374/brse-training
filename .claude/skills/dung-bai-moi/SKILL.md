@@ -1,0 +1,128 @@
+---
+name: dung-bai-moi
+description: Dựng một bài học mới của lộ trình BrSE (nghiên cứu, viết dữ liệu bài, xuất Word, deploy web app, cập nhật PLAN.md). Dùng khi người học nói "dựng bài tiếp theo", "dựng bài Bxx", "đọc plan rồi làm bài mới", "tạo bài học mới", hoặc yêu cầu sửa, bổ sung nội dung một bài đã có.
+---
+
+# Dựng một bài học mới
+
+Kết quả của skill này: một file `content/lessons/Bxx.json` đạt chuẩn, file Word `public/tai-lieu/Bxx.docx`, web app đã deploy có bài mới, và `PLAN.md` đã đánh dấu bài đó.
+
+Người học là người Việt, tiếng Nhật khoảng N3+, đang học để thành BrSE middle. Mọi lời giải thích viết bằng tiếng Việt. Bài phải dùng được ngay trong công việc thật, không viết chung chung.
+
+## Bước 1. Xác định bài cần dựng
+
+1. Đọc `PLAN.md` mục 4. Bài cần dựng là bài người học chỉ định, nếu không thì là bài đầu tiên chưa được tích.
+2. Chạy `npm run validate` để chắc dữ liệu hiện tại sạch và mã bài tiếp theo khớp với PLAN.md.
+3. Lấy chủ đề của bài trong `content/curriculum.json` (trường `tech` và `jp`). Đây là phạm vi bắt buộc của bài; không tự đổi chủ đề. Nếu thấy lộ trình cần sửa thì nói với người học trước.
+4. Không dựng nhảy cóc: nếu bài trước đó chưa có thì dựng bài trước, trừ khi người học yêu cầu rõ.
+
+## Bước 2. Đọc bài mẫu và bối cảnh
+
+1. Đọc `content/lessons/B01.json` để nắm cấu trúc, độ sâu và giọng văn. Đọc `src/lib/types.ts` để nắm kiểu dữ liệu.
+2. Đọc bài liền trước để nối mạch (thuật ngữ đã dạy, tình huống dự án đang ở đâu).
+3. Chạy `npm run vocab` để xem các từ đã dạy. Bài mới không dạy lại các từ đó trong danh sách từ vựng (vẫn được dùng chúng trong câu ví dụ và hội thoại).
+4. Bối cảnh dự án mẫu và nhân vật nằm ở `PLAN.md` mục 5. Vai của người học luôn là ミン, mã vai `M`.
+
+## Bước 3. Nghiên cứu
+
+Không viết từ trí nhớ. Với mỗi bài:
+
+1. Tìm bằng WebSearch, ưu tiên truy vấn tiếng Nhật, cho cả phần kỹ thuật và cách người Nhật thực sự diễn đạt trong tình huống đó (mẫu mail, mẫu tài liệu, cách nói trong họp).
+2. Ưu tiên nguồn gốc: IPA, デジタル庁, tài liệu chính thức của sản phẩm (AWS, GitHub, Atlassian, Backlog…), tiêu chuẩn (JSTQB, PMBOK, Scrum Guide), sau đó mới tới blog kỹ thuật uy tín.
+3. Kiểm tra thông tin có còn đúng ở thời điểm hiện tại: phiên bản, tên dịch vụ, luật và hướng dẫn mới. Thông tin phụ thuộc thời điểm thì ghi rõ năm trong bài.
+4. Điều gì chỉ có một nguồn hoặc các nguồn mâu thuẫn thì kiểm tra thêm; không chắc thì không đưa vào bài.
+5. `tech.sources` chỉ ghi các trang đã thực sự mở hoặc được trả về trong kết quả tìm kiếm của phiên này. Không tự nghĩ ra URL.
+
+## Bước 4. Viết `content/lessons/Bxx.json`
+
+Theo đúng cấu trúc của B01. `title` phải trùng với `content/curriculum.json`. `updatedAt` là ngày hôm nay.
+
+### Phần kỹ thuật (`tech`)
+
+- `sections`: 4 đến 6 mục, viết bằng Markdown. Đi từ “vì sao BrSE cần biết” tới “áp dụng thế nào trong việc hằng ngày”. Dùng bảng khi so sánh, dùng ví dụ lấy từ dự án mẫu. Thuật ngữ tiếng Nhật viết kèm cách đọc ở lần xuất hiện đầu, ví dụ `体制図 (たいせいず)`.
+- `keyPoints`: 6 đến 8 ý, mỗi ý một câu tự đứng được.
+- `exercises`: từ 3 bài, phải là việc làm ra sản phẩm (viết một tài liệu, một câu SQL, một ticket, một mail, xử lý một tình huống), có `hint` và `answer` mẫu đầy đủ. Ít nhất một bài yêu cầu viết hoặc nói tiếng Nhật, ít nhất một bài là tình huống phải ra quyết định.
+- Bài kỹ thuật thực hành (SQL, Git, API, Docker…) phải cho người học lệnh và dữ liệu chạy được trên máy cá nhân bằng công cụ miễn phí.
+
+### Phần tiếng Nhật (`jp`)
+
+- `vocab`: từ 35 từ, là từ thật sự xuất hiện trong chủ đề của bài. `word` không có furigana, `reading` viết bằng kana, `example` là câu công việc tự nhiên có furigana. Dùng `note` cho chỗ dễ nhầm (đọc sai, từ gần nghĩa, khác biệt nói và viết).
+- `grammar`: từ 4 mẫu, chọn mẫu phục vụ đúng chức năng giao tiếp của bài (nhờ vả, xin lỗi, báo cáo, đề xuất, từ chối…). Mỗi mẫu có ý nghĩa, cách dùng (khi nào dùng, khi nào không) và từ 2 ví dụ.
+- `phrases`: từ 15 câu nói sẵn, chia `group` theo tình huống, tên nhóm dạng `日本語 — Tiếng Việt`.
+- `dialogues`: từ 2 hội thoại, mỗi hội thoại từ 8 lượt lời, người học (`you`) có ít nhất 3 lượt. Yêu cầu:
+  - Tình huống cụ thể trong dự án mẫu, có mục đích rõ và có ít nhất một chỗ khó (khách hỏi vặn, không đồng ý, hỏi điều chưa biết, tin xấu).
+  - Lời của ミン thể hiện cách xử lý đúng của một BrSE middle, dùng lại từ vựng và ngữ pháp của bài.
+  - Trong hội thoại phải có chỗ ミン giải thích nội dung kỹ thuật của bài bằng tiếng Nhật.
+  - `notes`: 2 đến 4 ý phân tích vì sao nói như vậy.
+  - Tùy chủ đề, thay hội thoại nói bằng trao đổi chat hoặc đọc to một mail là được, nhưng mỗi bài phải có ít nhất một hội thoại nói.
+- `practice`: từ 15 câu. Câu `choice` kiểm tra cách đọc, nghĩa, kính ngữ và kiến thức kỹ thuật, luôn có `explain`. Ít nhất 5 câu `write` yêu cầu nói/viết câu tiếng Nhật trong tình huống.
+
+### Cú pháp furigana (bắt buộc ở mọi câu tiếng Nhật trong `jp`)
+
+- `漢字[かんじ]`: chuỗi kanji liền nhau rồi tới cách đọc trong ngoặc vuông. Okurigana để ngoài: `申[もう]し上[あ]げます`.
+- `{3月|さんがつ}`: dùng khi phần gốc không chỉ gồm kanji.
+- Số đi với trợ từ đếm: chỉ gắn furigana cho phần kanji, ví dụ `3名[めい]`, `10時[じ]`.
+- Mọi kanji đều phải có furigana; `npm run validate` sẽ báo lỗi nếu thiếu.
+
+### Chuẩn tiếng Nhật
+
+- Kính ngữ đúng vai: nói về phía mình dùng khiêm nhường ngữ, không gắn さん cho người cùng công ty; nói về khách dùng tôn kính ngữ. ミン tự xưng `私[わたくし]`.
+- Cách đọc phải đúng theo ngữ cảnh: 行[おこな]う và 行[い]く, 後[のち]ほど và 後[あと]で, 方[かた] và 方[ほう], 本日[ほんじつ], 明日[あす] trong công việc.
+- Câu phải là câu người Nhật trong ngành IT thực sự dùng. Không dịch từng chữ từ tiếng Việt. Tránh lạm dụng させていただく.
+- Bản dịch tiếng Việt tự nhiên, giữ đúng mức độ lịch sự.
+
+### Bài checkpoint
+
+Bài có `"checkpoint": true` trong lộ trình không dạy kiến thức mới. Phần kỹ thuật là một đề bài tổng hợp có tiêu chí tự chấm; phần tiếng Nhật có từ 3 hội thoại dài nối tiếp nhau thành một câu chuyện, từ vựng là các từ quan trọng nhất của phần đó (được lặp lại từ các bài trước), bài tập ôn phủ toàn bộ phần. Ngưỡng kiểm tra của bài checkpoint nằm trong `scripts/validate.mjs`.
+
+## Bước 5. Tự soát trước khi chạy kiểm tra
+
+Đọc lại toàn bộ bài một lượt với vai người học và trả lời:
+
+- Học xong phần tiếng Nhật, người học có tự nói được về đúng chủ đề kỹ thuật này với khách không? Nếu thiếu từ hay mẫu câu nào để làm việc đó thì bổ sung.
+- Có câu tiếng Nhật nào nghe như dịch máy, sai kính ngữ, sai cách đọc không? Đọc thầm từng câu hội thoại.
+- Mỗi con số, tên dịch vụ, quy định trong phần kỹ thuật có nguồn trong `tech.sources` hoặc là kiến thức nền chắc chắn không?
+- Bài tập có làm được với những gì bài đã dạy không? Đáp án mẫu có đúng không?
+
+## Bước 6. Kiểm tra, xuất tài liệu, build
+
+```
+npm run check
+```
+
+Lệnh này chạy lần lượt: kiểm tra dữ liệu, xuất Word cho mọi bài, cập nhật PLAN.md, build web app. Có lỗi thì sửa dữ liệu rồi chạy lại cho tới khi sạch. Không hạ ngưỡng trong `validate.mjs` để cho qua.
+
+Nếu máy có Word hoặc LibreOffice và có điều kiện, mở thử `public/tai-lieu/Bxx.docx` để xem furigana và bảng hiển thị đúng.
+
+## Bước 7. Commit, push, xác nhận deploy
+
+Người học đã đồng ý từ trước: dựng xong bài thì commit và push thẳng vào `main`.
+
+```
+git add -A
+git commit -m "Thêm bài Bxx: <tên bài>"
+git push
+gh run watch --repo anhhoang00374/brse-training --exit-status
+```
+
+Repo thuộc tài khoản cá nhân `anhhoang00374`. Push đi qua bí danh SSH `github.com-personal` đã cấu hình sẵn trong remote `origin`; không đổi remote và không đổi tài khoản đang đăng nhập của `gh` (repo public nên `gh run watch` đọc được bằng tài khoản nào cũng được).
+
+Sau khi workflow xong, kiểm tra trang web đã có bài mới (địa chỉ ở `PLAN.md` mục 7). Deploy lỗi thì đọc log bằng `gh run view --log-failed`, sửa rồi push lại.
+
+## Bước 8. Báo lại cho người học
+
+Ngắn gọn, bằng tiếng Việt:
+
+- Bài vừa dựng và những gì bài có (số từ, số hội thoại, số bài tập).
+- Link trang bài học và đường dẫn file Word.
+- Gợi ý chia thời gian học cho 2 đến 3 ngày.
+- Bài tiếp theo trong lộ trình.
+- Điều gì chưa kiểm chứng được hoặc bước nào không chạy được thì nói rõ.
+
+## Khi sửa hoặc bổ sung một bài đã có
+
+Sửa trực tiếp file bài đó, cập nhật `updatedAt`, giữ nguyên `id` của các mục cũ (tiến độ của người học gắn với `id`), mục mới dùng số thứ tự kế tiếp. Sau đó chạy từ bước 6.
+
+## Khi cần sửa khung (web app, script, cấu trúc dữ liệu)
+
+Thay đổi cấu trúc dữ liệu phải cập nhật đồng thời: `src/lib/types.ts`, `scripts/validate.mjs`, `scripts/build-docs.mjs`, phần hiển thị trong `src/pages/`, bài mẫu B01 và file này. Không đổi khóa lưu tiến độ trong `src/lib/store.ts` vì sẽ làm mất tiến độ của người học.

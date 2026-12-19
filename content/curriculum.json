@@ -1,0 +1,156 @@
+{
+  "title": "Lộ trình BrSE Middle",
+  "target": "Từ tiếng Nhật N3+ và nền tảng IT cơ bản lên BrSE mức middle: tự chủ trì trao đổi với khách Nhật, đọc viết được tài liệu thiết kế, điều phối được đội offshore.",
+  "pace": "Khoảng 3 giờ mỗi ngày, mỗi bài 2 đến 3 ngày, toàn lộ trình khoảng 6 tháng.",
+  "phases": [
+    {
+      "id": "P01",
+      "title": "Nhập môn BrSE và nền tảng giao tiếp công việc",
+      "goal": "Hiểu vai trò BrSE, bức tranh dự án offshore và làm chủ các kênh giao tiếp hằng ngày: chào hỏi, chat, báo cáo, mail, họp.",
+      "lessons": [
+        { "id": "B01", "title": "BrSE và mô hình dự án offshore", "tech": "Vai trò BrSE, mô hình offshore, hợp đồng 請負・準委任・ラボ型, sơ đồ thể chế dự án (体制図)", "jp": "Tự giới thiệu, chào hỏi trong buổi kickoff, giải thích thể chế và vai trò của mình" },
+        { "id": "B02", "title": "Vòng đời phát triển và các công đoạn", "tech": "Waterfall, V-model, Agile; các công đoạn 要件定義→設計→製造→テスト→リリース và sản phẩm bàn giao (成果物) của từng công đoạn", "jp": "Giải thích công đoạn, xác nhận phạm vi phụ trách (担当範囲) và sản phẩm bàn giao" },
+        { "id": "B03", "title": "Công cụ dự án và cách viết ticket", "tech": "Backlog, Jira, Redmine, Slack, Teams, Chatwork; viết ticket và comment chuẩn, quản lý trạng thái", "jp": "Chat công việc: báo việc, xác nhận, trả lời nhanh, nhờ xem ticket" },
+        { "id": "B04", "title": "報連相, nhật báo và tuần báo", "tech": "Nguyên tắc 報告・連絡・相談, 結論ファースト, cấu trúc 日報・週報, báo cáo tin xấu sớm", "jp": "Nền tảng kính ngữ (尊敬語・謙譲語・丁寧語), クッション言葉, báo cáo tiến độ bằng miệng" },
+        { "id": "B05", "title": "Business mail chuẩn Nhật", "tech": "Cấu trúc mail, 件名, 宛名, To/CC/BCC, chữ ký, quy tắc trả lời và đính kèm", "jp": "Mail nhờ vả (依頼), cảm ơn (お礼), xác nhận đã nhận (受領連絡)" },
+        { "id": "B06", "title": "Họp online và biên bản họp", "tech": "Chuẩn bị agenda, điều hành họp, viết 議事録, theo dõi 決定事項 và 宿題 (action item)", "jp": "Mở đầu và kết thúc họp, hỏi lại khi không nghe rõ (聞き返し), xác nhận lại nội dung" },
+        { "id": "B07", "title": "Checkpoint 1: Buổi kickoff giả lập", "tech": "Tổng ôn phần 1: tự dựng thể chế, kế hoạch liên lạc và quy tắc dự án cho một dự án mẫu", "jp": "Đóng vai trọn buổi kickoff, viết mail sau họp và biên bản họp", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "Yêu cầu, Q&A và thay đổi đặc tả",
+      "goal": "Lấy yêu cầu từ khách, hỏi làm rõ đặc tả đúng cách và kiểm soát thay đổi.",
+      "lessons": [
+        { "id": "B08", "title": "要件定義: yêu cầu chức năng và phi chức năng", "tech": "機能要件, 非機能要件, 業務フロー, As-Is/To-Be, 要件定義書", "jp": "Hearing yêu cầu (ヒアリング): hỏi mở, hỏi sâu, tóm tắt lại ý khách" },
+        { "id": "B09", "title": "Quản lý Q&A với khách", "tech": "QA表 và 課題管理表, cách viết câu hỏi có phương án đề xuất, hạn trả lời, mức ưu tiên", "jp": "Hỏi xác nhận đặc tả bằng văn bản, nhắc trả lời (催促) một cách lịch sự" },
+        { "id": "B10", "title": "Thiết kế màn hình", "tech": "画面一覧, 画面遷移図, wireframe, 画面項目定義 (loại, số ký tự, bắt buộc, giá trị mặc định)", "jp": "Giải thích màn hình, hạng mục, thao tác và chuyển màn hình" },
+        { "id": "B11", "title": "Use case, user story và tiêu chí nghiệm thu", "tech": "ユースケース, ユーザーストーリー, 受入基準, phạm vi (スコープ) trong và ngoài", "jp": "Thống nhất nhận thức (認識合わせ): 「〜という認識で合っていますでしょうか」" },
+        { "id": "B12", "title": "Quản lý thay đổi đặc tả", "tech": "仕様変更, 変更要求, 影響調査, ước lượng bổ sung, 変更管理表", "jp": "Trao đổi thay đổi đặc tả, từ chối khéo và đề xuất phương án thay thế (代替案)" },
+        { "id": "B13", "title": "Checkpoint 2: Từ hearing đến chốt đặc tả", "tech": "Tổng ôn phần 2: lập QA表, màn hình và tiêu chí nghiệm thu cho một chức năng mẫu", "jp": "Đóng vai buổi hearing, buổi trả lời Q&A và buổi thương lượng thay đổi đặc tả", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Nền tảng web và tài liệu thiết kế",
+      "goal": "Hiểu hệ thống web hoạt động thế nào và đọc, viết, review được 基本設計書 và 詳細設計書.",
+      "lessons": [
+        { "id": "B14", "title": "Web hoạt động thế nào", "tech": "Client-server, HTTP/HTTPS, request/response, status code, cookie, session, cache", "jp": "Giải thích cơ chế cho khách không chuyên kỹ thuật, mô tả lỗi theo status code" },
+        { "id": "B15", "title": "Frontend và DevTools", "tech": "HTML/CSS/JavaScript, SPA, dùng DevTools (Console, Network) để điều tra lỗi", "jp": "Báo cáo hiện tượng lỗi màn hình: 事象, 再現手順, 期待結果, 発生環境" },
+        { "id": "B16", "title": "Backend và kiến trúc ứng dụng", "tech": "Kiến trúc 3 tầng, MVC, framework (Spring Boot, Laravel, Node.js), đọc hiểu luồng xử lý trong code", "jp": "Giải thích luồng xử lý (処理フロー) và phân chia trách nhiệm giữa các tầng" },
+        { "id": "B17", "title": "基本設計書", "tech": "Cấu trúc 基本設計書, 機能一覧, システム構成図, 外部設計, quy trình review", "jp": "Review tài liệu: nhận chỉ ra lỗi (レビュー指摘) và trả lời từng mục" },
+        { "id": "B18", "title": "詳細設計書", "tech": "処理詳細, シーケンス図, フローチャート, バリデーション, メッセージ一覧", "jp": "Giải thích logic, điều kiện rẽ nhánh và trường hợp ngoại lệ" },
+        { "id": "B19", "title": "Đọc, dịch và viết tài liệu thiết kế", "tech": "Văn phong 設計書 (である調, 〜すること), bảng thuật ngữ (用語集), dịch Nhật↔Việt không sai nghĩa", "jp": "Văn viết kỹ thuật: 〜とする, 〜の場合, 〜に基づき, 〜を除く, 以上・以下・未満・超" },
+        { "id": "B20", "title": "Xác thực và phân quyền", "tech": "Login, session và JWT, OAuth 2.0, OpenID Connect, SSO, MFA, role và permission", "jp": "Giải thích quyền hạn, hỏi yêu cầu bảo mật của khách" },
+        { "id": "B21", "title": "Checkpoint 3: Viết và bảo vệ tài liệu thiết kế", "tech": "Tổng ôn phần 3: viết 基本設計 và 詳細設計 cho một chức năng mẫu", "jp": "Đóng vai buổi review thiết kế với khách, trả lời chỉ ra lỗi", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Cơ sở dữ liệu và SQL",
+      "goal": "Đọc được thiết kế DB, tự viết SQL để điều tra dữ liệu và giải thích kết quả cho khách.",
+      "lessons": [
+        { "id": "B22", "title": "RDB và thiết kế dữ liệu", "tech": "Bảng, khóa chính, khóa ngoại, ER図, chuẩn hóa (正規化), テーブル定義書", "jp": "Giải thích cấu trúc dữ liệu và quan hệ giữa các bảng" },
+        { "id": "B23", "title": "SQL 1: truy vấn dữ liệu", "tech": "SELECT, WHERE, ORDER BY, JOIN, GROUP BY, HAVING, hàm tổng hợp", "jp": "Nhận và xác nhận yêu cầu trích xuất dữ liệu (データ抽出依頼)" },
+        { "id": "B24", "title": "SQL 2: cập nhật và điều tra dữ liệu", "tech": "Subquery, window function, INSERT/UPDATE/DELETE, transaction, quy trình sửa dữ liệu an toàn", "jp": "Báo cáo kết quả điều tra dữ liệu (調査結果報告), xin phép sửa dữ liệu production" },
+        { "id": "B25", "title": "Hiệu năng database", "tech": "Index, 実行計画, N+1, slow query, khóa (ロック) và deadlock", "jp": "Giải thích nguyên nhân chậm và phương án xử lý (対策)" },
+        { "id": "B26", "title": "Batch, CSV và chuyển đổi dữ liệu", "tech": "バッチ処理, CSV取込・出力, 文字コード (UTF-8, Shift_JIS), データ移行, マスタデータ", "jp": "Trao đổi về chuyển đổi dữ liệu, xin dữ liệu test, xác nhận định dạng file" },
+        { "id": "B27", "title": "Checkpoint 4: Điều tra dữ liệu thực tế", "tech": "Tổng ôn phần 4: điều tra một sự cố dữ liệu trên database mẫu bằng SQL", "jp": "Viết báo cáo điều tra và trình bày bằng lời cho khách", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "API và tích hợp hệ thống",
+      "goal": "Đọc viết được đặc tả API, tự test API và điều phối tích hợp với hệ thống bên ngoài.",
+      "lessons": [
+        { "id": "B28", "title": "REST API và đặc tả API", "tech": "REST, JSON, method, endpoint, API仕様書, OpenAPI (Swagger), versioning", "jp": "Giải thích đặc tả giao diện (I/F仕様), hỏi về từng hạng mục dữ liệu" },
+        { "id": "B29", "title": "Test API và đọc log", "tech": "Postman, curl, đọc log ứng dụng, tìm nguyên nhân từ request và response", "jp": "Gửi yêu cầu hỗ trợ (問い合わせ) cho bên cung cấp API, báo lỗi kèm bằng chứng" },
+        { "id": "B30", "title": "Tích hợp hệ thống ngoài", "tech": "Webhook, batch và file連携, message queue, timeout, retry, 冪等性", "jp": "Họp điều chỉnh đặc tả tích hợp giữa nhiều bên (連携仕様の調整)" },
+        { "id": "B31", "title": "Xử lý lỗi và thiết kế log", "tech": "Phân loại lỗi, エラーハンドリング, ログ設計, thông báo lỗi cho người dùng", "jp": "Giải thích nguyên nhân lỗi cho khách không chuyên kỹ thuật" },
+        { "id": "B32", "title": "Checkpoint 5: Điều phối một tích hợp API", "tech": "Tổng ôn phần 5: viết API仕様 và kịch bản test cho một tích hợp mẫu", "jp": "Đóng vai họp ba bên, viết mail hỏi đặc tả và báo lỗi", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "Git và quy trình phát triển",
+      "goal": "Nắm quy trình làm việc với mã nguồn, review, bàn giao và cách làm Agile với khách Nhật.",
+      "lessons": [
+        { "id": "B33", "title": "Git và chiến lược nhánh", "tech": "Commit, branch, merge, rebase, Git flow, GitHub flow, tag và release", "jp": "Giải thích cách vận hành nhánh (ブランチ運用) và quy tắc commit" },
+        { "id": "B34", "title": "Pull request và code review", "tech": "Quy trình PR, viết mô tả PR, xử lý conflict, nguyên tắc review", "jp": "Nhờ review (レビュー依頼), đọc và trả lời comment review bằng tiếng Nhật" },
+        { "id": "B35", "title": "Chất lượng mã nguồn và bàn giao", "tech": "コーディング規約, static analysis, 成果物 và 納品物, 納品手順, 検収", "jp": "Liên lạc bàn giao (納品連絡), mail bàn giao và xin nghiệm thu" },
+        { "id": "B36", "title": "Agile và Scrum với khách Nhật", "tech": "Sprint, product backlog, planning, daily, review, retrospective, velocity", "jp": "Daily scrum, demo trong sprint review, họp retrospective bằng tiếng Nhật" },
+        { "id": "B37", "title": "Checkpoint 6: Một sprint trọn vẹn", "tech": "Tổng ôn phần 6: chạy thử một sprint trên repository mẫu, từ ticket đến PR và bàn giao", "jp": "Đóng vai daily, sprint review và mail bàn giao", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "Test và quản lý chất lượng",
+      "goal": "Thiết kế và review được test, báo cáo chất lượng theo cách khách Nhật mong đợi, phân tích nguyên nhân gốc.",
+      "lessons": [
+        { "id": "B38", "title": "Các mức test và kế hoạch test", "tech": "単体・結合・総合・受入テスト, テスト計画書, テスト観点, môi trường test", "jp": "Giải thích phạm vi và phương châm test (テスト方針)" },
+        { "id": "B39", "title": "Thiết kế test", "tech": "同値分割, 境界値分析, デシジョンテーブル, 状態遷移, テスト仕様書 và テストケース", "jp": "Review test case với khách, giải thích lý do chọn trường hợp test" },
+        { "id": "B40", "title": "Quản lý lỗi", "tech": "障害票 (bug report), 重要度 và 優先度, vòng đời bug, phân loại nguyên nhân", "jp": "Báo bug, trao đổi “lỗi hay đặc tả” (仕様か不具合か)" },
+        { "id": "B41", "title": "Chỉ số chất lượng và báo cáo chất lượng", "tech": "バグ密度, テスト密度, 信頼度成長曲線, 品質報告書, tiêu chí kết thúc test", "jp": "Trình bày báo cáo chất lượng trong họp, trả lời câu hỏi chất vấn" },
+        { "id": "B42", "title": "Phân tích nguyên nhân và phòng tái diễn", "tech": "なぜなぜ分析, 直接原因 và 根本原因, 再発防止策, 横展開", "jp": "Xin lỗi (お詫び) và giải trình phương án phòng tái diễn" },
+        { "id": "B43", "title": "Hỗ trợ UAT và nghiệm thu", "tech": "受入テスト支援, xử lý phản hồi UAT, 検収, 契約不適合 và bảo hành", "jp": "Hướng dẫn khách test, xin nghiệm thu (検収依頼), xử lý phản hồi" },
+        { "id": "B44", "title": "Checkpoint 7: Bảo vệ chất lượng trước khách", "tech": "Tổng ôn phần 7: lập test case, báo cáo chất lượng và なぜなぜ分析 cho một bản phát hành mẫu", "jp": "Đóng vai họp báo cáo chất lượng và buổi giải trình lỗi nghiêm trọng", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P08",
+      "title": "Quản lý dự án và đàm phán",
+      "goal": "Ước lượng, lập kế hoạch, theo dõi tiến độ và xử lý các tình huống khó với khách: trễ hạn, đổi lịch release, khiếu nại.",
+      "lessons": [
+        { "id": "B45", "title": "Ước lượng", "tech": "WBS, 工数 và 人月, phương pháp ước lượng, バッファ, 前提条件, 見積書", "jp": "Trình bày và giải thích căn cứ ước lượng, trả lời khi khách ép giảm" },
+        { "id": "B46", "title": "Lập kế hoạch và lịch trình", "tech": "ガントチャート, マイルストーン, クリティカルパス, phụ thuộc giữa các việc", "jp": "Trình bày lịch trình, thống nhất hạn (期限) và mốc bàn giao" },
+        { "id": "B47", "title": "Theo dõi tiến độ và họp định kỳ", "tech": "進捗報告書, 定例会, EVM cơ bản, phát hiện chậm trễ sớm", "jp": "Điều hành 定例会, báo cáo chậm tiến độ (遅延報告) kèm phương án bù" },
+        { "id": "B48", "title": "Quản lý rủi ro và vấn đề", "tech": "リスク管理表, 課題管理, mức độ ảnh hưởng, kế hoạch ứng phó, エスカレーション", "jp": "Báo rủi ro sớm, xin quyết định từ khách, leo thang vấn đề" },
+        { "id": "B49", "title": "Đổi lịch release và điều chỉnh phạm vi", "tech": "Phân tích phương án (lùi lịch, cắt phạm vi, tăng người), tác động và điều kiện kèm theo", "jp": "Xin lùi lịch release (リスケ), xin lỗi, đề xuất phương án và thuyết phục" },
+        { "id": "B50", "title": "Truyền đạt cho đội offshore", "tech": "Truyền đạt đặc tả cho dev, chống lệch nhận thức (認識齟齬), khác biệt văn hóa làm việc Nhật Việt", "jp": "Thông dịch hai chiều trong họp, diễn đạt lại ý khách cho rõ" },
+        { "id": "B51", "title": "Xử lý khiếu nại và tình huống khó", "tech": "クレーム対応 theo bước, ghi nhận, phân tích, đề xuất; giữ quan hệ lâu dài", "jp": "Tiếp nhận khiếu nại, xin lỗi nhiều mức độ, từ chối, thương lượng" },
+        { "id": "B52", "title": "Checkpoint 8: Dự án trễ hạn", "tech": "Tổng ôn phần 8: lập lại kế hoạch và báo cáo cho một dự án mẫu đang chậm", "jp": "Đóng vai báo cáo chậm tiến độ, xin lùi lịch và xử lý phản ứng của khách", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "Cloud, AWS và vận hành",
+      "goal": "Hiểu hạ tầng cloud đủ để trao đổi với khách và đội hạ tầng, chủ trì được release và xử lý sự cố.",
+      "lessons": [
+        { "id": "B53", "title": "Hạ tầng cơ bản và các môi trường", "tech": "Server, mạng, DNS, HTTPS, load balancer, môi trường 開発・検証・本番", "jp": "Giải thích cấu hình môi trường (環境構成), xin cấp quyền truy cập" },
+        { "id": "B54", "title": "AWS cốt lõi", "tech": "EC2, RDS, S3, VPC, IAM, CloudFront, Lambda, đọc インフラ構成図", "jp": "Giải thích sơ đồ hạ tầng, trao đổi về chi phí và cấu hình" },
+        { "id": "B55", "title": "Container và Docker", "tech": "Image, container, Dockerfile, docker compose, ECS và Fargate", "jp": "Giải thích môi trường phát triển và khác biệt giữa các môi trường" },
+        { "id": "B56", "title": "CI/CD", "tech": "Pipeline, GitHub Actions, build, test tự động, blue-green và rolling deploy", "jp": "Giải thích luồng deploy (デプロイフロー) và điều kiện để deploy" },
+        { "id": "B57", "title": "Quy trình release", "tech": "リリース計画書, リリース手順書, リハーサル, 切り戻し, リリース判定", "jp": "Thông báo release, báo bắt đầu và hoàn thành thao tác, xin phê duyệt" },
+        { "id": "B58", "title": "Giám sát và vận hành bảo trì", "tech": "監視, alert, log, SLA và SLO, バックアップ, 運用保守 và 問い合わせ対応", "jp": "Trả lời yêu cầu hỗ trợ từ khách, báo cáo vận hành định kỳ" },
+        { "id": "B59", "title": "Xử lý sự cố production", "tech": "初動対応, 一次報告, 暫定対応 và 恒久対応, 障害報告書", "jp": "Liên lạc khẩn qua điện thoại và chat, báo cáo sự cố kèm xin lỗi" },
+        { "id": "B60", "title": "Bảo mật cơ bản", "tech": "OWASP Top 10, 脆弱性診断, 個人情報保護, ISMS và Pマーク", "jp": "Trao đổi yêu cầu bảo mật, báo cáo sự cố an toàn thông tin" },
+        { "id": "B61", "title": "Checkpoint 9: Đêm release và sự cố", "tech": "Tổng ôn phần 9: lập リリース手順書 và 障害報告書 cho một hệ thống mẫu", "jp": "Đóng vai đêm release và cuộc gọi khẩn khi production gặp sự cố", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P10",
+      "title": "AI và 生成AI trong dự án",
+      "goal": "Dùng AI để làm việc nhanh hơn một cách an toàn và tham gia được dự án tích hợp LLM.",
+      "lessons": [
+        { "id": "B62", "title": "Nền tảng LLM", "tech": "Token, context window, prompt, hallucination, các dòng model và cách chọn", "jp": "Giải thích 生成AI cho khách, nói về khả năng và giới hạn" },
+        { "id": "B63", "title": "AI trong công việc BrSE", "tech": "Dùng AI để đọc code, dịch tài liệu, viết 議事録, review, tạo test case; kiểm tra lại kết quả", "jp": "Trao đổi quy tắc dùng AI (AI利用ルール) và thông tin mật với khách" },
+        { "id": "B64", "title": "AI coding agent trong phát triển", "tech": "Claude Code, GitHub Copilot, Cursor; quy trình làm việc với agent, review mã do AI sinh, bảo mật", "jp": "Giải thích cách đội dùng AI và cách đảm bảo chất lượng" },
+        { "id": "B65", "title": "Dự án tích hợp LLM", "tech": "RAG, embedding, vector database, agent, tool use, MCP, kiến trúc tham khảo", "jp": "Hearing yêu cầu dự án AI, giải thích kiến trúc" },
+        { "id": "B66", "title": "PoC, đánh giá và quản trị AI", "tech": "PoC, 精度評価, chi phí, ガバナンス, AI事業者ガイドライン, rủi ro pháp lý", "jp": "Đề xuất PoC (提案), báo cáo kết quả đánh giá" },
+        { "id": "B67", "title": "Checkpoint 10: Đề xuất một tính năng AI", "tech": "Tổng ôn phần 10: thiết kế và ước lượng một tính năng RAG cho hệ thống nghiệp vụ", "jp": "Đóng vai buổi đề xuất và trả lời lo ngại của khách về AI", "checkpoint": true }
+      ]
+    },
+    {
+      "id": "P11",
+      "title": "Hoàn thiện mức middle",
+      "goal": "Chủ động đề xuất, xử lý trọn vẹn dự án từ đầu đến cuối và sẵn sàng cho phỏng vấn BrSE middle.",
+      "lessons": [
+        { "id": "B68", "title": "Đề xuất và thuyết trình", "tech": "Cấu trúc 提案書, 改善提案, trình bày số liệu, slide kiểu Nhật", "jp": "Thuyết trình (プレゼン), trả lời hỏi đáp sau thuyết trình" },
+        { "id": "B69", "title": "Điện thoại, onsite và giao tiếp ngoài công việc", "tech": "電話応対, đến thăm khách (訪問), danh thiếp, ăn uống với khách (会食)", "jp": "Nghe gọi điện thoại, chào hỏi khi gặp trực tiếp, trò chuyện xã giao (雑談)" },
+        { "id": "B70", "title": "Thông dịch họp nâng cao", "tech": "逐次通訳 nội dung kỹ thuật, ghi chú khi dịch, xử lý khi không hiểu hoặc dịch sai", "jp": "Kỹ thuật tóm ý, diễn đạt lại, xin thời gian xác nhận" },
+        { "id": "B71", "title": "Capstone 1: Dự án từ đầu đến cuối", "tech": "Mô phỏng một dự án: yêu cầu, thiết kế, ước lượng, test, release", "jp": "Chuỗi tình huống liên tục với khách xuyên suốt dự án", "checkpoint": true },
+        { "id": "B72", "title": "Capstone 2: Hồ sơ và phỏng vấn BrSE", "tech": "Viết 職務経歴書, tự đánh giá năng lực theo khung middle, kế hoạch học tiếp", "jp": "Phỏng vấn (面接) vị trí BrSE: giới thiệu kinh nghiệm, trả lời tình huống", "checkpoint": true }
+      ]
+    }
+  ]
+}
