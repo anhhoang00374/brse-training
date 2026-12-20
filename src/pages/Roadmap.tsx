@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { cx, Icon, ProgressBar } from '../components/ui';
 import { allLessons, builtIds, builtLessons, curriculum } from '../lib/data';
 import { lessonDone, SECTIONS, sectionsDone, useAppState, type AppState } from '../lib/store';
-import type { PlanLesson } from '../lib/types';
+import type { PlanLesson, Track } from '../lib/types';
+
+const TRACK_LABEL: Record<Track, string> = { code: 'Lập trình', tool: 'Công cụ', soft: 'Kỹ năng mềm', domain: 'Nghiệp vụ' };
 
 function status(state: AppState, lesson: PlanLesson) {
   if (!builtIds.has(lesson.id)) return { key: 'locked', label: 'Chưa mở' } as const;
@@ -94,6 +96,7 @@ export default function Roadmap() {
                         <span className="lesson-main">
                           <span className="lesson-title">
                             {lesson.title}
+                            {lesson.track && <span className={cx('tag', 'track', lesson.track)}>{TRACK_LABEL[lesson.track]}</span>}
                             {lesson.checkpoint && <span className="tag">Checkpoint</span>}
                           </span>
                           <span className="lesson-line">

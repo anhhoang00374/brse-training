@@ -23,6 +23,7 @@ const MIN = {
 // Bài thường có ít hơn số này thì chỉ nhắc soát lại xem có bỏ sót không.
 const VOCAB_SIMILAR_HINT = 8;
 const MODES = new Set(['spoken', 'written']);
+const TRACKS = new Set(['code', 'tool', 'soft', 'domain']);
 const TIP_KINDS = new Set(['do', 'caution', 'mistake']);
 // Ghi chú kiểu này cho thấy mục đó không phải từ đồng nghĩa (khác nghĩa, rộng hoặc hẹp hơn): phải bỏ khỏi similar.
 const NOT_SYNONYM = /không đồng nghĩa|khác nghĩa|hẹp hơn|rộng hơn|đối nghĩa|trái nghĩa|dễ nhầm/i;
@@ -38,7 +39,8 @@ for (const phase of curriculum.phases) {
     if (planIds.has(l.id)) err('curriculum', `trùng mã bài ${l.id}`);
     planIds.set(l.id, l);
     for (const k of ['id', 'title', 'tech', 'jp']) if (!isStr(l[k])) err(`curriculum ${l.id}`, `thiếu ${k}`);
-    if (!/^B\d{2}$/.test(l.id)) err(`curriculum ${l.id}`, 'mã bài phải có dạng B00');
+    if (!/^B\d{2,3}$/.test(l.id)) err(`curriculum ${l.id}`, 'mã bài phải có dạng B00 hoặc B000');
+    if (l.track !== undefined && !TRACKS.has(l.track)) err(`curriculum ${l.id}`, `track phải là code, tool, soft hoặc domain (bỏ trống cho bài cốt lõi), đang là "${l.track}"`);
   }
 }
 
@@ -85,7 +87,18 @@ function checkIds(where, items, prefix) {
   }
 }
 
-const files = fs.existsSync(LESSON_DIR) ? fs.readdirSync(LESSON_DIR).filter((f) => f.endsWith('.json')).sort() : [];
+// Xếp theo thứ tự trong lộ trình (không xếp theo tên file, vì B100 sẽ đứng trước B11).
+const planOrder = [...planIds.keys()];
+const orderOf = (f) => {
+  const i = planOrder.indexOf(path.basename(f, '.json'));
+  return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+};
+const files = fs.existsSync(LESSON_DIR)
+  ? fs
+      .readdirSync(LESSON_DIR)
+      .filter((f) => f.endsWith('.json'))
+      .sort((a, b) => orderOf(a) - orderOf(b) || a.localeCompare(b))
+  : [];
 const taught = new Map(); // từ -> mã bài đầu tiên dạy từ đó
 for (const file of files) {
   const id = path.basename(file, '.json');

@@ -1,9 +1,16 @@
 // Cấu trúc dữ liệu của lộ trình và bài học. Mọi bài trong content/lessons/*.json phải theo đúng các kiểu này
 // (scripts/validate.mjs kiểm tra lại khi build).
 
+/**
+ * Loại bài. Bỏ trống là bài cốt lõi của BrSE (quy trình, tài liệu, giao tiếp).
+ * code: thực hành lập trình; tool: công cụ, phần mềm; soft: kỹ năng mềm; domain: kiến thức nghiệp vụ.
+ */
+export type Track = 'code' | 'tool' | 'soft' | 'domain';
+
 export interface PlanLesson {
   id: string;
   title: string;
+  track?: Track;
   tech: string;
   jp: string;
   checkpoint?: boolean;

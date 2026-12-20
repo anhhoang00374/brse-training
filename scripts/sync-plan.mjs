@@ -17,6 +17,7 @@ for (const f of fs.readdirSync(lessonDir).filter((f) => f.endsWith('.json'))) {
   built.set(lesson.id, lesson.updatedAt);
 }
 
+const TRACK_LABEL = { code: 'Lập trình', tool: 'Công cụ', soft: 'Kỹ năng mềm', domain: 'Nghiệp vụ' };
 const all = curriculum.phases.flatMap((p) => p.lessons);
 const next = all.find((l) => !built.has(l.id));
 const lines = [];
@@ -24,6 +25,9 @@ const lines = [];
 lines.push(`**Đã dựng ${built.size}/${all.length} bài.** ${next ? `Bài tiếp theo cần dựng: **${next.id} — ${next.title}**.` : 'Toàn bộ lộ trình đã dựng xong.'}`);
 lines.push('');
 lines.push('Ô đã tích là bài đã có dữ liệu, tài liệu Word và đã deploy. Tiến độ học của người học nằm trong web app (trang Tiến độ).');
+lines.push('');
+const byTrack = Object.entries(TRACK_LABEL).map(([key, label]) => `${label}: ${all.filter((l) => l.track === key).length} bài`);
+lines.push(`Bài có nhãn là bài bổ sung ngoài phần cốt lõi của BrSE. ${byTrack.join(', ')}; còn lại ${all.filter((l) => !l.track).length} bài cốt lõi (quy trình, tài liệu, giao tiếp).`);
 
 for (const phase of curriculum.phases) {
   const done = phase.lessons.filter((l) => built.has(l.id)).length;
@@ -35,7 +39,8 @@ for (const phase of curriculum.phases) {
   for (const l of phase.lessons) {
     const mark = built.has(l.id) ? 'x' : ' ';
     const date = built.has(l.id) ? ` _(dựng ${built.get(l.id)})_` : '';
-    lines.push(`- [${mark}] **${l.id} ${l.title}**${l.checkpoint ? ' `checkpoint`' : ''}${date}`);
+    const track = l.track ? ` \`${TRACK_LABEL[l.track]}\`` : '';
+    lines.push(`- [${mark}] **${l.id} ${l.title}**${track}${l.checkpoint ? ' `checkpoint`' : ''}${date}`);
     lines.push(`  - Kỹ thuật: ${l.tech}`);
     lines.push(`  - Tiếng Nhật: ${l.jp}`);
   }

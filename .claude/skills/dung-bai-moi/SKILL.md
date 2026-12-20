@@ -44,6 +44,26 @@ Theo đúng cấu trúc của B01. `title` phải trùng với `content/curricul
 - `exercises`: từ 3 bài, phải là việc làm ra sản phẩm (viết một tài liệu, một câu SQL, một ticket, một mail, xử lý một tình huống), có `hint` và `answer` mẫu đầy đủ. Ít nhất một bài yêu cầu viết hoặc nói tiếng Nhật, ít nhất một bài là tình huống phải ra quyết định.
 - Bài kỹ thuật thực hành (SQL, Git, API, Docker…) phải cho người học lệnh và dữ liệu chạy được trên máy cá nhân bằng công cụ miễn phí.
 
+### Yêu cầu riêng theo loại bài (`track`)
+
+Xem `track` của bài trong `content/curriculum.json`. Mọi loại bài đều dùng chung khung dữ liệu và chung ngưỡng kiểm tra; khác nhau ở nội dung phần `tech` và trọng tâm phần tiếng Nhật.
+
+**Bài lập trình (`code`)**. Người học đã làm lập trình viên dưới 2 năm: không dạy lại khái niệm lập trình cơ bản, đi thẳng vào cách làm trong dự án nghiệp vụ. Đích của cả tuyến: tự làm trọn một chức năng từ database, API tới màn hình, có test; đọc, review và debug được code của đội.
+
+- Ngôn ngữ chính là Java và Spring Boot. Trước khi viết, tra tài liệu chính thức (spring.io, docs.oracle.com, tài liệu của thư viện) để dùng đúng bản LTS và bản phát hành ổn định hiện hành; ghi rõ phiên bản trong bài. Không viết API theo trí nhớ.
+- Mọi bài lập trình cùng xây một ứng dụng: hệ thống 勤怠管理 của dự án mẫu. Mã nguồn mẫu nằm ở `labs/kintai-app/` trong repo này (tạo ở bài lập trình đầu tiên). Bài sau viết tiếp trên trạng thái code của bài trước; đầu bài ghi rõ điểm xuất phát, cuối bài ghi trạng thái đạt được.
+- **Code phải chạy thật**: build, chạy test và chạy thử chức năng trên máy trước khi đưa vào bài. Máy chưa có JDK hoặc công cụ cần thiết thì báo người học, không đưa code chưa chạy vào bài mà không nói rõ.
+- `tech.sections`: vì sao BrSE cần tự làm được việc này, thiết kế trước khi code (bám tài liệu thiết kế của các bài trước), từng bước hiện thực kèm code đầy đủ trong khối Markdown có ghi ngôn ngữ, cách chạy và kiểm tra, lỗi hay gặp.
+- `tech.exercises`: ít nhất một bài tự viết thêm một phần chức năng (đáp án là code đầy đủ), một bài đọc hoặc sửa một đoạn code có lỗi, một bài giải thích hoặc báo cáo bằng tiếng Nhật về phần vừa làm.
+- Phần tiếng Nhật: từ vựng lập trình và thuật ngữ của công nghệ đó bằng tiếng Nhật; hội thoại là trao đổi kỹ thuật thật (giải thích cách hiện thực cho kỹ sư phía khách, nhận xét review, báo cáo điều tra, demo); mail là mail kỹ thuật.
+- Bài dùng dịch vụ có tính phí (AWS, LLM API) phải nêu cách làm miễn phí hoặc chi phí ước tính và cách dọn tài nguyên sau khi học.
+
+**Bài công cụ (`tool`)**. Phần `tech` là thao tác thật theo từng bước trên công cụ miễn phí hoặc có sẵn, làm ra một sản phẩm dùng được trong dự án mẫu (một QA表, một sơ đồ, một môi trường chạy được). Tra tên menu, phím tắt và tính năng theo phiên bản hiện hành, kể cả tên giao diện tiếng Nhật của công cụ vì khách dùng bản tiếng Nhật. Phần tiếng Nhật dạy từ chỉ thành phần và thao tác trên công cụ, và cách chỉ dẫn hoặc nhờ người khác thao tác.
+
+**Bài kỹ năng mềm (`soft`)**. Phần `tech` trình bày khung tư duy và cách làm cụ thể, luôn kèm ví dụ trước và sau (một câu trả lời lan man và bản đã sửa, một buổi họp hỏng và cách dẫn lại). Bài tập là tình huống phải tự xử lý, không phải câu hỏi lý thuyết. Phần `tips` và `situations` là trọng tâm: nên nhiều hơn mức tối thiểu. Tránh lời khuyên chung chung; mỗi ý phải gắn với một việc BrSE thật sự gặp.
+
+**Bài nghiệp vụ (`domain`)**. Phần `tech` giải thích nghiệp vụ theo luồng công việc của người dùng hệ thống, kèm quy tắc và ngoại lệ mà hệ thống phải xử lý. Quy định pháp luật và chế độ của Nhật (労働基準法, 36協定, インボイス制度…) phải tra nguồn chính thức (厚生労働省, 国税庁, e-Gov) và ghi năm áp dụng. Bài tập là đọc một yêu cầu nghiệp vụ rồi tìm chỗ thiếu, hoặc chuyển quy tắc nghiệp vụ thành điều kiện xử lý.
+
 ### Kinh nghiệm và lưu ý cho BrSE (`tips`)
 
 Người học yêu cầu mỗi bài phải có phần này: làm chủ đề của bài trong dự án thật thì cần chú ý gì, cẩn thận chỗ nào để đạt kết quả tốt nhất.

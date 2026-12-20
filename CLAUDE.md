@@ -1,6 +1,6 @@
 # BrSE Training
 
-Dự án đào tạo một người học (tiếng Nhật khoảng N3+, nền IT mức vừa) thành BrSE mức middle. Gồm lộ trình 72 bài, web app học và ôn tập, và tài liệu Word in theo từng bài.
+Dự án đào tạo một người học (tiếng Nhật khoảng N3+, đã làm lập trình viên dưới 2 năm) thành BrSE mức middle. Gồm lộ trình 99 bài (cốt lõi BrSE, lập trình Java và Spring Boot, công cụ, kỹ năng mềm, nghiệp vụ), web app học và ôn tập, và tài liệu Word in theo từng bài.
 
 ## Bắt đầu mỗi phiên
 
@@ -19,6 +19,8 @@ Dự án đào tạo một người học (tiếng Nhật khoảng N3+, nền IT
 - File Word chỉ gồm từ vựng, ngữ pháp, mẫu câu, hội thoại (người học đã yêu cầu bỏ phần kỹ thuật và bài tập ôn). Không thêm phần khác vào file Word khi chưa được yêu cầu.
 - Trước mỗi lần commit chạy `npm run check`. Không hạ ngưỡng trong `scripts/validate.mjs` để cho dữ liệu qua. Riêng từ đồng nghĩa (`similar`) cố ý không có ngưỡng bắt buộc, để không ai thêm từ khác nghĩa cho đủ số.
 - Dựng hoặc sửa xong một bài, và làm xong một cải tiến web app mà người học yêu cầu, thì commit và push vào `main` để GitHub Actions deploy, không cần hỏi lại (người học đã đồng ý: bài học từ 2026-12-19, cải tiến app từ 2026-12-20). Vẫn chạy `npm run check` và thử tính năng trước khi push. Những việc khác (đổi cấu hình repo, workflow deploy, remote, xóa dữ liệu, viết lại lịch sử git) thì hỏi trước.
+- Mỗi bài có loại (`track` trong `content/curriculum.json`): cốt lõi, `code`, `tool`, `soft`, `domain`. Yêu cầu riêng của từng loại nằm trong skill `dung-bai-moi`. Code trong bài lập trình phải được build và chạy thật trước khi đưa vào bài; mã nguồn mẫu để ở `labs/kintai-app/`.
+- Không đánh số lại bài đã dựng. Thêm bài mới vào lộ trình thì chỉ được đổi mã của các bài chưa dựng.
 - Không sửa tay phần lộ trình trong PLAN.md (giữa hai dòng `ROADMAP`); sửa `content/curriculum.json` rồi chạy `npm run plan`.
 - Không đổi `id` của từ vựng, mẫu câu, bài tập đã có và không đổi khóa lưu trong `src/lib/store.ts`: tiến độ của người học trên trình duyệt gắn với chúng.
 - Repo để public: không đưa thông tin cá nhân của người học, tên khách hàng thật hay dữ liệu dự án thật vào nội dung.
