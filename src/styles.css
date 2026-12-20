@@ -1625,3 +1625,93 @@ fieldset.wide {
   padding-top: 0.6rem;
   border-top: 1px solid var(--line);
 }
+
+/* Bài tập gõ đáp án */
+.typing-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.typing-item {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.typing-item.right {
+  border-left-color: var(--ok);
+}
+.typing-item.wrong {
+  border-left-color: var(--bad);
+}
+.typing-q {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+.typing-no {
+  min-width: 1.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.typing-prompt {
+  flex: 1;
+  font-weight: 600;
+}
+.typing-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.typing-row input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-jp);
+  font-size: 1.05rem;
+}
+.typing-result {
+  margin-top: 0.6rem;
+}
+.typing-verdict {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.85rem;
+}
+.typing-item.right .typing-verdict {
+  color: var(--ok);
+}
+.typing-item.wrong .typing-verdict {
+  color: var(--bad);
+}
+.typing-result .jp {
+  font-size: 1.1rem;
+}
+.typing-result .btn {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+.typing-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+  box-shadow: 0 -4px 14px rgba(27, 36, 48, 0.08);
+}
+@media (max-width: 560px) {
+  .typing-row {
+    flex-direction: column;
+  }
+}

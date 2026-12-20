@@ -5,6 +5,7 @@ import { cx, Empty, Icon, Jp, ProgressBar, SpeakButton } from '../components/ui'
 import { builtLessons, useLessons } from '../lib/data';
 import { setMark, useAppState, type Mark } from '../lib/store';
 import type { Dialogue, Lesson, Mail, Mode as UseMode, Similar, Situation } from '../lib/types';
+import TypingSession from './TypingSession';
 
 const KINDS = [
   { key: 'vocab', label: 'Từ vựng', unit: 'từ', cards: true },
@@ -15,7 +16,7 @@ const KINDS = [
 ] as const;
 type Kind = (typeof KINDS)[number]['key'];
 type Filter = 'todo' | 'all' | 'known';
-type Mode = 'jp-vi' | 'vi-jp' | 'quiz';
+type Mode = 'jp-vi' | 'vi-jp' | 'quiz' | 'type';
 
 interface Card {
   id: string;
@@ -105,6 +106,7 @@ export default function Study() {
 
   if (builtLessons.length === 0) return <Empty title="Chưa có bài học nào">Hãy dựng bài đầu tiên trước.</Empty>;
 
+  if (deck && mode === 'type' && (kind === 'vocab' || kind === 'phrases')) return <TypingSession items={deck} kind={kind} onExit={() => setDeck(null)} />;
   if (deck && (kind === 'vocab' || kind === 'phrases')) return <Session deck={deck} all={cards} mode={mode} kind={kind} onExit={() => setDeck(null)} />;
   if (scenarios) return <ScenarioSession items={scenarios} unit={kindInfo.unit} onExit={() => setScenarios(null)} />;
 
@@ -114,7 +116,7 @@ export default function Study() {
         <p className="eyebrow">Học tiếng Nhật</p>
         <h1>Ôn tập tiếng Nhật theo bài</h1>
         <p className="lead">
-          Chọn bài, chọn nội dung muốn ôn: thẻ từ vựng và mẫu câu, nhập vai hội thoại, xử lý tình huống, hoặc viết mail. Kết quả đánh dấu được lưu lại và dùng chung với
+          Chọn bài, chọn nội dung muốn ôn: thẻ và bài tập gõ đáp án cho từ vựng và mẫu câu, nhập vai hội thoại, xử lý tình huống, hoặc viết mail. Kết quả đánh dấu được lưu lại và dùng chung với
           trang bài học.
         </p>
       </div>
@@ -176,6 +178,7 @@ export default function Study() {
                     ['jp-vi', 'Thẻ: Nhật → Việt'],
                     ['vi-jp', 'Thẻ: Việt → Nhật'],
                     ['quiz', 'Trắc nghiệm'],
+                    ['type', 'Gõ đáp án'],
                   ] as const
                 ).map(([key, label]) => (
                   <button key={key} type="button" className={cx('chip', mode === key && 'on')} aria-pressed={mode === key} onClick={() => setMode(key)}>
@@ -186,6 +189,12 @@ export default function Study() {
             </fieldset>
           )}
         </div>
+        {kindInfo.cards && mode === 'type' && (
+          <p className="muted small">
+            Gõ đáp án: xem nghĩa tiếng Việt, gõ {kind === 'vocab' ? 'từ' : 'câu'} tiếng Nhật. Mỗi câu có nút kiểm tra riêng, cuối trang có nút kiểm tra tất cả. Câu đúng được
+            đánh dấu đã thuộc, câu sai đánh dấu chưa thuộc.
+          </p>
+        )}
         {kind === 'dialogues' && <p className="muted small">Mỗi hội thoại mở ở chế độ nhập vai: lời của khách tự đọc lên, tới lượt bạn thì dừng chờ bạn nói.</p>}
         {kind === 'situations' && <p className="muted small">Mỗi tình huống: đọc bối cảnh, tự nói câu trả lời, rồi mở cách xử lý và câu mẫu để so sánh.</p>}
         {kind === 'mails' && <p className="muted small">Mỗi mail: đọc bối cảnh, tự viết, rồi mở mail mẫu để so sánh cấu trúc và cách diễn đạt.</p>}

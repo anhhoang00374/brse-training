@@ -54,7 +54,7 @@ Mỗi bài là một file `content/lessons/Bxx.json`, luôn có đủ ba phần 
 Từ một file bài học, hệ thống tự sinh ra:
 
 - Trang bài học trên web app (9 tab).
-- Trang Học tiếng Nhật: thẻ từ vựng, thẻ mẫu câu, nhập vai hội thoại, xử lý tình huống, viết mail; chọn theo bài và lọc theo đã thuộc / chưa thuộc.
+- Trang Học tiếng Nhật: thẻ từ vựng, thẻ mẫu câu, bài tập gõ đáp án (từ vựng và mẫu câu, kiểm tra từng câu hoặc tất cả), nhập vai hội thoại, xử lý tình huống, viết mail; chọn theo bài và lọc theo đã thuộc / chưa thuộc.
 - File Word để in (`public/tai-lieu/Bxx.docx`): chỉ gồm từ vựng, ngữ pháp, mẫu câu và hội thoại. Phần kỹ thuật, kinh nghiệm BrSE, tình huống, mail và bài tập ôn học trên web app.
 
 Bài **checkpoint** ở cuối mỗi phần không dạy kiến thức mới mà kiểm tra tổng hợp: bài tập lớn, hội thoại dài nhiều tình huống, từ vựng ôn lại.
