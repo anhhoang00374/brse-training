@@ -397,6 +397,7 @@ Lệnh hay dùng:
 
 - 2026-12-19: nhịp học 3 giờ/ngày; deploy GitHub Pages (repo public); tiến độ lưu trên trình duyệt; chuyên sâu Web 業務システム, Cloud/AWS, AI/生成AI; nhấn mạnh giao tiếp tình huống với khách.
 - 2026-12-19: mỗi lần dựng xong một bài thì commit và push thẳng vào `main` để deploy ngay, không cần hỏi lại.
+- 2026-12-20: cải tiến web app do người học yêu cầu cũng deploy luôn sau khi kiểm tra xong, không cần hỏi lại.
 - 2026-12-19, góp ý của người học sau bài B01:
   - Từ vựng và ngữ pháp nào có cách nói trùng nghĩa, gần nghĩa thì phải liệt kê luôn, kèm khác biệt, để biết nhiều cách diễn đạt.
   - File Word bỏ phần kiến thức kỹ thuật và bài tập ôn; chỉ giữ từ vựng, ngữ pháp, mẫu câu, hội thoại.
