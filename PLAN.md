@@ -80,20 +80,20 @@ Bài **checkpoint** ở cuối mỗi phần không dạy kiến thức mới mà
 Phần dưới đây do `npm run plan` tự cập nhật từ `content/curriculum.json` và các bài đã có. Không sửa tay phần nằm giữa hai dòng đánh dấu; muốn đổi lộ trình thì sửa `content/curriculum.json`.
 
 <!-- ROADMAP:START -->
-**Đã dựng 1/99 bài.** Bài tiếp theo cần dựng: **B02 — Vòng đời phát triển và các công đoạn**.
+**Đã dựng 2/99 bài.** Bài tiếp theo cần dựng: **B03 — Công cụ dự án và cách viết ticket**.
 
 Ô đã tích là bài đã có dữ liệu, tài liệu Word và đã deploy. Tiến độ học của người học nằm trong web app (trang Tiến độ).
 
 Bài có nhãn là bài bổ sung ngoài phần cốt lõi của BrSE. Lập trình: 17 bài, Công cụ: 3 bài, Kỹ năng mềm: 5 bài, Nghiệp vụ: 2 bài; còn lại 72 bài cốt lõi (quy trình, tài liệu, giao tiếp).
 
-### Phần 01: Nhập môn BrSE và nền tảng làm việc (1/10)
+### Phần 01: Nhập môn BrSE và nền tảng làm việc (2/10)
 
 Mục tiêu: Hiểu vai trò BrSE, bức tranh dự án offshore và làm chủ nền tảng làm việc hằng ngày: chào hỏi, chat, báo cáo, mail, họp, Excel, cách trình bày logic và quản lý công việc của chính mình.
 
 - [x] **B01 BrSE và mô hình dự án offshore** _(dựng 2026-12-19)_
   - Kỹ thuật: Vai trò BrSE, mô hình offshore, hợp đồng 請負・準委任・ラボ型, sơ đồ thể chế dự án (体制図)
   - Tiếng Nhật: Tự giới thiệu, chào hỏi trong buổi kickoff, giải thích thể chế và vai trò của mình
-- [ ] **B02 Vòng đời phát triển và các công đoạn**
+- [x] **B02 Vòng đời phát triển và các công đoạn** _(dựng 2026-12-21)_
   - Kỹ thuật: Waterfall, V-model, Agile; các công đoạn 要件定義→設計→製造→テスト→リリース và sản phẩm bàn giao (成果物) của từng công đoạn
   - Tiếng Nhật: Giải thích công đoạn, xác nhận phạm vi phụ trách (担当範囲) và sản phẩm bàn giao
 - [ ] **B03 Công cụ dự án và cách viết ticket**
@@ -452,6 +452,12 @@ Hội thoại và bài tập của mọi bài dùng chung bối cảnh này đ�
   - **ミン (BrSE): vai của người học**, mã vai trong dữ liệu là `M`.
   - 3 developer, 1 tester.
 - **Quy ước**: chat dự án là kênh chính; họp định kỳ thứ Ba 15:00 giờ Nhật; giờ hỗ trợ 10:00 đến 19:00 giờ Nhật.
+- **Cách làm và phân chia công đoạn** (chốt ở B02, các bài sau giữ nguyên):
+  - Kết hợp: 要件定義 và 基本設計 theo waterfall, khách duyệt theo mốc; 詳細設計, 製造, 単体テスト theo vòng 2 tuần có demo; 結合テスト, 総合テスト, 受入テスト, リリース theo waterfall.
+  - 要件定義: あおぞら商事 phụ trách chính, VNテック hỗ trợ. 基本設計 đến 総合テスト: VNテック phụ trách chính, あおぞら商事 review và duyệt. 受入テスト: あおぞら商事 phụ trách chính, VNテック hỗ trợ. リリース: VNテック thực hiện, あおぞら商事 duyệt.
+  - Lịch: 要件定義 đến cuối tháng 1; 基本設計 tháng 2 đến 3 (mock màn hình chính trong thượng tuần tháng 3, trước buổi báo cáo ban giám đốc của khách); 詳細設計, 製造, 単体テスト tháng 4 đến 6; 結合テスト tháng 7; 総合テスト tháng 8; 受入テスト tháng 9; 本番リリース ngày 1 tháng 10. Tiền đề: khách review trong 5 ngày làm việc.
+  - Năm chức năng: 打刻, 打刻修正申請, 休暇申請, 承認, 月次集計. Người dùng nghiệp vụ là phòng nhân sự (人事部) của khách.
+  - Chưa có chủ tính tới B02: データ移行 và 操作マニュアル.
 - Khi bài cần nhân vật khác (bên thứ ba cung cấp API, người dùng cuối, cấp trên của 佐藤…) thì thêm nhân vật mới trong bài đó và ghi rõ trong phần tình huống.
 
 ## 6. Cấu trúc dự án

@@ -1,0 +1,1920 @@
+{
+  "id": "B02",
+  "title": "Vòng đời phát triển và các công đoạn",
+  "summary": "Nắm bản đồ công đoạn của một dự án phát triển hệ thống ở Nhật (waterfall, V-model, agile), biết mỗi công đoạn tạo ra sản phẩm gì và thế nào là xong, rồi dùng tiếng Nhật để giải thích cách làm, xác nhận phạm vi phụ trách và sản phẩm bàn giao với khách.",
+  "updatedAt": "2026-12-21",
+  "studyHours": 7,
+  "objectives": [
+    "Kể đúng thứ tự các công đoạn từ 要件定義 tới 運用・保守, nói được mỗi công đoạn làm gì và tạo ra sản phẩm nào.",
+    "Giải thích được V字モデル: mức test nào đối chiếu với tài liệu thiết kế nào, và vì sao lỗi thượng nguồn đắt nhất.",
+    "So sánh được ウォーターフォール, アジャイル (スクラム) và cách làm kết hợp, biết khi nào hợp với cái nào.",
+    "Phân biệt được “đã nộp” với “đã được duyệt”, và chốt được ai thiết kế, ai thực hiện, ai phán định ở từng mức test.",
+    "Giải thích cách tiến hành dự án, xác nhận phạm vi phụ trách và sản phẩm bàn giao bằng tiếng Nhật lịch sự, kể cả khi phải nói một việc nằm ngoài phạm vi."
+  ],
+  "tech": {
+    "title": "Waterfall, V-model, Agile và sản phẩm bàn giao của từng công đoạn",
+    "sections": [
+      {
+        "heading": "1. Vì sao BrSE phải thuộc bản đồ công đoạn",
+        "body": "Gần như mọi câu hỏi khách đặt cho BrSE đều quy về ba thứ: **đang ở công đoạn nào**, **khi nào xong**, **việc đó ai làm**. Muốn trả lời được cả ba thì phải thuộc bản đồ công đoạn (工程, こうてい) của dự án.\n\nMột dự án phát triển hệ thống ở Nhật thường được chia như sau. Tên sau chữ “còn gọi” là tên khác của cùng công đoạn.\n\n| Công đoạn | Làm gì |\n|---|---|\n| 要件定義 (ようけんていぎ) | Quyết định nghiệp vụ, chức năng, hiệu năng và các ràng buộc: hệ thống phải làm được gì |\n| 基本設計 (きほんせっけい), còn gọi 外部設計 | Thiết kế phần người dùng nhìn thấy: màn hình, biểu mẫu in (帳票), kết nối với hệ thống ngoài |\n| 詳細設計 (しょうさいせっけい), còn gọi 内部設計 | Thiết kế bên trong: cấu trúc xử lý, bảng dữ liệu |\n| 製造 (せいぞう), còn gọi 実装 | Viết chương trình và 単体テスト |\n| テスト | 結合テスト → 総合テスト → 受入テスト |\n| リリース | Chuyển dữ liệu (データ移行) và chuyển sang dùng hệ thống mới |\n| 運用・保守 (うんよう・ほしゅ) | Giám sát, xử lý sự cố, sửa đổi sau khi chạy thật |\n\nTùy cách tách phần test, số công đoạn được đếm từ 5 tới 10; thứ tự thì không đổi.\n\nHai cặp từ bạn sẽ nghe hằng ngày:\n\n- **上流工程 (じょうりゅうこうてい)**: các công đoạn đầu, nơi quyết định làm cái gì (要件定義, 基本設計). **下流工程 (かりゅうこうてい)**: các công đoạn sau, nơi làm ra và kiểm tra. Ranh giới chính xác mỗi công ty vạch một khác.\n- **前工程 (まえこうてい)** và **後工程 (あとこうてい)**: công đoạn ngay trước và ngay sau công đoạn đang nói tới.\n\nLưu ý về từ **製造**: trong IT đây là công đoạn viết chương trình, không phải “sản xuất” theo nghĩa nhà máy."
+      },
+      {
+        "heading": "2. Waterfall và V-model",
+        "body": "**ウォーターフォール** làm các công đoạn theo thứ tự: công đoạn trước xong và được duyệt thì mới sang công đoạn sau. Đây vẫn là cách làm phổ biến ở Nhật. Theo khảo sát năm 2025 của IPA trên 107 công ty phát triển phần mềm (dẫn lại trong bài của 一創 ở phần nguồn), 80,3% đang dùng waterfall trong toàn công ty hoặc một phần, và 61,7% đang dùng Scrum hoặc phương pháp agile khác. Nghĩa là bạn sẽ gặp cả hai.\n\n**V字モデル (ブイじモデル)** nhìn waterfall dưới góc chất lượng: mỗi công đoạn thiết kế có một mức test tương ứng để kiểm tra lại chính nó.\n\n```\n要求分析 ────────────────────── 受入テスト\n  要件定義 ────────────────── 総合テスト（システムテスト）\n    基本設計 ────────────── 結合テスト\n      詳細設計 ────────── 単体テスト\n            製造（実装）\n```\n\n| Mức test | Đối chiếu với | Kiểm tra điều gì |\n|---|---|---|\n| 単体テスト (たんたいテスト) | 詳細設計書 | Từng bộ phận chạy đúng như thiết kế chi tiết |\n| 結合テスト (けつごうテスト) | 基本設計書 | Các bộ phận ghép lại (màn hình, API, database) phối hợp đúng |\n| 総合テスト (そうごうテスト) | 要件定義書 | Cả hệ thống đáp ứng yêu cầu, gồm cả chất lượng phi chức năng |\n| 受入テスト (うけいれテスト) | Nhu cầu nghiệp vụ | Bên đặt hàng xác nhận dùng được trong công việc thật |\n\nNhiều tài liệu gộp 要求分析 vào 要件定義; khi đó nhánh trái của chữ V chỉ còn ba tầng và 受入テスト cũng được đối chiếu với yêu cầu. Điều cần nhớ không phải số tầng mà là nguyên tắc: **lỗi sinh ra ở tầng nào thì tới mức test tương ứng mới lộ ra**. Hiểu sai yêu cầu chỉ lộ ở 総合テスト hoặc 受入テスト, tức sát ngày release nhất.\n\nĐó là lý do khách Nhật rất sợ **手戻り (てもどり)**: phải quay lại sửa việc của công đoạn trước. Nghiên cứu của Boehm và Basili (2001, dẫn lại trong cùng bài của 一創) ghi nhận với hệ thống lớn, sửa một lỗi sau khi bàn giao thường tốn gấp khoảng 100 lần so với sửa ở giai đoạn yêu cầu và thiết kế; với hệ thống nhỏ, ít rủi ro thì khoảng 5 lần. Con số thay đổi theo dự án, nhưng chiều hướng thì không đổi: lỗi càng thượng nguồn, phát hiện càng muộn thì càng đắt.\n\nMột biến thể bạn có thể nghe là **W字モデル**: tester tham gia từ công đoạn thiết kế để soát tài liệu và thiết kế test song song, nhằm giảm 手戻り hơn nữa."
+      },
+      {
+        "heading": "3. Agile và Scrum: nhìn tổng quan",
+        "body": "**アジャイル** không chia dự án thành vài công đoạn dài, mà lặp lại nhiều vòng ngắn. Mỗi vòng làm trọn từ thiết kế tới test cho những chức năng ưu tiên cao nhất, rồi cho khách xem sản phẩm chạy được. Khung phổ biến nhất là **スクラム**. Theo スクラムガイド bản 2020:\n\n- **スプリント**: một vòng làm việc có độ dài cố định, không quá 1 tháng. Hết vòng này là sang ngay vòng sau.\n- Ba vai: **プロダクトオーナー** (chịu trách nhiệm về giá trị sản phẩm, quyết định làm gì trước), **スクラムマスター** (giúp đội làm đúng Scrum), **開発者** (làm ra sản phẩm).\n- Năm sự kiện: スプリント, スプリントプランニング, デイリースクラム (15 phút mỗi ngày), スプリントレビュー, スプリントレトロスペクティブ.\n- Ba sản phẩm: プロダクトバックログ, スプリントバックログ, インクリメント.\n- **完成の定義 (かんせいのていぎ)**: mô tả chính thức trạng thái mà phần việc phải đạt về chất lượng để được coi là xong. Phần chưa đạt thì không được release, và cũng không được đem ra スプリントレビュー.\n\n| | ウォーターフォール | アジャイル (スクラム) |\n|---|---|---|\n| Yêu cầu | Chốt gần hết từ đầu | Chấp nhận thay đổi, sắp lại ưu tiên sau mỗi vòng |\n| Khách thấy sản phẩm chạy | Gần cuối dự án | Sau mỗi vòng |\n| Tiến độ đo bằng | Công đoạn và tài liệu đã được duyệt | Chức năng đã đạt 完成の定義 |\n| Khách phải làm gì | Duyệt ở các mốc | Có người quyết định tham gia review thường xuyên |\n| Hợp khi | Chốt được đặc tả trước, cần duyệt theo mốc, hệ thống lớn và dài hạn | Yêu cầu còn thay đổi, cần ra sản phẩm sớm và cải tiến liên tục |\n\nVề hợp đồng: mẫu hợp đồng cho phát triển agile của IPA (công bố năm 2020, lấy Scrum làm phương pháp) lấy **準委任契約** làm tiền đề. Lý do: agile điều chỉnh chức năng và thứ tự ưu tiên trong lúc làm, nên không hợp với 請負 là kiểu trả tiền cho một sản phẩm hoàn thành đã xác định từ trước.\n\nThực tế nhiều dự án dùng cách kết hợp, thường gọi là **ハイブリッド開発**: 要件定義 làm theo waterfall, phần phát triển chạy theo vòng lặp ngắn, rồi 結合テスト, 総合テスト và triển khai quay lại waterfall. Dự án mẫu của khóa học đi theo hướng này (mục 6). Scrum được học kỹ ở phần 6 của lộ trình."
+      },
+      {
+        "heading": "4. Sản phẩm bàn giao của từng công đoạn và thế nào là “xong”",
+        "body": "Mỗi công đoạn kết thúc bằng **成果物 (せいかぶつ)**. Bảng dưới theo danh mục trong mẫu hồ sơ mời thầu của デジタル庁 mà bài của 一創 tóm tắt lại; tên và số lượng tài liệu thực tế do hợp đồng của từng dự án quy định.\n\n| Công đoạn | Sản phẩm chính | Việc của bên đặt hàng |\n|---|---|---|\n| 要件定義 | 要件定義書, 業務フロー | Chủ trì quyết định và phê duyệt |\n| 基本設計 | 基本設計書, 外部インタフェース仕様書 | Đối chiếu với yêu cầu rồi phê duyệt |\n| 詳細設計 | 詳細設計書, データ定義書 | Trả lời câu hỏi đúng hạn; có nộp tài liệu hay không do hợp đồng quy định |\n| 製造 | ソースコード, 設定情報 | Theo dõi tiến độ và các vấn đề |\n| テスト | テスト計画書, テスト仕様書 (trước khi bắt đầu mỗi mức test); テスト結果報告書 (trước khi phán định hoàn thành) | Quyết định đạt hay không đạt ở 受入テスト |\n| リリース | 移行計画書, 移行リハーサル結果報告書 | Phê duyệt việc chuyển sang hệ thống mới |\n| 運用・保守 | 運用・保守計画書, 手順書 | Quyết định thể chế và ngân sách |\n\nBa điều BrSE phải chốt cho từng sản phẩm:\n\n1. **Có nằm trong danh mục bàn giao không** (納品の対象). 詳細設計書 và tài liệu hướng dẫn thao tác là hai thứ hay bị hai bên hiểu khác nhau nhất.\n2. **Ai xem, ai duyệt, trong bao lâu**. Theo hướng dẫn thực hành của デジタル庁 (dẫn lại trong cùng bài), bên đặt hàng review chủ yếu sản phẩm của 基本設計; từ 詳細設計 trở đi, tính nhất quán là trách nhiệm của bên phát triển.\n3. **Điều kiện hoàn thành** (完了条件, かんりょうじょうけん). Nên chia ba tầng: chức năng (機能), phi chức năng có con số cụ thể như thời gian phản hồi (非機能), và những thứ phải giao kèm (引き渡し物: tài liệu thiết kế, kết quả test, quy trình dựng môi trường, danh sách tài khoản và quyền).\n\n“Nộp rồi” chưa phải là “xong”. Khi báo cáo, tách trạng thái của từng sản phẩm:\n\n| Trạng thái | Tiếng Nhật |\n|---|---|\n| Đang soạn | 作成中 |\n| Đã nộp, chờ khách xem | 提出済み（レビュー待ち） |\n| Đang sửa theo nhận xét | 指摘対応中 |\n| Khách đã duyệt | 承認済み |\n\nMột công đoạn chỉ được coi là hoàn thành khi mọi sản phẩm của nó đã ở trạng thái 承認済み, hoặc khi hai bên đã ghi rõ phần còn lại xử lý thế nào."
+      },
+      {
+        "heading": "5. Tên công đoạn và chữ viết tắt: mỗi công ty một kiểu",
+        "body": "Tài liệu và bảng tiến độ của khách Nhật thường ghi công đoạn bằng chữ viết tắt. Bộ hay gặp:\n\n| Viết tắt | Tên đầy đủ | Công đoạn |\n|---|---|---|\n| RD | Requirement Definition | 要件定義 |\n| BD | Basic Design | 基本設計 |\n| DD | Detail Design | 詳細設計 |\n| CD / PG | Coding / Programming | 製造 |\n| UT | Unit Test | 単体テスト |\n| IT | Integration Test | 結合テスト |\n| ST | System Test | 総合テスト |\n| UAT | User Acceptance Test | 受入テスト |\n\nNhưng không có chuẩn chung. Một bộ khác, có trong bảng so sánh tên công đoạn giữa các công ty của hướng dẫn thực hành デジタル庁 (bài của 一創 dẫn lại) và trong chuẩn SDEM của 富士通:\n\n| Viết tắt | Công đoạn |\n|---|---|\n| UI | ユーザーインタフェース設計 |\n| SS | システム構造設計 |\n| PS | プログラム構造設計 |\n| PG | プログラミング |\n| PT | プログラムテスト |\n| IT | 結合テスト |\n| ST | システムテスト |\n| OT | 運用テスト・移行 |\n\nNhững chỗ dễ vấp:\n\n- **PT** ở bộ dưới là test từng chương trình (ngang với 単体テスト), nhưng có nơi dùng PT (Product Test) với nghĩa 総合テスト.\n- **IT** trong bảng tiến độ là 結合テスト, không phải “công nghệ thông tin”. Có nơi viết **CT** cho 結合テスト.\n- **ED** (外部設計) và **ID** (内部設計) là tên khác của BD và DD.\n- Đội Việt Nam quen nói integration test, system test bằng tiếng Anh: lập bảng đối chiếu ngay từ đầu để 結合テスト không bị hiểu thành 総合テスト.\n\nQuy tắc an toàn: lần đầu gặp một chữ viết tắt trong tài liệu của khách, hỏi lại bằng tên đầy đủ và sản phẩm của công đoạn đó; trong tài liệu của mình, ghi tên tiếng Nhật đầy đủ bên cạnh chữ viết tắt."
+      },
+      {
+        "heading": "6. Áp vào dự án mẫu",
+        "body": "Từ bài này, dự án 勤怠管理システム刷新 có cách làm, phân chia công đoạn và lịch tổng thể như sau (giả định, dùng tiếp cho các bài về sau).\n\n**Cách làm: kết hợp.** 要件定義 và 基本設計 làm theo waterfall, khách duyệt theo từng mốc, vì quy tắc tính công liên quan tới lương và pháp luật nên phải chốt trước. 詳細設計, 製造 và 単体テスト chạy theo vòng 2 tuần, cuối mỗi vòng cho khách xem màn hình chạy được. 結合テスト, 総合テスト, 受入テスト và リリース quay lại waterfall.\n\n**Phân chia theo công đoạn** (◎ phụ trách chính, ○ hỗ trợ, review hoặc phê duyệt):\n\n| 工程 | あおぞら商事 | VNテック | 成果物 |\n|---|---|---|---|\n| 要件定義 | ◎ quyết định, phê duyệt | ○ hỗ trợ soạn 要件定義書 | 要件定義書, 業務フロー |\n| 基本設計 | ○ review, phê duyệt | ◎ | 基本設計書, mock màn hình |\n| 詳細設計 | ○ trả lời câu hỏi | ◎ | 詳細設計書 |\n| 製造・単体テスト | ○ xem demo 2 tuần một lần | ◎ | ソースコード, kết quả 単体テスト |\n| 結合テスト | ○ xem kết quả | ◎ | テスト仕様書, テスト結果報告書 |\n| 総合テスト | ○ phán định kết quả | ◎ thiết kế và thực hiện | テスト仕様書, テスト結果報告書 |\n| 受入テスト | ◎ thiết kế, thực hiện, phán định | ○ môi trường, trả lời câu hỏi, sửa lỗi | Kết quả 受入テスト (khách lập) |\n| リリース | ○ phê duyệt | ◎ thực hiện | 移行計画書, リリース手順書 |\n\nVới các mức test, bảng phải trả lời đủ ba câu: ai thiết kế, ai thực hiện, ai phán định đạt. Bài của 一創 về cách triển khai offshore khuyên ghi điều này vào hợp đồng hoặc 体制図 ngay từ đầu.\n\n**Lịch tổng thể (マスタースケジュール)**:\n\n| Thời gian | Công đoạn |\n|---|---|\n| đến cuối tháng 1 | 要件定義 |\n| tháng 2 đến tháng 3 | 基本設計 (mock các màn hình chính xong trong thượng tuần tháng 3) |\n| tháng 4 đến tháng 6 | 詳細設計, 製造, 単体テスト (6 vòng, mỗi vòng 2 tuần) |\n| tháng 7 | 結合テスト |\n| tháng 8 | 総合テスト |\n| tháng 9 | 受入テスト |\n| ngày 1 tháng 10 | 本番リリース |\n\nTiền đề của lịch: khách review mỗi sản phẩm trong vòng 5 ngày làm việc (5営業日).\n\n**Hai việc chưa có chủ**: データ移行 từ hệ thống cũ và 操作マニュアル. Trong bài này ミン đưa cả hai vào danh sách vấn đề cần chốt.\n\nPhạm vi của dự án mẫu rộng hơn thông lệ. Trong một bài phỏng vấn trên 日経クロステック Special (nội dung quảng cáo), giám đốc một công ty offshore Việt Nam cho biết các công ty offshore Việt Nam phần lớn nhận việc từ công đoạn 詳細設計, và công ty ông tham gia từ 基本設計 trong một dự án mà phía khách thiếu người làm công đoạn này. Giúp đội mình nhận được việc ở công đoạn cao hơn là việc của BrSE middle, nên khóa học cho bạn tập từ 要件定義."
+      }
+    ],
+    "keyPoints": [
+      "Câu hỏi nào của khách về tiến độ cũng quy về ba thứ: **đang ở công đoạn nào, khi nào xong, ai làm**.",
+      "Chuỗi công đoạn chuẩn: **要件定義 → 基本設計 → 詳細設計 → 製造・単体テスト → 結合テスト → 総合テスト → 受入テスト → リリース → 運用・保守**.",
+      "**V字モデル**: 詳細設計 ⇔ 単体テスト, 基本設計 ⇔ 結合テスト, 要件定義 ⇔ 総合テスト; 受入テスト là bên đặt hàng xác nhận theo nhu cầu nghiệp vụ.",
+      "Lỗi càng thượng nguồn, phát hiện càng muộn thì **手戻り** càng đắt; vì vậy khách Nhật duyệt kỹ ở 要件定義 và 基本設計.",
+      "Scrum: **スプリント** dài không quá 1 tháng; chỉ phần đạt **完成の定義** mới được coi là xong và được đem ra review.",
+      "Mẫu hợp đồng agile của IPA lấy **準委任契約** làm tiền đề; nhiều dự án kết hợp waterfall ở hai đầu và vòng lặp ngắn ở giữa.",
+      "Công đoạn xong nghĩa là sản phẩm đã **承認済み**, không phải 提出済み.",
+      "Tên công đoạn và chữ viết tắt (PT, IT, UI…) **khác nhau theo công ty**: gặp lần đầu thì hỏi lại bằng tên đầy đủ."
+    ],
+    "exercises": [
+      {
+        "id": "B02-E1",
+        "title": "Nối sản phẩm, công đoạn và mức test",
+        "task": "Lập bảng: với mỗi sản phẩm dưới đây, ghi công đoạn tạo ra nó và mức test lấy nó làm căn cứ đối chiếu (nếu có).\n\n1. 画面遷移図 mô tả các màn hình nối với nhau thế nào\n2. Tài liệu mô tả điều kiện rẽ nhánh trong xử lý tính giờ làm thêm\n3. Danh sách yêu cầu, trong đó có câu “nhân viên xin nghỉ phép được trên điện thoại”\n4. テスト結果報告書 của lần test do phòng nhân sự của khách thực hiện\n5. 移行計画書\n\nSau đó trả lời: ở 受入テスト, khách phát hiện hệ thống không cho xin nghỉ nửa ngày, trong khi nghiệp vụ của họ có. Lỗi này sinh ra ở công đoạn nào, và lẽ ra phải được chặn ở đâu?",
+        "hint": "Dùng chữ V ở mục 2: tài liệu thiết kế nằm ở nhánh trái, mức test đối chiếu với nó nằm ở nhánh phải, cùng độ cao.",
+        "answer": "| Sản phẩm | Công đoạn tạo ra | Mức test đối chiếu |\n|---|---|---|\n| 1. 画面遷移図 | 基本設計 | 結合テスト |\n| 2. Điều kiện rẽ nhánh tính giờ làm thêm | 詳細設計 | 単体テスト |\n| 3. Danh sách yêu cầu | 要件定義 | 総合テスト (và 受入テスト) |\n| 4. テスト結果報告書 của phòng nhân sự | 受入テスト | Không có: đây là kết quả test |\n| 5. 移行計画書 | リリース (soạn từ trước 総合テスト) | Không có |\n\n**Câu hỏi thêm.** Nghỉ nửa ngày không có trong 要件定義書, tức lỗi sinh ra ở **要件定義** (bỏ sót yêu cầu). Các mức test của bên phát triển không bắt được, vì chúng đối chiếu với tài liệu mà tài liệu thì đã thiếu. Chỗ chặn hợp lý là **buổi review 要件定義書 và 基本設計書 có người của phòng nhân sự tham gia**; mock màn hình xin nghỉ ở 基本設計 là cơ hội cuối trước khi việc sửa trở nên đắt."
+      },
+      {
+        "id": "B02-E2",
+        "title": "Viết danh sách câu hỏi để chốt vùng xám",
+        "task": "Công ty bạn sắp nhận một dự án nhỏ: thêm chức năng 経費精算 (thanh toán chi phí công tác) vào hệ thống nội bộ của khách. Mail của khách chỉ viết: 「設計からテストまでお願いします。」\n\nViết ít nhất 6 câu hỏi bằng tiếng Nhật (văn viết, để gửi mail) nhằm chốt phạm vi phụ trách và sản phẩm bàn giao trước khi báo giá. Mỗi câu hỏi về một điểm khác nhau.",
+        "hint": "Soát theo chuỗi công đoạn từ trái sang phải: 設計 là từ 基本設計 hay 詳細設計? テスト là tới mức nào? Rồi soát những việc nằm giữa các công đoạn: dữ liệu, môi trường, tài liệu, người duyệt.",
+        "answer": "Mẫu tham khảo:\n\n1. 「設計」は基本設計からでしょうか。それとも詳細設計からでしょうか。\n2. 要件定義書は貴社にてご用意いただけるという認識でよろしいでしょうか。\n3. 「テスト」は総合テストまででしょうか。受入テストは貴社のご担当という理解でよろしいでしょうか。\n4. 納品の対象となる成果物をお知らせいただけますでしょうか。詳細設計書とテスト結果報告書は含まれますでしょうか。\n5. 設計書のレビューとご承認は、どなたが、何営業日ほどで実施されますでしょうか。\n6. テスト環境とテストデータは、どちらが準備しますでしょうか。\n7. 既存データの移行と本番リリースの作業は、弊社の担当範囲に含まれますでしょうか。\n8. 操作マニュアルの作成は必要でしょうか。\n\nTự kiểm tra: mỗi câu có trả lời được bằng “có/không” hoặc bằng một lựa chọn cụ thể không? Câu hỏi mở kiểu 「範囲を教えてください」 sẽ nhận lại một câu trả lời mơ hồ như mail ban đầu.\n\nĐây là văn viết nên dùng 貴社. Nếu hỏi trong buổi họp, đổi thành 御社."
+      },
+      {
+        "id": "B02-E3",
+        "title": "Ra quyết định: khách duyệt chậm, có bắt đầu công đoạn sau không",
+        "task": "Dự án mẫu, cuối tháng 3. 基本設計 gồm 5 chức năng: 打刻, 打刻修正申請, 承認 đã được duyệt; 休暇申請 và 月次集計 thì chưa, vì phòng nhân sự của khách cần thêm khoảng 1 tuần. 田中さん đề nghị: cứ bắt đầu 詳細設計 cho cả 5 chức năng từ ngày 1 tháng 4 để giữ ngày release.\n\nBa phương án:\n\n- A. Làm theo đề nghị: bắt đầu cả 5.\n- B. Bắt đầu 3 chức năng đã duyệt; 2 chức năng còn lại chờ duyệt.\n- C. Dừng cả đội, chờ duyệt xong toàn bộ.\n\n1. Chọn một phương án và nêu lý do.\n2. Nêu điều kiện hoặc hạn chót bạn phải nói rõ với khách.\n3. Viết 3 đến 4 câu tiếng Nhật để trả lời 田中さん.",
+        "hint": "Nghĩ theo hai câu hỏi: phần nào đã chắc chắn không đổi, và nếu phần chưa duyệt bị đổi thì ai chịu công làm lại.",
+        "answer": "**1. Chọn B.** Với A, đội thiết kế và code trên nền chưa chốt: nếu phòng nhân sự đổi quy tắc nghỉ phép hoặc cách tổng hợp tháng thì phải làm lại cả 詳細設計 lẫn 製造, và trong hợp đồng ラボ型 công làm lại đó lấy từ công số của chính khách. Với C, cả đội mất một tuần trong khi 3 chức năng đã sẵn sàng.\n\n**2. Điều kiện phải nói rõ**\n\n- Hạn duyệt cho 2 chức năng còn lại (ví dụ ngày 8 tháng 4) và hậu quả nếu quá hạn: 結合テスト bắt đầu trễ.\n- Nếu khách vẫn muốn làm trước phần chưa duyệt: ghi vào biên bản họp rằng thay đổi về sau sẽ phát sinh 手戻り, và ghi rõ phần nào được làm trước.\n- Đề nghị khách ưu tiên duyệt chức năng nào trước (ví dụ 月次集計, vì nó dùng dữ liệu của mọi chức năng khác nên 結合テスト cần nó sớm).\n\n**3. Mẫu tiếng Nhật**\n\n承認済みの3機能は、予定どおり4月1日から詳細設計に着手いたします。残りの2機能は、基本設計に変更が入りますと詳細設計と製造の両方で手戻りが発生いたしますので、ご承認をいただいたうえで着手させてください。4月8日までにご承認をいただければ、全体のスケジュールへの影響はございません。月次集計だけでも先に確定できましたら、ご承認をいただき次第、着手いたします。"
+      },
+      {
+        "id": "B02-E4",
+        "title": "Chọn cách làm cho ba dự án",
+        "task": "Với mỗi dự án, chọn ウォーターフォール, アジャイル (スクラム) hay cách kết hợp, viết hai câu lý do và một câu hỏi bạn phải hỏi khách trước khi chốt.\n\n1. Hệ thống tính lương thay cho hệ thống cũ. Quy tắc tính theo luật và quy chế công ty đã rõ, phải chạy thật từ kỳ lương tháng 4, khách muốn duyệt theo từng mốc.\n2. Ứng dụng di động mới cho khách hàng của một chuỗi cửa hàng. Khách chưa chắc người dùng sẽ thích chức năng nào, muốn có bản đầu sau 2 tháng rồi cải tiến dần; có một người phụ trách sản phẩm dành được nhiều thời gian cho dự án.\n3. Hệ thống đặt phòng họp nội bộ. Khung nghiệp vụ đã rõ, nhưng khách muốn xem và chỉnh giao diện trong lúc làm; khách chỉ họp được 2 tuần một lần.",
+        "hint": "Ba câu hỏi để quyết: đặc tả chốt trước được không, khách có người quyết định tham gia thường xuyên không, và khách cần thấy sản phẩm chạy sớm tới mức nào.",
+        "answer": "1. **ウォーターフォール.** Đặc tả chốt trước được và sai một quy tắc là trả lương sai, nên cần duyệt kỹ ở thượng nguồn; ngày chạy thật cố định nên cần kế hoạch theo mốc. Câu hỏi: ai ở phòng nhân sự hoặc kế toán sẽ duyệt 要件定義書, và duyệt trong bao lâu?\n2. **アジャイル (スクラム)**, hợp đồng 準委任. Yêu cầu còn thay đổi theo phản hồi của người dùng, và khách đã có người đóng được vai プロダクトオーナー. Câu hỏi: người phụ trách sản phẩm có quyền tự quyết thứ tự ưu tiên không, hay phải xin ý kiến cấp trên mỗi lần?\n3. **Kết hợp.** Chốt yêu cầu và khung màn hình trước theo waterfall; phần phát triển chia vòng 2 tuần, khớp với lịch họp của khách, để họ xem và chỉnh giao diện; test tổng thể và release làm một lần ở cuối. Câu hỏi: sau mỗi buổi xem, phạm vi được chỉnh tới đâu (chỉ giao diện, hay cả nghiệp vụ)?\n\nNếu bạn chọn agile cho dự án 1: hãy tự hỏi ai sẽ chịu trách nhiệm khi một quy tắc tính lương được “điều chỉnh dần” sau khi đã trả lương."
+      },
+      {
+        "id": "B02-E5",
+        "title": "Giải thích cách tiến hành dự án bằng tiếng Nhật",
+        "task": "Chuẩn bị phần nói khoảng 1 phút (6 đến 8 câu) bằng tiếng Nhật để giải thích cho 佐藤部長 cách tiến hành dự án mẫu. Phải có: ngày release, thứ tự công đoạn, công đoạn hiện tại và hạn của nó, phần nào duyệt theo mốc, phần nào làm theo vòng 2 tuần, và tiền đề của lịch. Viết ra, đọc to và ghi âm.",
+        "hint": "Dùng 〜の順に, 〜たうえで, 〜までに, 〜前提となっております. Nói kết luận (ngày release) sớm, chi tiết sau.",
+        "answer": "Mẫu tham khảo:\n\n本プロジェクトの進め方についてご説明いたします。本番リリースは10月1日を予定しております。開発は、要件定義、基本設計、詳細設計、製造、テスト、リリースの順に進めます。現在は要件定義の工程で、1月末までに完了する予定です。要件定義と基本設計は、工程ごとにご承認をいただいたうえで次に進みます。詳細設計と製造は2週間ごとに区切り、動く画面をお見せしながら進めます。7月から、結合テスト、総合テスト、受入テストの順に実施いたします。なお、このスケジュールは、各工程のレビューを5営業日以内にいただける前提となっております。\n\nĐiểm cần soát trong bài của bạn:\n\n- Ngày release được nói trong hai câu đầu.\n- Hạn dùng までに (trước thời điểm đó), không dùng まで.\n- Có nêu tiền đề của lịch; thiếu câu này thì lịch trở thành lời hứa vô điều kiện."
+      }
+    ],
+    "sources": [
+      {
+        "title": "一創: システム開発の工程とは？流れと成果物・略語一覧、期間と工数の目安を発注者目線で解説",
+        "url": "https://www.issoh.co.jp/column/details/13132/"
+      },
+      {
+        "title": "SHIFT ASIA: V字モデルとは｜ウォーターフォール型開発における品質面でのメリット",
+        "url": "https://shiftasia.com/ja/column/v%E5%AD%97%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A8%E3%81%AF"
+      },
+      {
+        "title": "スクラムガイド 2020年版（日本語）",
+        "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Japanese.pdf"
+      },
+      {
+        "title": "IPA: 情報システム・モデル取引・契約書（アジャイル開発版）",
+        "url": "https://www.ipa.go.jp/digital/model/agile20200331.html"
+      },
+      {
+        "title": "PRONIアイミツ: システム開発の基本的な工程とは？略語もあわせて解説！",
+        "url": "https://imitsu.jp/matome/web-system/system-development-process-abbreviations"
+      },
+      {
+        "title": "CodeZine: ウォーターフォールとアジャイルを組み合わせるハイブリッド開発の解説記事",
+        "url": "https://codezine.jp/article/detail/20121"
+      },
+      {
+        "title": "一創: オフショア開発の進め方｜7ステップの手順と契約形態・ブリッジSE・検収まで発注者がやること",
+        "url": "https://www.issoh.co.jp/column/details/16277/"
+      },
+      {
+        "title": "一創: オフショア開発の失敗はなぜ起きる？典型パターンと原因の切り分け、立て直し・撤退の判断基準",
+        "url": "https://www.issoh.co.jp/column/details/16272/"
+      },
+      {
+        "title": "日経クロステック Special（PR）: 「顧客が新たな顧客を呼ぶ」ベトナムIT企業FUJINET",
+        "url": "https://special.nikkeibp.co.jp/atcl/NXT/25/vietnam_it_11/?P=2"
+      },
+      {
+        "title": "デジタル庁: デジタル社会推進標準ガイドライン",
+        "url": "https://www.digital.go.jp/resources/standard_guidelines"
+      }
+    ]
+  },
+  "tips": [
+    {
+      "id": "B02-T1",
+      "kind": "caution",
+      "title": "Gặp chữ viết tắt công đoạn thì hỏi lại bằng tên đầy đủ",
+      "body": "PT ở công ty này là test từng chương trình, ở công ty khác lại là test tổng hợp; 結合テスト của khách có thể rộng hơn integration test mà đội bạn vẫn hiểu. Đoán sai một chữ là lệch cả kế hoạch test. Lần đầu gặp, hỏi lại bằng tên đầy đủ và nội dung kiểm tra, rồi ghi vào bảng thuật ngữ của dự án.",
+      "say": {
+        "jp": "こちらの結合[けつごう]テストは、画面[がめん]とAPIをつないで確認[かくにん]するテストという理解[りかい]でよろしいでしょうか。",
+        "vi": "結合テスト ở đây là test nối màn hình với API để kiểm tra, tôi hiểu như vậy có đúng không ạ?"
+      }
+    },
+    {
+      "id": "B02-T2",
+      "kind": "do",
+      "title": "Với từng mức test, chốt ai thiết kế, ai thực hiện, ai phán định",
+      "body": "Câu “bên anh test đến đâu?” không trả lời được bằng một chữ. Với mỗi mức test, ghi rõ ba vai: người viết test case, người chạy, người quyết định đạt hay không, rồi đưa bảng đó vào tài liệu kickoff hoặc 体制図. Ô nào trong bảng còn trống thì đó là nơi lỗi lọt qua mà không bên nào thấy mình có trách nhiệm.",
+      "say": {
+        "jp": "各[かく]テストの設計[せっけい]、実施[じっし]、合否[ごうひ]判定[はんてい]の担当[たんとう]を表[ひょう]にまとめましたので、ご確認[かくにん]をお願[ねが]いいたします。",
+        "vi": "Tôi đã tổng hợp thành bảng người phụ trách thiết kế, thực hiện và phán định đạt/không đạt của từng mức test, xin anh chị xem giúp."
+      }
+    },
+    {
+      "id": "B02-T3",
+      "kind": "mistake",
+      "title": "Báo “xong” khi mới chỉ nộp",
+      "body": "Đội báo 基本設計 xong vì đã gửi hết tài liệu; khách thì coi là chưa xong vì chưa duyệt. Hai tuần sau nhận xét của khách mới về, lúc đội đã code được nửa đường. Luôn báo theo trạng thái: đã nộp mấy, đã được duyệt mấy, còn mấy đang sửa theo nhận xét; chỉ gọi là hoàn thành khi khách đã duyệt.",
+      "say": {
+        "jp": "基本設計書[きほんせっけいしょ]は5機能[きのう]とも提出[ていしゅつ]済[ず]みで、そのうち3機能[きのう]をご承認[しょうにん]いただいております。",
+        "vi": "基本設計書 của cả 5 chức năng đã nộp, trong đó 3 chức năng đã được anh chị phê duyệt."
+      }
+    },
+    {
+      "id": "B02-T4",
+      "kind": "caution",
+      "title": "Việc nằm giữa các công đoạn thường không có chủ",
+      "body": "Chuyển dữ liệu từ hệ thống cũ, dựng môi trường test, dữ liệu test, tài liệu hướng dẫn thao tác, quy trình release: những việc này không thuộc hẳn công đoạn nào, nên mỗi bên đều tưởng bên kia làm và chỉ lộ ra khi sát ngày release. Khi soát phạm vi, đi hết chuỗi công đoạn một lượt rồi hỏi riêng từng việc này. Chưa quyết được thì ghi thành vấn đề cần chốt, có người phụ trách và có hạn.",
+      "say": {
+        "jp": "データ移行[いこう]はどちらの担当[たんとう]になりますでしょうか。",
+        "vi": "Việc chuyển dữ liệu do bên nào phụ trách ạ?"
+      }
+    },
+    {
+      "id": "B02-T5",
+      "kind": "mistake",
+      "title": "Dịch tên công đoạn theo mặt chữ cho đội",
+      "body": "製造 không phải “sản xuất”, 総合テスト không phải integration test, IT trong bảng tiến độ là 結合テスト. Dịch theo mặt chữ hoặc theo thói quen tiếng Anh của đội thì kế hoạch nội bộ sẽ lệch một bậc so với kế hoạch đã hứa với khách. Ngay tuần đầu, lập bảng đối chiếu ba cột (tên tiếng Nhật, chữ viết tắt của khách, cách gọi của đội) và dùng thống nhất trong ticket."
+    },
+    {
+      "id": "B02-T6",
+      "kind": "do",
+      "title": "Đầu mỗi công đoạn, đọc kỹ sản phẩm của công đoạn trước và hỏi ngay",
+      "body": "Điều không được viết trong tài liệu sẽ được làm đúng như không được viết: đội sẽ tự điền chỗ trống theo cách hiểu của mình. Trước khi bắt đầu 詳細設計, dành thời gian cho đội đọc 基本設計書, gom mọi câu hỏi và gửi khách trong tuần đầu của công đoạn. Hỏi ở tuần đầu là hỏi để làm đúng; hỏi ở tuần cuối thì thành lý do trễ hạn.",
+      "say": {
+        "jp": "前工程[まえこうてい]の成果物[せいかぶつ]に不明点[ふめいてん]がございますので、確認[かくにん]させてください。",
+        "vi": "Trong sản phẩm của công đoạn trước có điểm chưa rõ, xin cho tôi xác nhận."
+      }
+    },
+    {
+      "id": "B02-T7",
+      "kind": "caution",
+      "title": "Khách muốn làm trước khi duyệt: được, nhưng phải ghi lại rủi ro",
+      "body": "Khi khách duyệt chậm mà vẫn muốn giữ ngày release, họ sẽ đề nghị cứ làm công đoạn sau. Từ chối thẳng thì mất thiện chí, nhận hết thì đội gánh công làm lại. Tách phần đã chắc để làm trước, đặt hạn duyệt cho phần còn lại, và ghi vào biên bản họp rằng thay đổi ở phần chưa duyệt sẽ phát sinh 手戻り.",
+      "say": {
+        "jp": "承認[しょうにん]前[まえ]に着手[ちゃくしゅ]する部分[ぶぶん]は、変更[へんこう]が入[はい]った場合[ばあい]に手戻[てもど]りが発生[はっせい]いたします。",
+        "vi": "Phần bắt đầu trước khi được duyệt sẽ phát sinh việc làm lại nếu có thay đổi."
+      }
+    },
+    {
+      "id": "B02-T8",
+      "kind": "do",
+      "title": "Làm theo vòng lặp thì thống nhất trước thế nào là xong",
+      "body": "Khách Nhật quen duyệt theo tài liệu và theo mốc. Khi chuyển sang xem demo 2 tuần một lần, họ dễ hiểu “đã thấy chạy” là “đã xong”, hoặc ngược lại coi mọi thứ chưa có tài liệu là chưa xong. Trước vòng đầu tiên, viết 完成の定義 cùng khách: đã review code, đã qua mức test nào, tài liệu nào đã cập nhật. Chỉ đem ra buổi review những phần đạt định nghĩa đó.",
+      "say": {
+        "jp": "完成[かんせい]の定義[ていぎ]を満[み]たした機能[きのう]だけを、レビューでお見[み]せします。",
+        "vi": "Chúng tôi chỉ trình bày trong buổi review những chức năng đã đạt định nghĩa hoàn thành."
+      }
+    },
+    {
+      "id": "B02-T9",
+      "kind": "caution",
+      "title": "Nhận công đoạn thượng nguồn thì phải có người nghiệp vụ của khách",
+      "body": "Phòng hệ thống thông tin của khách không phải người dùng hệ thống. Yêu cầu và thiết kế chỉ do bộ phận IT của hai bên chốt với nhau thì tới 受入テスト, phòng nghiệp vụ mới nói “chúng tôi không làm như thế”. Ngay từ 要件定義, đề nghị có người của bộ phận nghiệp vụ (ở dự án mẫu là phòng nhân sự) tham gia review, và hỏi rõ ai là người quyết định cuối cùng về nghiệp vụ.",
+      "say": {
+        "jp": "人事部[じんじぶ]のご担当者[たんとうしゃ]様[さま]にも、レビューにご参加[さんか]いただけますでしょうか。",
+        "vi": "Anh chị có thể mời cả người phụ trách của phòng nhân sự tham gia review được không ạ?"
+      }
+    },
+    {
+      "id": "B02-T10",
+      "kind": "mistake",
+      "title": "Hứa ngày xong mà không nói tiền đề",
+      "body": "Ngày hoàn thành của bạn phụ thuộc việc khách trả lời câu hỏi và duyệt tài liệu trong bao lâu. Chỉ nói “cuối tháng 3 xong 基本設計” thì khi khách duyệt chậm, phần trễ vẫn được nhớ là của bên phát triển. Mỗi lần nêu lịch, nêu kèm tiền đề; khi tiền đề không còn đúng, báo ngay ảnh hưởng tới các công đoạn sau.",
+      "say": {
+        "jp": "このスケジュールは、各工程[かくこうてい]のレビューを5営業日[えいぎょうび]以内[いない]にいただける前提[ぜんてい]となっております。",
+        "vi": "Lịch này dựa trên tiền đề là chúng tôi nhận được kết quả review của từng công đoạn trong vòng 5 ngày làm việc."
+      }
+    }
+  ],
+  "jp": {
+    "title": "Giải thích công đoạn, xác nhận phạm vi phụ trách và sản phẩm bàn giao",
+    "vocab": [
+      {
+        "id": "B02-V01",
+        "word": "工程",
+        "reading": "こうてい",
+        "type": "名詞",
+        "meaning": "công đoạn (của dự án)",
+        "example": "現在[げんざい]は基本設計[きほんせっけい]の工程[こうてい]です。",
+        "exampleVi": "Hiện đang ở công đoạn thiết kế cơ bản.",
+        "similar": [
+          {
+            "jp": "フェーズ"
+          }
+        ]
+      },
+      {
+        "id": "B02-V02",
+        "word": "開発手法",
+        "reading": "かいはつしゅほう",
+        "type": "名詞",
+        "meaning": "phương pháp phát triển (waterfall, agile…)",
+        "example": "本[ほん]プロジェクトの開発手法[かいはつしゅほう]についてご説明[せつめい]します。",
+        "exampleVi": "Tôi xin giải thích về phương pháp phát triển của dự án này."
+      },
+      {
+        "id": "B02-V03",
+        "word": "ウォーターフォール",
+        "reading": "ウォーターフォール",
+        "type": "名詞",
+        "meaning": "waterfall (làm tuần tự từng công đoạn)",
+        "example": "ウォーターフォールでは、前[まえ]の工程[こうてい]が完了[かんりょう]してから次[つぎ]の工程[こうてい]に進[すす]みます。",
+        "exampleVi": "Với waterfall, công đoạn trước hoàn thành rồi mới sang công đoạn sau.",
+        "similar": [
+          {
+            "jp": "ウォーターフォール型[がた]開発[かいはつ]"
+          },
+          {
+            "jp": "ウォーターフォールモデル"
+          }
+        ]
+      },
+      {
+        "id": "B02-V04",
+        "word": "アジャイル",
+        "reading": "アジャイル",
+        "type": "名詞",
+        "meaning": "agile (lặp lại nhiều vòng phát triển ngắn)",
+        "example": "アジャイルでは、短[みじか]い期間[きかん]で開発[かいはつ]とレビューを繰[く]り返[かえ]します。",
+        "exampleVi": "Với agile, việc phát triển và review được lặp lại trong những khoảng thời gian ngắn.",
+        "similar": [
+          {
+            "jp": "アジャイル開発[かいはつ]"
+          }
+        ]
+      },
+      {
+        "id": "B02-V05",
+        "word": "V字モデル",
+        "reading": "ブイじモデル",
+        "type": "名詞",
+        "meaning": "mô hình chữ V (mỗi công đoạn thiết kế ứng với một mức test)",
+        "example": "V字[じ]モデルでは、設計[せっけい]の工程[こうてい]とテストの工程[こうてい]が対[つい]になっています。",
+        "exampleVi": "Trong mô hình chữ V, công đoạn thiết kế và công đoạn test đi thành từng cặp."
+      },
+      {
+        "id": "B02-V06",
+        "word": "上流工程",
+        "reading": "じょうりゅうこうてい",
+        "type": "名詞",
+        "meaning": "công đoạn thượng nguồn (要件定義, 基本設計)",
+        "example": "弊社[へいしゃ]は上流工程[じょうりゅうこうてい]から参加[さんか]いたします。",
+        "exampleVi": "Công ty chúng tôi tham gia từ các công đoạn thượng nguồn."
+      },
+      {
+        "id": "B02-V07",
+        "word": "下流工程",
+        "reading": "かりゅうこうてい",
+        "type": "名詞",
+        "meaning": "công đoạn hạ nguồn (chế tạo, test)",
+        "example": "下流工程[かりゅうこうてい]で誤[あやま]りが見[み]つかると、修正[しゅうせい]に時間[じかん]がかかります。",
+        "exampleVi": "Sai sót mà tới công đoạn hạ nguồn mới phát hiện thì sửa rất mất thời gian.",
+        "note": "Đọc là かりゅう, không đọc げりゅう."
+      },
+      {
+        "id": "B02-V08",
+        "word": "要件定義",
+        "reading": "ようけんていぎ",
+        "type": "名詞・する動詞",
+        "meaning": "định nghĩa yêu cầu",
+        "example": "要件定義[ようけんていぎ]は1月末[がつまつ]までに完了[かんりょう]する予定[よてい]です。",
+        "exampleVi": "Định nghĩa yêu cầu dự kiến hoàn thành trước cuối tháng 1.",
+        "note": "Viết tắt hay gặp: RD."
+      },
+      {
+        "id": "B02-V09",
+        "word": "基本設計",
+        "reading": "きほんせっけい",
+        "type": "名詞・する動詞",
+        "meaning": "thiết kế cơ bản (màn hình, biểu mẫu, kết nối ngoài)",
+        "example": "基本設計[きほんせっけい]では、画面[がめん]や帳票[ちょうひょう]の内容[ないよう]を決[き]めます。",
+        "exampleVi": "Ở thiết kế cơ bản, ta quyết định nội dung màn hình và biểu mẫu in.",
+        "note": "Viết tắt hay gặp: BD. Tên công đoạn tùy công ty; gặp tên lạ thì hỏi lại.",
+        "similar": [
+          {
+            "jp": "外部設計[がいぶせっけい]"
+          }
+        ]
+      },
+      {
+        "id": "B02-V10",
+        "word": "詳細設計",
+        "reading": "しょうさいせっけい",
+        "type": "名詞・する動詞",
+        "meaning": "thiết kế chi tiết (xử lý bên trong chương trình)",
+        "example": "詳細設計[しょうさいせっけい]では、プログラムの処理[しょり]の内容[ないよう]を決[き]めます。",
+        "exampleVi": "Ở thiết kế chi tiết, ta quyết định nội dung xử lý của chương trình.",
+        "note": "Viết tắt hay gặp: DD.",
+        "similar": [
+          {
+            "jp": "内部設計[ないぶせっけい]"
+          }
+        ]
+      },
+      {
+        "id": "B02-V11",
+        "word": "製造",
+        "reading": "せいぞう",
+        "type": "名詞・する動詞",
+        "meaning": "chế tạo: công đoạn viết chương trình",
+        "example": "製造[せいぞう]は4月[がつ]から開始[かいし]いたします。",
+        "exampleVi": "Công đoạn viết chương trình sẽ bắt đầu từ tháng 4.",
+        "note": "Trong IT là viết chương trình, không phải “sản xuất”. コーディング chỉ riêng việc viết code.",
+        "similar": [
+          {
+            "jp": "実装[じっそう]"
+          }
+        ]
+      },
+      {
+        "id": "B02-V12",
+        "word": "単体テスト",
+        "reading": "たんたいテスト",
+        "type": "名詞",
+        "meaning": "test đơn vị (từng bộ phận, đối chiếu với thiết kế chi tiết)",
+        "example": "単体[たんたい]テストは開発者[かいはつしゃ]が実施[じっし]します。",
+        "exampleVi": "Test đơn vị do lập trình viên thực hiện.",
+        "note": "Viết tắt hay gặp: UT.",
+        "similar": [
+          {
+            "jp": "ユニットテスト"
+          }
+        ]
+      },
+      {
+        "id": "B02-V13",
+        "word": "結合テスト",
+        "reading": "けつごうテスト",
+        "type": "名詞",
+        "meaning": "test tích hợp (ghép các bộ phận, đối chiếu với thiết kế cơ bản)",
+        "example": "結合[けつごう]テストでは、画面[がめん]とAPIをつないで動作[どうさ]を確認[かくにん]します。",
+        "exampleVi": "Ở test tích hợp, ta nối màn hình với API để kiểm tra hoạt động.",
+        "note": "Viết tắt hay gặp: IT. Có công ty viết CT."
+      },
+      {
+        "id": "B02-V14",
+        "word": "総合テスト",
+        "reading": "そうごうテスト",
+        "type": "名詞",
+        "meaning": "test tổng hợp (cả hệ thống, đối chiếu với yêu cầu)",
+        "example": "総合[そうごう]テストでは、システム全体[ぜんたい]が要件[ようけん]を満[み]たしているかを確認[かくにん]します。",
+        "exampleVi": "Ở test tổng hợp, ta kiểm tra cả hệ thống có đáp ứng yêu cầu hay không.",
+        "note": "Viết tắt hay gặp: ST. Đừng dịch thành integration test.",
+        "similar": [
+          {
+            "jp": "システムテスト"
+          }
+        ]
+      },
+      {
+        "id": "B02-V15",
+        "word": "受入テスト",
+        "reading": "うけいれテスト",
+        "type": "名詞",
+        "meaning": "test nghiệm thu (khách kiểm tra theo nhu cầu nghiệp vụ)",
+        "example": "受入[うけいれ]テストは、お客様[きゃくさま]に実施[じっし]していただきます。",
+        "exampleVi": "Test nghiệm thu sẽ do khách hàng thực hiện.",
+        "note": "Cũng viết 受け入れテスト, 受入れテスト.",
+        "similar": [
+          {
+            "jp": "UAT"
+          },
+          {
+            "jp": "ユーザー受入[うけいれ]テスト"
+          }
+        ]
+      },
+      {
+        "id": "B02-V16",
+        "word": "リリース",
+        "reading": "リリース",
+        "type": "名詞・する動詞",
+        "meaning": "phát hành, đưa hệ thống vào dùng thật",
+        "example": "本番[ほんばん]環境[かんきょう]へのリリースは10月[がつ]1日[ついたち]の予定[よてい]です。",
+        "exampleVi": "Việc phát hành lên môi trường chạy thật dự kiến vào ngày 1 tháng 10."
+      },
+      {
+        "id": "B02-V17",
+        "word": "移行",
+        "reading": "いこう",
+        "type": "名詞・する動詞",
+        "meaning": "chuyển đổi (dữ liệu, hệ thống)",
+        "example": "現行[げんこう]システムから新[あたら]しいシステムへデータを移行[いこう]します。",
+        "exampleVi": "Chúng tôi chuyển dữ liệu từ hệ thống hiện tại sang hệ thống mới."
+      },
+      {
+        "id": "B02-V18",
+        "word": "運用",
+        "reading": "うんよう",
+        "type": "名詞・する動詞",
+        "meaning": "vận hành (hệ thống sau khi chạy thật)",
+        "example": "リリース後[ご]の運用[うんよう]体制[たいせい]は、別途[べっと]ご相談[そうだん]させてください。",
+        "exampleVi": "Về thể chế vận hành sau khi phát hành, xin cho tôi trao đổi riêng."
+      },
+      {
+        "id": "B02-V19",
+        "word": "保守",
+        "reading": "ほしゅ",
+        "type": "名詞・する動詞",
+        "meaning": "bảo trì",
+        "example": "リリース後[ご]の保守[ほしゅ]も弊社[へいしゃ]が担当[たんとう]いたします。",
+        "exampleVi": "Việc bảo trì sau khi phát hành cũng do công ty chúng tôi phụ trách.",
+        "similar": [
+          {
+            "jp": "メンテナンス"
+          }
+        ]
+      },
+      {
+        "id": "B02-V20",
+        "word": "設計書",
+        "reading": "せっけいしょ",
+        "type": "名詞",
+        "meaning": "tài liệu thiết kế",
+        "example": "設計書[せっけいしょ]はExcelで作成[さくせい]します。",
+        "exampleVi": "Tài liệu thiết kế được soạn bằng Excel."
+      },
+      {
+        "id": "B02-V21",
+        "word": "ドキュメント",
+        "reading": "ドキュメント",
+        "type": "名詞",
+        "meaning": "tài liệu",
+        "example": "必要[ひつよう]なドキュメントを一覧[いちらん]にまとめました。",
+        "exampleVi": "Tôi đã tổng hợp các tài liệu cần thiết thành danh sách.",
+        "similar": [
+          {
+            "jp": "文書[ぶんしょ]",
+            "note": "trang trọng hơn; hay dùng trong hợp đồng và quy định"
+          }
+        ]
+      },
+      {
+        "id": "B02-V22",
+        "word": "レビュー",
+        "reading": "レビュー",
+        "type": "名詞・する動詞",
+        "meaning": "review, xem xét và góp ý sản phẩm",
+        "example": "設計書[せっけいしょ]のレビューをお願[ねが]いいたします。",
+        "exampleVi": "Xin anh chị review tài liệu thiết kế."
+      },
+      {
+        "id": "B02-V23",
+        "word": "承認",
+        "reading": "しょうにん",
+        "type": "名詞・する動詞",
+        "meaning": "phê duyệt",
+        "example": "基本設計書[きほんせっけいしょ]をご承認[しょうにん]いただきました。",
+        "exampleVi": "Chúng tôi đã được anh chị phê duyệt tài liệu thiết kế cơ bản."
+      },
+      {
+        "id": "B02-V24",
+        "word": "完了",
+        "reading": "かんりょう",
+        "type": "名詞・する動詞",
+        "meaning": "hoàn thành",
+        "example": "詳細設計[しょうさいせっけい]は予定[よてい]どおり完了[かんりょう]しました。",
+        "exampleVi": "Thiết kế chi tiết đã hoàn thành đúng kế hoạch."
+      },
+      {
+        "id": "B02-V25",
+        "word": "着手",
+        "reading": "ちゃくしゅ",
+        "type": "名詞・する動詞",
+        "meaning": "bắt tay vào làm",
+        "example": "来週[らいしゅう]から詳細設計[しょうさいせっけい]に着手[ちゃくしゅ]します。",
+        "exampleVi": "Từ tuần sau chúng tôi bắt tay vào thiết kế chi tiết.",
+        "note": "Đi với trợ từ に: 〜に着手する.",
+        "similar": [
+          {
+            "jp": "取[と]りかかる",
+            "note": "từ thuần Nhật, ít trang trọng hơn"
+          }
+        ]
+      },
+      {
+        "id": "B02-V26",
+        "word": "手戻り",
+        "reading": "てもどり",
+        "type": "名詞",
+        "meaning": "việc phải quay lại làm lại phần của công đoạn trước",
+        "example": "要件[ようけん]の誤[あやま]りは、後[あと]で大[おお]きな手戻[てもど]りになります。",
+        "exampleVi": "Sai sót ở yêu cầu về sau sẽ thành việc làm lại rất lớn.",
+        "note": "Hay dùng: 手戻りが発生する, 手戻りを防ぐ."
+      },
+      {
+        "id": "B02-V27",
+        "word": "前工程",
+        "reading": "まえこうてい",
+        "type": "名詞",
+        "meaning": "công đoạn trước",
+        "example": "前工程[まえこうてい]の成果物[せいかぶつ]を確認[かくにん]してから作業[さぎょう]を始[はじ]めます。",
+        "exampleVi": "Chúng tôi kiểm tra sản phẩm của công đoạn trước rồi mới bắt đầu làm.",
+        "note": "Đọc là まえこうてい."
+      },
+      {
+        "id": "B02-V28",
+        "word": "後工程",
+        "reading": "あとこうてい",
+        "type": "名詞",
+        "meaning": "công đoạn sau",
+        "example": "設計[せっけい]の誤[あやま]りは後工程[あとこうてい]に影響[えいきょう]します。",
+        "exampleVi": "Sai sót trong thiết kế ảnh hưởng tới các công đoạn sau.",
+        "note": "Đọc là あとこうてい."
+      },
+      {
+        "id": "B02-V29",
+        "word": "担当範囲",
+        "reading": "たんとうはんい",
+        "type": "名詞",
+        "meaning": "phạm vi phụ trách",
+        "example": "工程[こうてい]ごとの担当範囲[たんとうはんい]を確認[かくにん]させてください。",
+        "exampleVi": "Xin cho tôi xác nhận phạm vi phụ trách theo từng công đoạn."
+      },
+      {
+        "id": "B02-V30",
+        "word": "対象外",
+        "reading": "たいしょうがい",
+        "type": "名詞",
+        "meaning": "ngoài đối tượng, ngoài phạm vi",
+        "example": "データ移行[いこう]は今回[こんかい]の対象外[たいしょうがい]です。",
+        "exampleVi": "Chuyển dữ liệu nằm ngoài phạm vi lần này.",
+        "similar": [
+          {
+            "jp": "範囲外[はんいがい]"
+          },
+          {
+            "jp": "スコープ外[がい]"
+          }
+        ]
+      },
+      {
+        "id": "B02-V31",
+        "word": "主担当",
+        "reading": "しゅたんとう",
+        "type": "名詞",
+        "meaning": "(bên, người) phụ trách chính",
+        "example": "基本設計[きほんせっけい]は弊社[へいしゃ]が主担当[しゅたんとう]です。",
+        "exampleVi": "Thiết kế cơ bản do công ty chúng tôi phụ trách chính.",
+        "similar": [
+          {
+            "jp": "メイン担当[たんとう]",
+            "note": "thân mật hơn"
+          }
+        ]
+      },
+      {
+        "id": "B02-V32",
+        "word": "支援",
+        "reading": "しえん",
+        "type": "名詞・する動詞",
+        "meaning": "hỗ trợ",
+        "example": "受入[うけいれ]テストは弊社[へいしゃ]が支援[しえん]いたします。",
+        "exampleVi": "Công ty chúng tôi sẽ hỗ trợ test nghiệm thu.",
+        "similar": [
+          {
+            "jp": "サポート"
+          }
+        ]
+      },
+      {
+        "id": "B02-V33",
+        "word": "実施",
+        "reading": "じっし",
+        "type": "名詞・する動詞",
+        "meaning": "thực hiện, tiến hành",
+        "example": "来月[らいげつ]、総合[そうごう]テストを実施[じっし]します。",
+        "exampleVi": "Tháng sau chúng tôi tiến hành test tổng hợp.",
+        "similar": [
+          {
+            "jp": "行[おこな]う",
+            "note": "từ thuần Nhật, mềm hơn"
+          }
+        ]
+      },
+      {
+        "id": "B02-V34",
+        "word": "作成",
+        "reading": "さくせい",
+        "type": "名詞・する動詞",
+        "meaning": "soạn, lập (tài liệu)",
+        "example": "テスト仕様書[しようしょ]を作成[さくせい]します。",
+        "exampleVi": "Chúng tôi soạn đặc tả test.",
+        "similar": [
+          {
+            "jp": "作[つく]る",
+            "note": "thân mật hơn"
+          }
+        ]
+      },
+      {
+        "id": "B02-V35",
+        "word": "提出",
+        "reading": "ていしゅつ",
+        "type": "名詞・する動詞",
+        "meaning": "nộp (tài liệu, báo cáo)",
+        "example": "明日[あす]までに設計書[せっけいしょ]を提出[ていしゅつ]いたします。",
+        "exampleVi": "Tôi sẽ nộp tài liệu thiết kế trước ngày mai."
+      },
+      {
+        "id": "B02-V36",
+        "word": "判定",
+        "reading": "はんてい",
+        "type": "名詞・する動詞",
+        "meaning": "phán định (đạt hay không đạt)",
+        "example": "受入[うけいれ]テストの合否[ごうひ]は、お客様[きゃくさま]に判定[はんてい]していただきます。",
+        "exampleVi": "Việc đạt hay không đạt của test nghiệm thu sẽ do khách hàng phán định.",
+        "note": "合否 (ごうひ): đạt hay không đạt."
+      },
+      {
+        "id": "B02-V37",
+        "word": "完了条件",
+        "reading": "かんりょうじょうけん",
+        "type": "名詞",
+        "meaning": "điều kiện hoàn thành",
+        "example": "各工程[かくこうてい]の完了条件[かんりょうじょうけん]を事前[じぜん]に決[き]めておきます。",
+        "exampleVi": "Chúng tôi quyết định trước điều kiện hoàn thành của từng công đoạn.",
+        "similar": [
+          {
+            "jp": "完了基準[かんりょうきじゅん]"
+          }
+        ]
+      },
+      {
+        "id": "B02-V38",
+        "word": "マイルストーン",
+        "reading": "マイルストーン",
+        "type": "名詞",
+        "meaning": "mốc quan trọng của dự án",
+        "example": "各工程[かくこうてい]の完了[かんりょう]をマイルストーンとして管理[かんり]します。",
+        "exampleVi": "Chúng tôi quản lý việc hoàn thành từng công đoạn như một mốc của dự án."
+      },
+      {
+        "id": "B02-V39",
+        "word": "スケジュール",
+        "reading": "スケジュール",
+        "type": "名詞",
+        "meaning": "lịch, kế hoạch thời gian",
+        "example": "全体[ぜんたい]のスケジュールをご説明[せつめい]いたします。",
+        "exampleVi": "Tôi xin giải thích lịch tổng thể.",
+        "similar": [
+          {
+            "jp": "日程[にってい]"
+          }
+        ]
+      },
+      {
+        "id": "B02-V40",
+        "word": "前提",
+        "reading": "ぜんてい",
+        "type": "名詞",
+        "meaning": "tiền đề, điều kiện giả định",
+        "example": "このスケジュールは、レビューを5営業日[えいぎょうび]以内[いない]にいただける前提[ぜんてい]です。",
+        "exampleVi": "Lịch này dựa trên tiền đề nhận được kết quả review trong vòng 5 ngày làm việc.",
+        "note": "営業日 (えいぎょうび): ngày làm việc."
+      },
+      {
+        "id": "B02-V41",
+        "word": "スプリント",
+        "reading": "スプリント",
+        "type": "名詞",
+        "meaning": "sprint: một vòng làm việc có độ dài cố định trong Scrum",
+        "example": "1回[かい]のスプリントは2週間[しゅうかん]です。",
+        "exampleVi": "Một sprint dài 2 tuần.",
+        "note": "Ngoài Scrum, một vòng lặp thường gọi là イテレーション."
+      },
+      {
+        "id": "B02-V42",
+        "word": "完成の定義",
+        "reading": "かんせいのていぎ",
+        "type": "名詞",
+        "meaning": "định nghĩa hoàn thành (Definition of Done)",
+        "example": "完成[かんせい]の定義[ていぎ]を満[み]たした機能[きのう]だけをレビューでお見[み]せします。",
+        "exampleVi": "Chúng tôi chỉ trình bày trong buổi review những chức năng đạt định nghĩa hoàn thành.",
+        "similar": [
+          {
+            "jp": "完了[かんりょう]の定義[ていぎ]"
+          }
+        ]
+      },
+      {
+        "id": "B02-V43",
+        "word": "並行",
+        "reading": "へいこう",
+        "type": "名詞・する動詞",
+        "meaning": "song song",
+        "example": "詳細設計[しょうさいせっけい]と製造[せいぞう]を並行[へいこう]して進[すす]めます。",
+        "exampleVi": "Chúng tôi tiến hành song song thiết kế chi tiết và viết chương trình."
+      },
+      {
+        "id": "B02-V44",
+        "word": "確定",
+        "reading": "かくてい",
+        "type": "名詞・する動詞",
+        "meaning": "chốt, xác định xong",
+        "example": "仕様[しよう]が確定[かくてい]してから製造[せいぞう]に入[はい]ります。",
+        "exampleVi": "Đặc tả chốt xong rồi chúng tôi mới vào công đoạn viết chương trình.",
+        "similar": [
+          {
+            "jp": "フィックス",
+            "note": "thân mật, dùng trong nội bộ"
+          }
+        ]
+      },
+      {
+        "id": "B02-V45",
+        "word": "遅延",
+        "reading": "ちえん",
+        "type": "名詞・する動詞",
+        "meaning": "chậm trễ",
+        "example": "レビューの遅延[ちえん]は、後[あと]の工程[こうてい]に影響[えいきょう]します。",
+        "exampleVi": "Việc review chậm sẽ ảnh hưởng tới các công đoạn sau.",
+        "similar": [
+          {
+            "jp": "遅[おく]れ",
+            "note": "từ thuần Nhật, mềm hơn"
+          }
+        ]
+      },
+      {
+        "id": "B02-V46",
+        "word": "不具合",
+        "reading": "ふぐあい",
+        "type": "名詞",
+        "meaning": "lỗi (của hệ thống)",
+        "example": "結合[けつごう]テストで不具合[ふぐあい]が見[み]つかりました。",
+        "exampleVi": "Đã phát hiện lỗi ở test tích hợp.",
+        "similar": [
+          {
+            "jp": "バグ",
+            "note": "thân mật hơn; với khách nên dùng 不具合"
+          }
+        ]
+      },
+      {
+        "id": "B02-V47",
+        "word": "一覧",
+        "reading": "いちらん",
+        "type": "名詞",
+        "meaning": "danh sách, bảng liệt kê",
+        "example": "成果物[せいかぶつ]の一覧[いちらん]をお送[おく]りします。",
+        "exampleVi": "Tôi xin gửi danh sách sản phẩm bàn giao.",
+        "similar": [
+          {
+            "jp": "リスト"
+          }
+        ]
+      },
+      {
+        "id": "B02-V48",
+        "word": "抜け漏れ",
+        "reading": "ぬけもれ",
+        "type": "名詞",
+        "meaning": "chỗ thiếu, chỗ bỏ sót",
+        "example": "担当範囲[たんとうはんい]に抜[ぬ]け漏[も]れがないか確認[かくにん]します。",
+        "exampleVi": "Tôi kiểm tra xem phạm vi phụ trách có chỗ nào bị bỏ sót không."
+      }
+    ],
+    "grammar": [
+      {
+        "id": "B02-G1",
+        "pattern": "〜の順[じゅん]に／〜の順[じゅん]で",
+        "meaning": "theo thứ tự…",
+        "usage": "Dùng để nêu trình tự thực hiện: liệt kê các bước rồi kết bằng の順に. Biến thể 〜から順に nghĩa là “lần lượt bắt đầu từ…”. Hợp nhất khi giải thích công đoạn, thứ tự review, thứ tự ưu tiên.",
+        "similar": [
+          {
+            "jp": "〜の順番[じゅんばん]で"
+          }
+        ],
+        "examples": [
+          {
+            "jp": "開発[かいはつ]は、設計[せっけい]、製造[せいぞう]、テストの順[じゅん]に進[すす]めます。",
+            "vi": "Việc phát triển tiến hành theo thứ tự: thiết kế, viết chương trình, test."
+          },
+          {
+            "jp": "打刻[だこく]、休暇[きゅうか]申請[しんせい]、月次[げつじ]集計[しゅうけい]の順[じゅん]でレビューをお願[ねが]いいたします。",
+            "vi": "Xin anh chị review theo thứ tự: chấm công, xin nghỉ phép, tổng hợp tháng."
+          },
+          {
+            "jp": "優先度[ゆうせんど]の高[たか]い機能[きのう]から順[じゅん]に対応[たいおう]いたします。",
+            "vi": "Chúng tôi sẽ xử lý lần lượt từ chức năng có độ ưu tiên cao."
+          }
+        ]
+      },
+      {
+        "id": "B02-G2",
+        "pattern": "〜たうえで／〜のうえ",
+        "meaning": "sau khi (đã làm xong việc đó) rồi mới…",
+        "usage": "Động từ thể た + うえで, hoặc danh từ + のうえ. Nhấn mạnh việc đứng trước là điều kiện phải xong thì việc đứng sau mới được làm, nên rất hợp để nói quy tắc chuyển công đoạn. Trang trọng hơn 〜てから.",
+        "similar": [
+          {
+            "jp": "〜てから",
+            "note": "lịch sự thông thường, ít trang trọng hơn"
+          },
+          {
+            "jp": "〜た後[あと]で",
+            "note": "lịch sự thông thường, ít trang trọng hơn"
+          }
+        ],
+        "examples": [
+          {
+            "jp": "ご承認[しょうにん]をいただいたうえで、次[つぎ]の工程[こうてい]に進[すす]みます。",
+            "vi": "Sau khi nhận được phê duyệt, chúng tôi mới chuyển sang công đoạn tiếp theo."
+          },
+          {
+            "jp": "影響[えいきょう]を調査[ちょうさ]したうえで、ご回答[かいとう]いたします。",
+            "vi": "Sau khi điều tra ảnh hưởng, tôi sẽ trả lời."
+          },
+          {
+            "jp": "内容[ないよう]をご確認[かくにん]のうえ、ご返信[へんしん]いただけますでしょうか。",
+            "vi": "Sau khi xem nội dung, anh chị có thể trả lời giúp được không ạ?"
+          }
+        ]
+      },
+      {
+        "id": "B02-G3",
+        "pattern": "〜に基[もと]づいて／〜に基[もと]づき",
+        "meaning": "dựa trên…, căn cứ vào…",
+        "usage": "Danh từ + に基づいて. Dùng để nói một việc được làm theo căn cứ nào: tài liệu, hợp đồng, kết quả. Đây là mẫu cốt lõi để giải thích quan hệ giữa các công đoạn. 〜に基づき cứng hơn, hay gặp trong tài liệu.",
+        "similar": [
+          {
+            "jp": "〜をもとに",
+            "note": "mềm hơn"
+          }
+        ],
+        "examples": [
+          {
+            "jp": "基本設計書[きほんせっけいしょ]に基[もと]づいて、詳細設計[しょうさいせっけい]を行[おこな]います。",
+            "vi": "Chúng tôi làm thiết kế chi tiết dựa trên tài liệu thiết kế cơ bản."
+          },
+          {
+            "jp": "要件定義書[ようけんていぎしょ]に基[もと]づき、総合[そうごう]テストのシナリオを作成[さくせい]します。",
+            "vi": "Căn cứ vào tài liệu định nghĩa yêu cầu, chúng tôi soạn kịch bản test tổng hợp."
+          }
+        ]
+      },
+      {
+        "id": "B02-G4",
+        "pattern": "〜までに／〜まで",
+        "meaning": "trước (hạn chót)… / cho tới (hết khoảng thời gian)…",
+        "usage": "〜までに đi với hành động xảy ra một lần trước hạn: nộp, hoàn thành, trả lời. 〜まで đi với hành động hoặc trạng thái kéo dài suốt tới thời điểm đó: tiến hành, hỗ trợ, chờ. Nhầm hai mẫu này là nhầm hạn chót: 「金曜日まで提出します」 là câu sai.",
+        "examples": [
+          {
+            "jp": "基本設計書[きほんせっけいしょ]は2月[がつ]20日[はつか]までに提出[ていしゅつ]いたします。",
+            "vi": "Tôi sẽ nộp tài liệu thiết kế cơ bản trước ngày 20 tháng 2."
+          },
+          {
+            "jp": "受入[うけいれ]テストは9月末[がつまつ]まで実施[じっし]する予定[よてい]です。",
+            "vi": "Test nghiệm thu dự kiến được tiến hành tới cuối tháng 9."
+          },
+          {
+            "jp": "金曜日[きんようび]までにご回答[かいとう]いただけますでしょうか。",
+            "vi": "Anh chị có thể trả lời trước thứ Sáu được không ạ?"
+          }
+        ]
+      },
+      {
+        "id": "B02-G5",
+        "pattern": "〜次第[しだい]",
+        "meaning": "ngay sau khi…",
+        "usage": "Động từ thể ます bỏ ます + 次第, hoặc danh từ chỉ hành động + 次第 (完成次第, 確認次第). Vế sau là việc mình sẽ làm hoặc lời nhờ, không dùng thì quá khứ. Dùng để hứa một hành động ngay khi điều kiện xảy ra mà chưa biết ngày cụ thể.",
+        "similar": [
+          {
+            "jp": "〜たらすぐに",
+            "note": "thân mật hơn"
+          }
+        ],
+        "examples": [
+          {
+            "jp": "ご承認[しょうにん]をいただき次第[しだい]、詳細設計[しょうさいせっけい]に着手[ちゃくしゅ]いたします。",
+            "vi": "Ngay sau khi nhận được phê duyệt, chúng tôi sẽ bắt tay vào thiết kế chi tiết."
+          },
+          {
+            "jp": "原因[げんいん]が分[わ]かり次第[しだい]、ご報告[ほうこく]いたします。",
+            "vi": "Ngay khi biết nguyên nhân, tôi sẽ báo cáo."
+          },
+          {
+            "jp": "設計書[せっけいしょ]が完成[かんせい]次第[しだい]、お送[おく]りいたします。",
+            "vi": "Ngay khi tài liệu thiết kế hoàn thành, tôi sẽ gửi."
+          }
+        ]
+      },
+      {
+        "id": "B02-G6",
+        "pattern": "〜という認識[にんしき]でおります／〜と認識[にんしき]しております",
+        "meaning": "phía chúng tôi đang hiểu là…",
+        "usage": "Dùng để nêu cách hiểu của phía mình về một điều chưa được viết rõ: phạm vi, người phụ trách, sản phẩm bàn giao. Mềm hơn 〜です vì để ngỏ khả năng khách đính chính. Thường nối tiếp bằng が、よろしいでしょうか để xin xác nhận.",
+        "similar": [
+          {
+            "jp": "〜と理解[りかい]しております"
+          },
+          {
+            "jp": "〜という理解[りかい]です",
+            "note": "bớt khiêm nhường hơn"
+          }
+        ],
+        "examples": [
+          {
+            "jp": "受入[うけいれ]テストはお客様[きゃくさま]のご担当[たんとう]という認識[にんしき]でおります。",
+            "vi": "Chúng tôi đang hiểu là test nghiệm thu do phía khách hàng phụ trách."
+          },
+          {
+            "jp": "詳細設計書[しょうさいせっけいしょ]は納品[のうひん]の対象[たいしょう]と認識[にんしき]しております。",
+            "vi": "Chúng tôi hiểu rằng tài liệu thiết kế chi tiết thuộc danh mục bàn giao."
+          },
+          {
+            "jp": "データ移行[いこう]は対象外[たいしょうがい]という認識[にんしき]でおりますが、よろしいでしょうか。",
+            "vi": "Chúng tôi đang hiểu là chuyển dữ liệu nằm ngoài phạm vi, như vậy có đúng không ạ?"
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "id": "B02-P01",
+        "group": "工程とスケジュールの説明 — Giải thích công đoạn và lịch",
+        "jp": "開発[かいはつ]の進[すす]め方[かた]と全体[ぜんたい]のスケジュールについてご説明[せつめい]いたします。",
+        "vi": "Tôi xin giải thích về cách tiến hành phát triển và lịch tổng thể."
+      },
+      {
+        "id": "B02-P02",
+        "group": "工程とスケジュールの説明 — Giải thích công đoạn và lịch",
+        "jp": "開発[かいはつ]は、要件定義[ようけんていぎ]、設計[せっけい]、製造[せいぞう]、テスト、リリースの順[じゅん]に進[すす]めます。",
+        "vi": "Việc phát triển tiến hành theo thứ tự: định nghĩa yêu cầu, thiết kế, viết chương trình, test, phát hành."
+      },
+      {
+        "id": "B02-P03",
+        "group": "工程とスケジュールの説明 — Giải thích công đoạn và lịch",
+        "jp": "現在[げんざい]は要件定義[ようけんていぎ]の工程[こうてい]で、1月末[がつまつ]までに完了[かんりょう]する予定[よてい]です。",
+        "vi": "Hiện đang ở công đoạn định nghĩa yêu cầu, dự kiến hoàn thành trước cuối tháng 1."
+      },
+      {
+        "id": "B02-P04",
+        "group": "工程とスケジュールの説明 — Giải thích công đoạn và lịch",
+        "jp": "工程[こうてい]ごとにご承認[しょうにん]をいただいたうえで、次[つぎ]の工程[こうてい]に進[すす]みます。",
+        "vi": "Ở mỗi công đoạn, sau khi nhận được phê duyệt chúng tôi mới sang công đoạn tiếp theo."
+      },
+      {
+        "id": "B02-P05",
+        "group": "工程とスケジュールの説明 — Giải thích công đoạn và lịch",
+        "jp": "詳細設計[しょうさいせっけい]と製造[せいぞう]は、2週間[しゅうかん]ごとに動[うご]く画面[がめん]をお見[み]せしながら進[すす]めます。",
+        "vi": "Thiết kế chi tiết và viết chương trình sẽ được tiến hành theo cách cứ 2 tuần lại cho anh chị xem màn hình chạy được."
+      },
+      {
+        "id": "B02-P06",
+        "group": "工程とスケジュールの説明 — Giải thích công đoạn và lịch",
+        "jp": "このスケジュールは、レビューを5営業日[えいぎょうび]以内[いない]にいただける前提[ぜんてい]となっております。",
+        "vi": "Lịch này dựa trên tiền đề nhận được kết quả review trong vòng 5 ngày làm việc."
+      },
+      {
+        "id": "B02-P07",
+        "group": "担当範囲の確認 — Xác nhận phạm vi phụ trách",
+        "jp": "弊社[へいしゃ]の担当範囲[たんとうはんい]は、基本設計[きほんせっけい]から総合[そうごう]テストまでとなっております。",
+        "vi": "Phạm vi phụ trách của công ty chúng tôi là từ thiết kế cơ bản đến test tổng hợp."
+      },
+      {
+        "id": "B02-P08",
+        "group": "担当範囲の確認 — Xác nhận phạm vi phụ trách",
+        "jp": "受入[うけいれ]テストは御社[おんしゃ]のご担当[たんとう]という認識[にんしき]でおりますが、よろしいでしょうか。",
+        "vi": "Chúng tôi đang hiểu là test nghiệm thu do quý công ty phụ trách, như vậy có đúng không ạ?",
+        "note": "Có 御社 nên chỉ dùng khi nói.",
+        "mode": "spoken",
+        "counterpart": "受入[うけいれ]テストは貴社[きしゃ]のご担当[たんとう]という認識[にんしき]でおりますが、よろしいでしょうか。"
+      },
+      {
+        "id": "B02-P09",
+        "group": "担当範囲の確認 — Xác nhận phạm vi phụ trách",
+        "jp": "要件定義[ようけんていぎ]につきましては、弊社[へいしゃ]は支援[しえん]の立場[たちば]で参加[さんか]いたします。",
+        "vi": "Về định nghĩa yêu cầu, công ty chúng tôi tham gia với vai trò hỗ trợ."
+      },
+      {
+        "id": "B02-P10",
+        "group": "担当範囲の確認 — Xác nhận phạm vi phụ trách",
+        "jp": "データ移行[いこう]はどちらの担当[たんとう]になりますでしょうか。",
+        "vi": "Việc chuyển dữ liệu do bên nào phụ trách ạ?"
+      },
+      {
+        "id": "B02-P11",
+        "group": "担当範囲の確認 — Xác nhận phạm vi phụ trách",
+        "jp": "恐[おそ]れ入[い]りますが、そちらは今回[こんかい]の対象外[たいしょうがい]となっております。",
+        "vi": "Xin lỗi, phần đó nằm ngoài phạm vi lần này ạ.",
+        "note": "Không nói それは弊社の仕事ではありません."
+      },
+      {
+        "id": "B02-P12",
+        "group": "担当範囲の確認 — Xác nhận phạm vi phụ trách",
+        "jp": "対象[たいしょう]に含[ふく]める場合[ばあい]は、工数[こうすう]への影響[えいきょう]を確認[かくにん]のうえ、改[あらた]めてご相談[そうだん]させてください。",
+        "vi": "Trường hợp đưa vào phạm vi, xin cho tôi kiểm tra ảnh hưởng tới công số rồi trao đổi lại.",
+        "note": "Câu đi liền sau khi nói một việc nằm ngoài phạm vi: không đóng cửa, chỉ đưa việc về đúng thủ tục."
+      },
+      {
+        "id": "B02-P13",
+        "group": "成果物の確認 — Xác nhận sản phẩm bàn giao",
+        "jp": "各工程[かくこうてい]の成果物[せいかぶつ]は、こちらの一覧[いちらん]のとおりです。",
+        "vi": "Sản phẩm bàn giao của từng công đoạn như trong danh sách này."
+      },
+      {
+        "id": "B02-P14",
+        "group": "成果物の確認 — Xác nhận sản phẩm bàn giao",
+        "jp": "詳細設計書[しょうさいせっけいしょ]は納品[のうひん]の対象[たいしょう]に含[ふく]まれますでしょうか。",
+        "vi": "Tài liệu thiết kế chi tiết có thuộc danh mục bàn giao không ạ?"
+      },
+      {
+        "id": "B02-P15",
+        "group": "成果物の確認 — Xác nhận sản phẩm bàn giao",
+        "jp": "成果物[せいかぶつ]の形式[けいしき]はExcelを考[かんが]えておりますが、よろしいでしょうか。",
+        "vi": "Về định dạng của sản phẩm bàn giao, chúng tôi đang tính dùng Excel, như vậy có được không ạ?"
+      },
+      {
+        "id": "B02-P16",
+        "group": "成果物の確認 — Xác nhận sản phẩm bàn giao",
+        "jp": "設計書[せっけいしょ]のレビューには、何[なん]営業日[えいぎょうび]ほど必要[ひつよう]でしょうか。",
+        "vi": "Việc review tài liệu thiết kế cần khoảng bao nhiêu ngày làm việc ạ?"
+      },
+      {
+        "id": "B02-P17",
+        "group": "完了報告と次工程 — Báo hoàn thành và chuyển công đoạn",
+        "jp": "基本設計書[きほんせっけいしょ]を提出[ていしゅつ]いたしました。ご確認[かくにん]をお願[ねが]いいたします。",
+        "vi": "Tôi đã nộp tài liệu thiết kế cơ bản. Xin anh chị xem giúp."
+      },
+      {
+        "id": "B02-P18",
+        "group": "完了報告と次工程 — Báo hoàn thành và chuyển công đoạn",
+        "jp": "5機能[きのう]のうち3機能[きのう]をご承認[しょうにん]いただいております。",
+        "vi": "Trong 5 chức năng, 3 chức năng đã được anh chị phê duyệt."
+      },
+      {
+        "id": "B02-P19",
+        "group": "完了報告と次工程 — Báo hoàn thành và chuyển công đoạn",
+        "jp": "ご承認[しょうにん]をいただき次第[しだい]、詳細設計[しょうさいせっけい]に着手[ちゃくしゅ]いたします。",
+        "vi": "Ngay sau khi nhận được phê duyệt, chúng tôi sẽ bắt tay vào thiết kế chi tiết."
+      },
+      {
+        "id": "B02-P20",
+        "group": "完了報告と次工程 — Báo hoàn thành và chuyển công đoạn",
+        "jp": "ご指摘[してき]いただいた点[てん]を修正[しゅうせい]し、再度[さいど]提出[ていしゅつ]いたします。",
+        "vi": "Tôi sẽ sửa các điểm anh chị đã chỉ ra rồi nộp lại."
+      },
+      {
+        "id": "B02-P21",
+        "group": "完了報告と次工程 — Báo hoàn thành và chuyển công đoạn",
+        "jp": "前工程[まえこうてい]の成果物[せいかぶつ]に不明点[ふめいてん]がございますので、確認[かくにん]させてください。",
+        "vi": "Trong sản phẩm của công đoạn trước có điểm chưa rõ, xin cho tôi xác nhận."
+      },
+      {
+        "id": "B02-P22",
+        "group": "完了報告と次工程 — Báo hoàn thành và chuyển công đoạn",
+        "jp": "このままですと、後工程[あとこうてい]で手戻[てもど]りが発生[はっせい]するおそれがございます。",
+        "vi": "Nếu cứ thế này thì e rằng ở công đoạn sau sẽ phát sinh việc làm lại.",
+        "note": "〜おそれがございます: e rằng… (nêu rủi ro một cách lịch sự)."
+      }
+    ],
+    "dialogues": [
+      {
+        "id": "B02-D1",
+        "title": "開発の進め方とスケジュールの説明",
+        "situation": "Buổi họp định kỳ đầu tiên sau kickoff. Bạn giải thích cách tiến hành dự án và lịch tổng thể. 佐藤部長 muốn thấy sản phẩm chạy sớm và hỏi vì sao không làm agile ngay từ đầu.",
+        "roles": [
+          {
+            "key": "S",
+            "name": "佐藤（あおぞら商事・責任者）",
+            "short": "佐藤"
+          },
+          {
+            "key": "T",
+            "name": "田中（あおぞら商事・担当者）",
+            "short": "田中"
+          },
+          {
+            "key": "M",
+            "name": "ミン（VNテック・ブリッジSE）",
+            "short": "ミン"
+          }
+        ],
+        "you": "M",
+        "lines": [
+          {
+            "role": "M",
+            "jp": "それでは、開発[かいはつ]の進[すす]め方[かた]と全体[ぜんたい]のスケジュールについてご説明[せつめい]いたします。画面[がめん]の資料[しりょう]をご覧[らん]ください。",
+            "vi": "Vậy tôi xin giải thích về cách tiến hành phát triển và lịch tổng thể. Xin mời xem tài liệu trên màn hình."
+          },
+          {
+            "role": "M",
+            "jp": "開発[かいはつ]は、要件定義[ようけんていぎ]、基本設計[きほんせっけい]、詳細設計[しょうさいせっけい]、製造[せいぞう]、テスト、リリースの順[じゅん]に進[すす]めます。現在[げんざい]は要件定義[ようけんていぎ]の工程[こうてい]で、1月末[がつまつ]までに完了[かんりょう]する予定[よてい]です。製造[せいぞう]は4月[がつ]から開始[かいし]いたします。",
+            "vi": "Việc phát triển tiến hành theo thứ tự: định nghĩa yêu cầu, thiết kế cơ bản, thiết kế chi tiết, viết chương trình, test, phát hành. Hiện đang ở công đoạn định nghĩa yêu cầu, dự kiến hoàn thành trước cuối tháng 1. Việc viết chương trình sẽ bắt đầu từ tháng 4."
+          },
+          {
+            "role": "S",
+            "jp": "4月[がつ]まで動[うご]くものが見[み]られないのは、少[すこ]し不安[ふあん]ですね。アジャイルで、先[さき]に作[つく]り始[はじ]めることはできませんか。",
+            "vi": "Tới tháng 4 mới thấy được thứ chạy được thì hơi lo nhỉ. Không thể làm agile, bắt tay vào làm trước được sao?"
+          },
+          {
+            "role": "M",
+            "jp": "ご懸念[けねん]はごもっともです。ただ、勤怠[きんたい]は給与[きゅうよ]計算[けいさん]や法令[ほうれい]に関[かか]わりますので、集計[しゅうけい]のルールを先[さき]に確定[かくてい]しませんと、後工程[あとこうてい]で大[おお]きな手戻[てもど]りが発生[はっせい]するおそれがございます。",
+            "vi": "Điều anh lo ngại là hoàn toàn có lý. Tuy nhiên, chấm công liên quan tới tính lương và pháp luật, nên nếu không chốt trước quy tắc tổng hợp thì e rằng ở các công đoạn sau sẽ phát sinh việc làm lại rất lớn."
+          },
+          {
+            "role": "M",
+            "jp": "そのため、要件定義[ようけんていぎ]と基本設計[きほんせっけい]は工程[こうてい]ごとにご承認[しょうにん]をいただいたうえで進[すす]め、詳細設計[しょうさいせっけい]と製造[せいぞう]は2週間[しゅうかん]ごとに動[うご]く画面[がめん]をお見[み]せしながら進[すす]める形[かたち]を考[かんが]えております。",
+            "vi": "Vì vậy chúng tôi đang tính cách làm như sau: định nghĩa yêu cầu và thiết kế cơ bản thì tiến hành sau khi được phê duyệt ở từng công đoạn, còn thiết kế chi tiết và viết chương trình thì cứ 2 tuần lại cho anh chị xem màn hình chạy được."
+          },
+          {
+            "role": "S",
+            "jp": "なるほど。3月[がつ]に経営層[けいえいそう]への報告[ほうこく]があるので、主要[しゅよう]な画面[がめん]は見[み]せたいのですが、間[ま]に合[あ]いますか。",
+            "vi": "Ra vậy. Tháng 3 có buổi báo cáo với ban giám đốc, tôi muốn cho họ xem các màn hình chính, có kịp không?"
+          },
+          {
+            "role": "M",
+            "jp": "はい。基本設計[きほんせっけい]の中[なか]で、主要[しゅよう]な画面[がめん]のモックを3月[がつ]上旬[じょうじゅん]までにご用意[ようい]する予定[よてい]です。実際[じっさい]に動[うご]く画面[がめん]は、4月[がつ]中旬[ちゅうじゅん]の1回目[かいめ]のレビューからお見[み]せできます。",
+            "vi": "Vâng. Trong công đoạn thiết kế cơ bản, chúng tôi dự định chuẩn bị mock của các màn hình chính trước thượng tuần tháng 3. Còn màn hình chạy thật thì có thể cho anh xem từ buổi review đầu tiên vào giữa tháng 4."
+          },
+          {
+            "role": "T",
+            "jp": "テストはどのように進[すす]めますか。",
+            "vi": "Test sẽ tiến hành thế nào?"
+          },
+          {
+            "role": "M",
+            "jp": "テストは4段階[だんかい]で行[おこな]います。単体[たんたい]テストで詳細設計[しょうさいせっけい]どおりか、結合[けつごう]テストで基本設計[きほんせっけい]どおりか、総合[そうごう]テストで要件[ようけん]を満[み]たしているかを確認[かくにん]し、最後[さいご]の受入[うけいれ]テストで、業務[ぎょうむ]で使[つか]えるかをご確認[かくにん]いただきます。",
+            "vi": "Test được làm theo 4 mức. Test đơn vị kiểm tra có đúng thiết kế chi tiết không, test tích hợp kiểm tra có đúng thiết kế cơ bản không, test tổng hợp kiểm tra có đáp ứng yêu cầu không, và ở test nghiệm thu cuối cùng thì xin anh chị kiểm tra xem có dùng được trong nghiệp vụ không."
+          },
+          {
+            "role": "T",
+            "jp": "設計[せっけい]とテストが対[つい]になっているのですね。",
+            "vi": "Vậy là thiết kế và test đi thành từng cặp nhỉ."
+          },
+          {
+            "role": "M",
+            "jp": "おっしゃるとおりです。V字[じ]モデルと呼[よ]ばれる考[かんが]え方[かた]で、どの工程[こうてい]の誤[あやま]りをどのテストで見[み]つけるかを決[き]めております。",
+            "vi": "Đúng như anh nói. Đây là cách nghĩ gọi là mô hình chữ V: chúng tôi quy định sai sót của công đoạn nào sẽ được phát hiện ở mức test nào."
+          },
+          {
+            "role": "S",
+            "jp": "わかりました。本番[ほんばん]のリリースはいつになりますか。",
+            "vi": "Tôi hiểu rồi. Phát hành chính thức là khi nào?"
+          },
+          {
+            "role": "M",
+            "jp": "10月[がつ]1日[ついたち]を予定[よてい]しております。ただし、このスケジュールは、各工程[かくこうてい]のレビューを5営業日[えいぎょうび]以内[いない]にいただける前提[ぜんてい]となっております。",
+            "vi": "Chúng tôi dự định ngày 1 tháng 10. Tuy nhiên, lịch này dựa trên tiền đề là chúng tôi nhận được kết quả review của từng công đoạn trong vòng 5 ngày làm việc."
+          },
+          {
+            "role": "S",
+            "jp": "5営業日[えいぎょうび]ですね。田中[たなか]さん、対応[たいおう]できますか。",
+            "vi": "5 ngày làm việc nhỉ. Anh Tanaka, đáp ứng được không?"
+          },
+          {
+            "role": "T",
+            "jp": "はい、対応[たいおう]します。",
+            "vi": "Vâng, tôi sẽ đáp ứng."
+          },
+          {
+            "role": "M",
+            "jp": "ありがとうございます。本日[ほんじつ]の内容[ないよう]は、後[のち]ほどメールでもお送[おく]りいたします。",
+            "vi": "Xin cảm ơn. Nội dung hôm nay tôi sẽ gửi lại qua mail sau."
+          }
+        ],
+        "notes": [
+          "Khi khách phản đối cách làm, ミン không bảo vệ quy trình bằng lý thuyết mà bằng rủi ro của chính khách: quy tắc tính công liên quan tới lương và pháp luật. Mở đầu bằng 「ご懸念はごもっともです」 để ghi nhận, rồi mới nói 「ただ」.",
+          "Bốn mức test được giải thích bằng một câu có cấu trúc lặp (〜で〜どおりか): khách không cần biết thuật ngữ vẫn hiểu mỗi mức test đối chiếu với cái gì. Đây là cách nói V字モデル bằng lời thường.",
+          "Ngày release được nêu kèm ngay tiền đề (〜前提となっております), và chính 佐藤部長 xác nhận tiền đề đó trước mặt mọi người.",
+          "Điều đã nói miệng được chốt lại bằng mail trong ngày (後ほどメールでもお送りいたします)."
+        ]
+      },
+      {
+        "id": "B02-D2",
+        "title": "工程ごとの担当範囲の確認",
+        "situation": "Sau buổi họp định kỳ, bạn họp riêng với 田中さん để soát phạm vi phụ trách theo từng công đoạn. 田中さん tưởng VNテック làm cả 受入テスト, và hỏi tới hai việc chưa ai nhận: chuyển dữ liệu và tài liệu hướng dẫn thao tác.",
+        "roles": [
+          {
+            "key": "T",
+            "name": "田中（あおぞら商事・担当者）",
+            "short": "田中"
+          },
+          {
+            "key": "M",
+            "name": "ミン（VNテック・ブリッジSE）",
+            "short": "ミン"
+          }
+        ],
+        "you": "M",
+        "lines": [
+          {
+            "role": "M",
+            "jp": "田中[たなか]様[さま]、お時間[じかん]をいただきありがとうございます。本日[ほんじつ]は、工程[こうてい]ごとの担当範囲[たんとうはんい]を確認[かくにん]させてください。",
+            "vi": "Anh Tanaka, cảm ơn anh đã dành thời gian. Hôm nay xin cho tôi xác nhận phạm vi phụ trách theo từng công đoạn."
+          },
+          {
+            "role": "T",
+            "jp": "はい、お願[ねが]いします。",
+            "vi": "Vâng, mời anh."
+          },
+          {
+            "role": "M",
+            "jp": "要件定義[ようけんていぎ]は御社[おんしゃ]が主担当[しゅたんとう]で、弊社[へいしゃ]は支援[しえん]として要件定義書[ようけんていぎしょ]の作成[さくせい]をお手伝[てつだ]いいたします。基本設計[きほんせっけい]から総合[そうごう]テストまでは、弊社[へいしゃ]が主担当[しゅたんとう]です。",
+            "vi": "Định nghĩa yêu cầu do quý công ty phụ trách chính, công ty chúng tôi hỗ trợ soạn tài liệu định nghĩa yêu cầu. Từ thiết kế cơ bản đến test tổng hợp do công ty chúng tôi phụ trách chính."
+          },
+          {
+            "role": "T",
+            "jp": "受入[うけいれ]テストも、VNテックさんにお願[ねが]いできると思[おも]っていたのですが。",
+            "vi": "Tôi cứ tưởng test nghiệm thu cũng nhờ VN Tech được."
+          },
+          {
+            "role": "M",
+            "jp": "恐[おそ]れ入[い]りますが、受入[うけいれ]テストは、実際[じっさい]の業務[ぎょうむ]で使[つか]えるかを御社[おんしゃ]にご判断[はんだん]いただく工程[こうてい]ですので、御社[おんしゃ]のご担当[たんとう]という認識[にんしき]でおります。",
+            "vi": "Xin lỗi anh, test nghiệm thu là công đoạn để quý công ty phán đoán xem hệ thống có dùng được trong nghiệp vụ thực tế hay không, nên chúng tôi đang hiểu là do quý công ty phụ trách."
+          },
+          {
+            "role": "M",
+            "jp": "ただ、弊社[へいしゃ]も、テスト環境[かんきょう]の準備[じゅんび]、ご質問[しつもん]への回答[かいとう]、不具合[ふぐあい]の修正[しゅうせい]という形[かたち]で支援[しえん]いたします。総合[そうごう]テストのシナリオも、ご参考[さんこう]として共有[きょうゆう]いたします。",
+            "vi": "Tuy vậy, công ty chúng tôi cũng sẽ hỗ trợ dưới hình thức chuẩn bị môi trường test, trả lời câu hỏi và sửa lỗi. Kịch bản test tổng hợp chúng tôi cũng sẽ chia sẻ để anh chị tham khảo."
+          },
+          {
+            "role": "T",
+            "jp": "それなら進[すす]められそうです。では、現行[げんこう]システムからのデータ移行[いこう]は、どちらの担当[たんとう]になりますか。",
+            "vi": "Nếu vậy thì có vẻ làm được. Thế còn việc chuyển dữ liệu từ hệ thống hiện tại thì bên nào phụ trách?"
+          },
+          {
+            "role": "M",
+            "jp": "データ移行[いこう]につきましては、現時点[げんじてん]では担当[たんとう]が決[き]まっておりません。現行[げんこう]データの量[りょう]と形式[けいしき]を確認[かくにん]したうえで、今週[こんしゅう]金曜日[きんようび]までに弊社[へいしゃ]の案[あん]をご提示[ていじ]いたします。",
+            "vi": "Về việc chuyển dữ liệu, ở thời điểm này chưa quyết bên phụ trách. Sau khi kiểm tra lượng và định dạng của dữ liệu hiện tại, tôi sẽ trình phương án của phía chúng tôi trước thứ Sáu tuần này."
+          },
+          {
+            "role": "T",
+            "jp": "わかりました。それから、詳細設計書[しょうさいせっけいしょ]は納品[のうひん]の対象[たいしょう]に入[はい]っていますか。",
+            "vi": "Tôi hiểu rồi. Ngoài ra, tài liệu thiết kế chi tiết có nằm trong danh mục bàn giao không?"
+          },
+          {
+            "role": "M",
+            "jp": "はい、成果物[せいかぶつ]に含[ふく]めております。各工程[かくこうてい]の成果物[せいかぶつ]は、こちらの一覧[いちらん]のとおりです。形式[けいしき]はExcelを考[かんが]えておりますが、よろしいでしょうか。",
+            "vi": "Vâng, chúng tôi đã đưa vào sản phẩm bàn giao. Sản phẩm của từng công đoạn như trong danh sách này. Về định dạng chúng tôi đang tính dùng Excel, như vậy có được không ạ?"
+          },
+          {
+            "role": "T",
+            "jp": "Excelで問題[もんだい]ありません。操作[そうさ]マニュアルは入[はい]っていますか。",
+            "vi": "Excel thì không vấn đề gì. Tài liệu hướng dẫn thao tác có trong đó không?"
+          },
+          {
+            "role": "M",
+            "jp": "操作[そうさ]マニュアルは、現在[げんざい]の一覧[いちらん]には含[ふく]まれておりません。必要[ひつよう]な場合[ばあい]は、工数[こうすう]への影響[えいきょう]を確認[かくにん]のうえ、改[あらた]めてご相談[そうだん]させてください。",
+            "vi": "Tài liệu hướng dẫn thao tác chưa có trong danh sách hiện tại. Trường hợp cần, xin cho tôi kiểm tra ảnh hưởng tới công số rồi trao đổi lại."
+          },
+          {
+            "role": "T",
+            "jp": "承知[しょうち]しました。必要[ひつよう]かどうか、社内[しゃない]で確認[かくにん]します。",
+            "vi": "Tôi hiểu. Có cần hay không tôi sẽ xác nhận trong nội bộ."
+          },
+          {
+            "role": "M",
+            "jp": "ありがとうございます。本日[ほんじつ]確認[かくにん]した担当範囲[たんとうはんい]と、未決定[みけってい]の2点[てん]は、メールでお送[おく]りいたします。",
+            "vi": "Xin cảm ơn. Phạm vi phụ trách đã xác nhận hôm nay và 2 điểm chưa quyết, tôi sẽ gửi qua mail."
+          }
+        ],
+        "notes": [
+          "ミン không nhận 受入テスト, và lý do đưa ra thuộc về bản chất của công đoạn (khách phán đoán có dùng được trong nghiệp vụ không), không phải “hợp đồng không ghi”. Ngay sau đó là 「ただ、弊社も…」 nêu ba việc bên mình vẫn hỗ trợ.",
+          "〜という認識でおります nêu cách hiểu của phía mình như một nhận thức có thể được đính chính, mềm hơn nhiều so với 〜です.",
+          "Với データ移行, ミン không nhận mà cũng không đẩy: nói thật là chưa quyết, nêu sẽ kiểm tra gì và hẹn ngày đưa phương án.",
+          "Việc phát sinh (操作マニュアル) được trả lời đúng theo hợp đồng ラボ型 đã học ở B01: xem ảnh hưởng tới công số rồi bàn, không nhận ngay và không từ chối ngay."
+        ]
+      },
+      {
+        "id": "B02-D3",
+        "title": "承認前の着手についての相談",
+        "situation": "Cuối tháng 3, trong buổi họp định kỳ. Việc duyệt 基本設計書 phía khách bị chậm vì phòng nhân sự chưa xem xong 2 trong 5 chức năng. 田中さん đề nghị cứ bắt đầu 詳細設計 cho tất cả để giữ ngày release.",
+        "roles": [
+          {
+            "key": "T",
+            "name": "田中（あおぞら商事・担当者）",
+            "short": "田中"
+          },
+          {
+            "key": "M",
+            "name": "ミン（VNテック・ブリッジSE）",
+            "short": "ミン"
+          }
+        ],
+        "you": "M",
+        "lines": [
+          {
+            "role": "T",
+            "jp": "基本設計書[きほんせっけいしょ]のレビューですが、人事部[じんじぶ]の確認[かくにん]が遅[おく]れていて、あと1週間[しゅうかん]ほどかかりそうです。",
+            "vi": "Về việc review tài liệu thiết kế cơ bản, phòng nhân sự xem chậm nên có vẻ cần thêm khoảng 1 tuần nữa."
+          },
+          {
+            "role": "M",
+            "jp": "状況[じょうきょう]を共有[きょうゆう]いただきありがとうございます。現在[げんざい]、5機能[きのう]のうち3機能[きのう]がご承認[しょうにん]済[ず]みで、残[のこ]りは休暇[きゅうか]申請[しんせい]と月次[げつじ]集計[しゅうけい]の2機能[きのう]という認識[にんしき]でよろしいでしょうか。",
+            "vi": "Cảm ơn anh đã chia sẻ tình hình. Hiện tại trong 5 chức năng thì 3 chức năng đã được duyệt, còn lại là 2 chức năng xin nghỉ phép và tổng hợp tháng, tôi hiểu như vậy có đúng không ạ?"
+          },
+          {
+            "role": "T",
+            "jp": "はい、そのとおりです。ただ、リリース日[び]は動[うご]かせないので、詳細設計[しょうさいせっけい]は予定[よてい]どおり全[すべ]て始[はじ]めてもらえませんか。",
+            "vi": "Vâng, đúng vậy. Có điều ngày phát hành không dời được, nên bên anh cứ bắt đầu toàn bộ thiết kế chi tiết theo kế hoạch được không?"
+          },
+          {
+            "role": "M",
+            "jp": "ご承認[しょうにん]済[ず]みの3機能[きのう]は、予定[よてい]どおり4月[がつ]1日[ついたち]から着手[ちゃくしゅ]いたします。一方[いっぽう]、残[のこ]りの2機能[きのう]は、基本設計[きほんせっけい]に変更[へんこう]が入[はい]りますと、詳細設計[しょうさいせっけい]と製造[せいぞう]の両方[りょうほう]で手戻[てもど]りが発生[はっせい]いたします。",
+            "vi": "3 chức năng đã được duyệt thì chúng tôi sẽ bắt tay vào từ ngày 1 tháng 4 đúng kế hoạch. Còn 2 chức năng còn lại, nếu thiết kế cơ bản có thay đổi thì sẽ phát sinh việc làm lại ở cả thiết kế chi tiết lẫn viết chương trình."
+          },
+          {
+            "role": "T",
+            "jp": "1週間[しゅうかん]待[ま]つと、全体[ぜんたい]のスケジュールは遅[おく]れますか。",
+            "vi": "Nếu chờ 1 tuần thì lịch tổng thể có trễ không?"
+          },
+          {
+            "role": "M",
+            "jp": "ご承認[しょうにん]済[ず]みの3機能[きのう]から先[さき]に進[すす]めますので、1週間[しゅうかん]であれば全体[ぜんたい]への影響[えいきょう]はございません。ただ、4月[がつ]8日[ようか]を過[す]ぎますと、結合[けつごう]テストの開始[かいし]が遅[おく]れる見込[みこ]みです。",
+            "vi": "Vì chúng tôi tiến hành trước từ 3 chức năng đã duyệt, nên nếu là 1 tuần thì không ảnh hưởng tới tổng thể. Tuy nhiên nếu quá ngày 8 tháng 4 thì dự kiến việc bắt đầu test tích hợp sẽ bị trễ."
+          },
+          {
+            "role": "T",
+            "jp": "では、4月[がつ]8日[ようか]までに承認[しょうにん]できるよう、人事部[じんじぶ]に依頼[いらい]します。",
+            "vi": "Vậy tôi sẽ nhờ phòng nhân sự để kịp duyệt trước ngày 8 tháng 4."
+          },
+          {
+            "role": "M",
+            "jp": "ありがとうございます。もし月次[げつじ]集計[しゅうけい]だけでも先[さき]に確定[かくてい]できましたら、ご承認[しょうにん]をいただき次第[しだい]、着手[ちゃくしゅ]いたします。",
+            "vi": "Xin cảm ơn. Nếu chỉ riêng phần tổng hợp tháng chốt trước được thì ngay khi nhận được phê duyệt chúng tôi sẽ bắt tay vào."
+          },
+          {
+            "role": "T",
+            "jp": "わかりました。集計[しゅうけい]のほうを優先[ゆうせん]してもらいます。",
+            "vi": "Tôi hiểu rồi. Tôi sẽ nhờ họ ưu tiên phần tổng hợp."
+          },
+          {
+            "role": "M",
+            "jp": "承知[しょうち]いたしました。本日[ほんじつ]の内容[ないよう]は、承認[しょうにん]の期限[きげん]とあわせて議事録[ぎじろく]に記載[きさい]いたします。",
+            "vi": "Tôi đã hiểu. Nội dung hôm nay tôi sẽ ghi vào biên bản họp cùng với hạn phê duyệt."
+          }
+        ],
+        "notes": [
+          "Trước khi trả lời đề nghị, ミン xác nhận lại hiện trạng bằng con số (5 chức năng, 3 đã duyệt) để hai bên chắc chắn đang nói về cùng một thứ.",
+          "Câu trả lời có ba phần: phần làm được ngay, phần phải chờ kèm lý do (手戻り ở cả 詳細設計 lẫn 製造), và hạn chót kèm hậu quả. Không có chữ “không” nào.",
+          "〜次第 dùng để hứa một hành động ngay sau một điều kiện mà chưa biết ngày: ご承認をいただき次第、着手いたします.",
+          "Hạn duyệt do chính khách nêu ra được ghi vào 議事録: đây là cách nhắc việc lịch sự nhất."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "id": "B02-S1",
+        "title": "Khách dùng chữ viết tắt bạn không chắc nghĩa",
+        "context": "Trong buổi họp định kỳ, 田中さん hỏi: 「PTの結果[けっか]は、いつ頃[ごろ]いただけますか。」 Tài liệu của VNテック không có công đoạn nào tên PT. Bạn biết PT có nơi là test từng chương trình, có nơi là test tổng hợp.",
+        "approach": [
+          "Không đoán theo cách hiểu của mình rồi trả lời luôn một ngày.",
+          "Hỏi lại bằng tên đầy đủ, đưa sẵn hai khả năng để khách chỉ cần chọn.",
+          "Trả lời theo tên công đoạn trong lịch của dự án.",
+          "Sau họp, ghi cách gọi của khách vào bảng thuật ngữ để lần sau không phải hỏi lại."
+        ],
+        "model": [
+          {
+            "jp": "恐[おそ]れ入[い]りますが、PTとおっしゃいますのは、単体[たんたい]テストのことでしょうか。それとも総合[そうごう]テストのことでしょうか。",
+            "vi": "Xin lỗi, PT mà anh nói là test đơn vị, hay là test tổng hợp ạ?"
+          },
+          {
+            "jp": "ありがとうございます。総合[そうごう]テストの結果[けっか]でしたら、8月末[がつまつ]までに報告書[ほうこくしょ]を提出[ていしゅつ]いたします。",
+            "vi": "Cảm ơn anh. Nếu là kết quả test tổng hợp thì chúng tôi sẽ nộp báo cáo trước cuối tháng 8."
+          }
+        ],
+        "avoid": [
+          {
+            "jp": "PTは来週[らいしゅう]終[お]わります。",
+            "why": "Trả lời khi chưa biết PT là công đoạn nào. Nếu khách đang hỏi về 総合テスト thì bạn vừa hứa một ngày sai hoàn toàn."
+          },
+          {
+            "jp": "PTは何[なん]ですか。",
+            "why": "Cộc lốc, và không cho khách biết bạn đang phân vân giữa những nghĩa nào."
+          }
+        ]
+      },
+      {
+        "id": "B02-S2",
+        "title": "Khách hỏi: 基本設計 đã xong chưa?",
+        "context": "Cuối tháng 3, 佐藤部長 hỏi trong buổi họp: 「基本設計[きほんせっけい]はもう終[お]わりましたか。」 Đội đã nộp đủ tài liệu của 5 chức năng, nhưng khách mới duyệt 3; 2 chức năng còn lại đang chờ phòng nhân sự xem.",
+        "approach": [
+          "Không trả lời はい chỉ vì đội đã nộp hết.",
+          "Tách rõ hai trạng thái: đã nộp và đã được duyệt.",
+          "Nêu con số và việc còn lại, đang nằm ở đâu.",
+          "Nói luôn cần gì, trước khi nào, để không ảnh hưởng công đoạn sau."
+        ],
+        "model": [
+          {
+            "jp": "基本設計書[きほんせっけいしょ]は5機能[きのう]とも提出[ていしゅつ]済[ず]みです。そのうち3機能[きのう]をご承認[しょうにん]いただいており、残[のこ]りの2機能[きのう]は人事部[じんじぶ]のご担当者[たんとうしゃ]様[さま]にご確認[かくにん]いただいているところです。",
+            "vi": "Tài liệu thiết kế cơ bản của cả 5 chức năng đã nộp. Trong đó 3 chức năng đã được phê duyệt, 2 chức năng còn lại đang được phòng nhân sự xem."
+          },
+          {
+            "jp": "4月[がつ]8日[ようか]までにご承認[しょうにん]をいただければ、全体[ぜんたい]のスケジュールへの影響[えいきょう]はございません。",
+            "vi": "Nếu nhận được phê duyệt trước ngày 8 tháng 4 thì không ảnh hưởng tới lịch tổng thể."
+          }
+        ],
+        "avoid": [
+          {
+            "jp": "はい、終[お]わりました。",
+            "why": "Với khách, xong nghĩa là đã duyệt. Khi 佐藤部長 biết còn 2 chức năng chưa duyệt, câu này thành báo cáo sai."
+          },
+          {
+            "jp": "まだ終[お]わっていません。お客様[きゃくさま]の確認[かくにん]が遅[おく]れています。",
+            "why": "Đúng sự thật nhưng nghe như đổ lỗi cho 田中さん trước mặt sếp của anh ấy, lại không nêu con số và không nêu cần gì."
+          }
+        ]
+      },
+      {
+        "id": "B02-S3",
+        "title": "Khách bảo bỏ 詳細設計書 cho nhanh",
+        "context": "佐藤部長 muốn rút ngắn lịch: 「詳細設計書[しょうさいせっけいしょ]は作[つく]らなくて結構[けっこう]です。その分[ぶん]、早[はや]く作[つく]ってもらえませんか。」 Trong danh mục đã thống nhất, 詳細設計書 là một sản phẩm bàn giao.",
+        "approach": [
+          "Không đồng ý ngay và cũng không từ chối ngay: đây là thay đổi danh mục sản phẩm bàn giao.",
+          "Hỏi điều quyết định câu trả lời: sau release ai bảo trì, và người đó có cần tài liệu này không.",
+          "Đề xuất phương án ở giữa: giữ phần cần cho bảo trì, lược phần còn lại.",
+          "Mang về tính xem rút được bao nhiêu thời gian, trả lời có hạn và chốt bằng văn bản."
+        ],
+        "model": [
+          {
+            "jp": "承知[しょうち]いたしました。一点[いってん]確認[かくにん]させてください。リリース後[ご]の保守[ほしゅ]で、詳細設計書[しょうさいせっけいしょ]をご利用[りよう]になるご予定[よてい]はございますでしょうか。",
+            "vi": "Tôi đã hiểu. Xin cho tôi xác nhận một điểm. Trong việc bảo trì sau khi phát hành, anh chị có dự định dùng tài liệu thiết kế chi tiết không ạ?"
+          },
+          {
+            "jp": "全[すべ]てをなくすのではなく、集計[しゅうけい]のルールなど保守[ほしゅ]に必要[ひつよう]な部分[ぶぶん]に絞[しぼ]って作成[さくせい]する案[あん]はいかがでしょうか。短縮[たんしゅく]できる期間[きかん]を確認[かくにん]のうえ、明日[あす]までにご回答[かいとう]いたします。",
+            "vi": "Thay vì bỏ toàn bộ, phương án chỉ soạn những phần cần cho bảo trì như quy tắc tổng hợp thì anh thấy thế nào ạ? Tôi sẽ kiểm tra khoảng thời gian rút ngắn được rồi trả lời trước ngày mai."
+          }
+        ],
+        "avoid": [
+          {
+            "jp": "分[わ]かりました。作[つく]りません。",
+            "why": "Tự ý bỏ một sản phẩm bàn giao chỉ theo lời nói miệng. Khi bảo trì gặp khó, khách sẽ hỏi vì sao không có tài liệu."
+          },
+          {
+            "jp": "詳細設計書[しょうさいせっけいしょ]がないと開発[かいはつ]できません。",
+            "why": "Không hẳn đúng, và đóng luôn cửa trao đổi trong khi mục tiêu của khách (nhanh hơn) là chính đáng."
+          }
+        ]
+      },
+      {
+        "id": "B02-S4",
+        "title": "Khách muốn cắt thời gian test để release sớm",
+        "context": "Tháng 6, 佐藤部長 nói: 「10月[がつ]ではなく9月[がつ]にリリースしたいので、総合[そうごう]テストを半分[はんぶん]にできませんか。」",
+        "approach": [
+          "Ghi nhận mục tiêu của khách (release sớm) trước khi nói tới rủi ro.",
+          "Giải thích mức test đó bắt loại lỗi nào: cắt 総合テスト thì lỗi về yêu cầu sẽ lộ ở 受入テスト hoặc khi chạy thật.",
+          "Đưa phương án khác đạt cùng mục tiêu: release theo giai đoạn với ít chức năng hơn.",
+          "Không tự quyết tại chỗ: bàn với PM rồi trả lời có hạn."
+        ],
+        "model": [
+          {
+            "jp": "9月[がつ]のリリースをご希望[きぼう]とのこと、承知[しょうち]いたしました。",
+            "vi": "Việc anh muốn phát hành vào tháng 9, tôi đã nắm được."
+          },
+          {
+            "jp": "ただ、総合[そうごう]テストはシステム全体[ぜんたい]が要件[ようけん]を満[み]たしているかを確認[かくにん]する工程[こうてい]ですので、短縮[たんしゅく]しますと、不具合[ふぐあい]が本番[ほんばん]で見[み]つかるおそれがございます。",
+            "vi": "Tuy nhiên, test tổng hợp là công đoạn kiểm tra cả hệ thống có đáp ứng yêu cầu hay không, nên nếu rút ngắn thì e rằng lỗi sẽ bị phát hiện khi đã chạy thật."
+          },
+          {
+            "jp": "時期[じき]を優先[ゆうせん]される場合[ばあい]は、機能[きのう]を絞[しぼ]って段階的[だんかいてき]にリリースする案[あん]を、PMのフォンと検討[けんとう]のうえ、今週中[こんしゅうちゅう]にご提案[ていあん]いたします。",
+            "vi": "Trường hợp anh ưu tiên thời điểm, tôi sẽ bàn với PM Phong rồi trong tuần này đề xuất phương án thu hẹp chức năng và phát hành theo từng giai đoạn."
+          }
+        ],
+        "avoid": [
+          {
+            "jp": "テストを減[へ]らすのは無理[むり]です。",
+            "why": "Từ chối thẳng, không lý do, không phương án. Khách chỉ nghe thấy bên phát triển không chịu hợp tác."
+          },
+          {
+            "jp": "分[わ]かりました。半分[はんぶん]にします。",
+            "why": "Nhận một thay đổi về chất lượng và lịch mà không điều tra, không hỏi PM. Lỗi lọt ra khi chạy thật sẽ được nhớ là lỗi của bên phát triển."
+          }
+        ]
+      }
+    ],
+    "mails": [
+      {
+        "id": "B02-M1",
+        "title": "開発工程と担当範囲のご確認 — Mail xác nhận công đoạn và phạm vi phụ trách sau buổi họp",
+        "situation": "Sau buổi họp soát phạm vi với 田中さん (hội thoại 2), ngay trong ngày bạn gửi mail ghi lại phạm vi phụ trách theo từng công đoạn và hai việc chưa quyết, CC cho 佐藤部長 và PM フォン.",
+        "subject": "【勤怠[きんたい]管理[かんり]システム刷新[さっしん]】開発[かいはつ]工程[こうてい]と担当範囲[たんとうはんい]のご確認[かくにん]",
+        "subjectVi": "[Làm mới hệ thống quản lý chấm công] Xác nhận công đoạn phát triển và phạm vi phụ trách",
+        "body": [
+          {
+            "jp": "株式会社[かぶしきがいしゃ]あおぞら商事[しょうじ]　情報[じょうほう]システム部[ぶ]　田中[たなか]様[さま]",
+            "vi": "Kính gửi anh Tanaka, phòng Hệ thống thông tin, công ty Aozora Shoji"
+          },
+          {
+            "jp": "いつもお世話[せわ]になっております。VNテックのミンでございます。",
+            "vi": "Cảm ơn anh luôn giúp đỡ. Tôi là Minh của VN Tech."
+          },
+          {
+            "jp": "本日[ほんじつ]はお打[う]ち合[あ]わせのお時間[じかん]をいただき、ありがとうございました。",
+            "vi": "Cảm ơn anh hôm nay đã dành thời gian cho buổi họp."
+          },
+          {
+            "jp": "本日[ほんじつ]確認[かくにん]した工程[こうてい]ごとの担当範囲[たんとうはんい]を、下記[かき]のとおりお送[おく]りいたします。",
+            "vi": "Tôi xin gửi phạm vi phụ trách theo từng công đoạn đã xác nhận hôm nay như dưới đây."
+          },
+          {
+            "jp": "・要件定義[ようけんていぎ]：貴社[きしゃ]が主担当[しゅたんとう]、弊社[へいしゃ]は支援[しえん]（要件定義書[ようけんていぎしょ]の作成[さくせい]支援[しえん]）",
+            "vi": "・Định nghĩa yêu cầu: quý công ty phụ trách chính, công ty chúng tôi hỗ trợ (hỗ trợ soạn tài liệu định nghĩa yêu cầu)"
+          },
+          {
+            "jp": "・基本設計[きほんせっけい]〜総合[そうごう]テスト：弊社[へいしゃ]が主担当[しゅたんとう]、貴社[きしゃ]にてレビューとご承認[しょうにん]",
+            "vi": "・Thiết kế cơ bản đến test tổng hợp: công ty chúng tôi phụ trách chính, quý công ty review và phê duyệt"
+          },
+          {
+            "jp": "・受入[うけいれ]テスト：貴社[きしゃ]が主担当[しゅたんとう]、弊社[へいしゃ]は支援[しえん]（環境[かんきょう]の準備[じゅんび]、ご質問[しつもん]への回答[かいとう]、不具合[ふぐあい]の修正[しゅうせい]）",
+            "vi": "・Test nghiệm thu: quý công ty phụ trách chính, công ty chúng tôi hỗ trợ (chuẩn bị môi trường, trả lời câu hỏi, sửa lỗi)"
+          },
+          {
+            "jp": "・リリース：弊社[へいしゃ]が作業[さぎょう]を実施[じっし]、貴社[きしゃ]にて実施[じっし]のご承認[しょうにん]",
+            "vi": "・Phát hành: công ty chúng tôi thực hiện thao tác, quý công ty phê duyệt việc thực hiện"
+          },
+          {
+            "jp": "また、次[つぎ]の2点[てん]は未決定[みけってい]のため、課題[かだい]として管理[かんり]いたします。",
+            "vi": "Ngoài ra, 2 điểm sau chưa quyết nên chúng tôi sẽ quản lý như vấn đề cần giải quyết."
+          },
+          {
+            "jp": "・データ移行[いこう]の担当[たんとう]：今週[こんしゅう]金曜日[きんようび]までに、弊社[へいしゃ]の案[あん]をご提示[ていじ]いたします。",
+            "vi": "・Bên phụ trách chuyển dữ liệu: trước thứ Sáu tuần này, chúng tôi sẽ trình phương án của phía chúng tôi."
+          },
+          {
+            "jp": "・操作[そうさ]マニュアル：必要[ひつよう]かどうか、貴社[きしゃ]にてご確認[かくにん]をお願[ねが]いいたします。",
+            "vi": "・Tài liệu hướng dẫn thao tác: xin quý công ty xác nhận có cần hay không."
+          },
+          {
+            "jp": "内容[ないよう]に相違[そうい]や抜[ぬ]け漏[も]れがございましたら、ご指摘[してき]いただけますと幸[さいわ]いです。",
+            "vi": "Nếu nội dung có chỗ nào khác hoặc bị bỏ sót, rất mong anh chỉ ra giúp."
+          },
+          {
+            "jp": "引[ひ]き続[つづ]きよろしくお願[ねが]いいたします。",
+            "vi": "Mong tiếp tục nhận được sự hợp tác của anh."
+          },
+          {
+            "jp": "VNテック　ブリッジSE　ミン",
+            "vi": "VN Tech, BrSE Minh (phần chữ ký)"
+          }
+        ],
+        "writtenOnly": [
+          {
+            "jp": "貴社[きしゃ]",
+            "spoken": "御社[おんしゃ]"
+          },
+          {
+            "jp": "下記[かき]のとおりお送[おく]りいたします。",
+            "spoken": "次[つぎ]のとおりご説明[せつめい]いたします。",
+            "note": "下記 chỉ phần viết ở bên dưới nên không dùng khi nói"
+          },
+          {
+            "jp": "ご指摘[してき]いただけますと幸[さいわ]いです。",
+            "spoken": "ご指摘[してき]いただけますでしょうか。"
+          }
+        ],
+        "points": [
+          "Mail sau buổi họp soát phạm vi có ba phần: điều đã thống nhất, điều chưa quyết, và lời mời đính chính. Phần chưa quyết quan trọng không kém phần đã thống nhất.",
+          "Mỗi công đoạn một dòng, cùng một khuôn: công đoạn：ai phụ trách chính、bên còn lại làm gì. Khách soát bằng mắt trong vài giây.",
+          "Việc chưa quyết luôn kèm ai làm bước tiếp theo và trước khi nào; nếu không, nó sẽ nằm nguyên tới sát ngày release.",
+          "Trong mail dùng 貴社, không dùng 御社. 「貴社にて」 là cách viết trang trọng của 「貴社で」.",
+          "Gửi trong ngày, CC cho người có quyền quyết định của cả hai phía, vì phạm vi phụ trách liên quan tới công số và hợp đồng."
+        ]
+      },
+      {
+        "id": "B02-M2",
+        "title": "基本設計書のレビュー依頼 — Mail nộp tài liệu thiết kế cơ bản và xin review",
+        "situation": "Giữa tháng 2, 基本設計書 của chức năng 打刻 (chấm công vào ra) đã qua review nội bộ. Bạn gửi cho 田中さん, xin review trong 5 ngày làm việc và nói rõ bước tiếp theo.",
+        "subject": "【勤怠[きんたい]管理[かんり]システム刷新[さっしん]】基本設計書[きほんせっけいしょ]（打刻[だこく]機能[きのう]）レビューのお願[ねが]い",
+        "subjectVi": "[Làm mới hệ thống quản lý chấm công] Xin review tài liệu thiết kế cơ bản (chức năng chấm công)",
+        "body": [
+          {
+            "jp": "株式会社[かぶしきがいしゃ]あおぞら商事[しょうじ]　情報[じょうほう]システム部[ぶ]　田中[たなか]様[さま]",
+            "vi": "Kính gửi anh Tanaka, phòng Hệ thống thông tin, công ty Aozora Shoji"
+          },
+          {
+            "jp": "いつもお世話[せわ]になっております。VNテックのミンでございます。",
+            "vi": "Cảm ơn anh luôn giúp đỡ. Tôi là Minh của VN Tech."
+          },
+          {
+            "jp": "打刻[だこく]機能[きのう]の基本設計書[きほんせっけいしょ]が完成[かんせい]しましたので、添付[てんぷ]にてお送[おく]りいたします。",
+            "vi": "Tài liệu thiết kế cơ bản của chức năng chấm công đã hoàn thành nên tôi xin gửi kèm theo mail này."
+          },
+          {
+            "jp": "お忙[いそが]しいところ恐[おそ]れ入[い]りますが、2月[がつ]20日[はつか]までにレビューをお願[ねが]いできますでしょうか。",
+            "vi": "Xin lỗi làm phiền lúc anh bận, anh có thể review giúp trước ngày 20 tháng 2 được không ạ?"
+          },
+          {
+            "jp": "特[とく]にご確認[かくにん]いただきたい点[てん]は、次[つぎ]の2点[てん]です。",
+            "vi": "Những điểm đặc biệt mong anh xem là 2 điểm sau."
+          },
+          {
+            "jp": "・打刻[だこく]の修正[しゅうせい]ができる期間[きかん]（3章[しょう]）",
+            "vi": "・Khoảng thời gian được phép sửa chấm công (chương 3)"
+          },
+          {
+            "jp": "・打刻[だこく]漏[も]れがあった場合[ばあい]の表示[ひょうじ]（4章[しょう]）",
+            "vi": "・Cách hiển thị khi có trường hợp quên chấm công (chương 4)"
+          },
+          {
+            "jp": "ご指摘[してき]は、同[おな]じファイルの「レビュー記録[きろく]」シートにご記入[きにゅう]いただけますと幸[さいわ]いです。",
+            "vi": "Các nhận xét, rất mong anh ghi vào sheet “Ghi nhận review” trong cùng file."
+          },
+          {
+            "jp": "ご承認[しょうにん]をいただき次第[しだい]、詳細設計[しょうさいせっけい]に着手[ちゃくしゅ]いたします。",
+            "vi": "Ngay sau khi nhận được phê duyệt, chúng tôi sẽ bắt tay vào thiết kế chi tiết."
+          },
+          {
+            "jp": "なお、2月[がつ]20日[はつか]を過[す]ぎますと、詳細設計[しょうさいせっけい]の開始[かいし]に影響[えいきょう]が出[で]る見込[みこ]みです。難[むずか]しい場合[ばあい]は、事前[じぜん]にお知[し]らせいただけますでしょうか。",
+            "vi": "Ngoài ra, nếu quá ngày 20 tháng 2 thì dự kiến sẽ ảnh hưởng tới việc bắt đầu thiết kế chi tiết. Trường hợp khó kịp, anh có thể báo trước giúp được không ạ?"
+          },
+          {
+            "jp": "何卒[なにとぞ]よろしくお願[ねが]いいたします。",
+            "vi": "Rất mong nhận được sự giúp đỡ của anh."
+          },
+          {
+            "jp": "VNテック　ブリッジSE　ミン",
+            "vi": "VN Tech, BrSE Minh (phần chữ ký)"
+          }
+        ],
+        "writtenOnly": [
+          {
+            "jp": "添付[てんぷ]にてお送[おく]りいたします。",
+            "spoken": "後[のち]ほどメールでお送[おく]りいたします。",
+            "note": "khi nói trong buổi họp rằng mình sẽ gửi file"
+          },
+          {
+            "jp": "ご記入[きにゅう]いただけますと幸[さいわ]いです。",
+            "spoken": "ご記入[きにゅう]いただけますでしょうか。"
+          }
+        ],
+        "points": [
+          "Mail xin review phải trả lời sẵn bốn câu hỏi của người nhận: xem cái gì, trước khi nào, xem kỹ chỗ nào, ghi nhận xét vào đâu.",
+          "Nêu rõ 2 điểm cần khách quyết định giúp khách dùng thời gian vào đúng chỗ, và giảm khả năng tài liệu được duyệt mà chưa ai đọc phần khó.",
+          "Câu 「ご承認をいただき次第、詳細設計に着手いたします」 cho khách thấy việc duyệt của họ nằm trên đường đi của dự án.",
+          "Hậu quả của việc quá hạn được viết bằng 〜見込みです (dự kiến), giọng trung tính, và đi kèm một lối ra: nếu khó thì báo trước.",
+          "Hạn ghi bằng ngày cụ thể với までに, không viết 「今週中」 hay 「なるべく早く」."
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "id": "B02-Q01",
+        "type": "choice",
+        "question": "Cách đọc đúng của 「工程」 là gì?",
+        "options": [
+          "こうほど",
+          "こうてい",
+          "くてい",
+          "こうじょう"
+        ],
+        "answer": 1,
+        "explain": "工程 (こうてい): công đoạn. Đừng nhầm với 行程 (cũng đọc こうてい, nghĩa là hành trình) và 工場 (こうじょう, nhà máy)."
+      },
+      {
+        "id": "B02-Q02",
+        "type": "choice",
+        "question": "Cách đọc đúng của 「手戻り」 là gì?",
+        "options": [
+          "しゅれい",
+          "てかえり",
+          "てもどり",
+          "てなおし"
+        ],
+        "answer": 2,
+        "explain": "手戻り (てもどり): việc phải quay lại làm lại phần của công đoạn trước. 手直し (てなおし) là sửa lại chút ít, nghĩa nhẹ hơn nhiều."
+      },
+      {
+        "id": "B02-Q03",
+        "type": "choice",
+        "question": "Trong V字モデル, mức test nào đối chiếu với 基本設計書?",
+        "options": [
+          "単体テスト",
+          "結合テスト",
+          "総合テスト",
+          "受入テスト"
+        ],
+        "answer": 1,
+        "explain": "詳細設計 ⇔ 単体テスト, 基本設計 ⇔ 結合テスト, 要件定義 ⇔ 総合テスト. 受入テスト là bên đặt hàng xác nhận theo nhu cầu nghiệp vụ."
+      },
+      {
+        "id": "B02-Q04",
+        "type": "choice",
+        "question": "Mức test nào về nguyên tắc do bên đặt hàng thiết kế, thực hiện và phán định?",
+        "options": [
+          "単体テスト",
+          "結合テスト",
+          "総合テスト",
+          "受入テスト"
+        ],
+        "answer": 3,
+        "explain": "受入テスト là lúc bên đặt hàng phán đoán hệ thống có dùng được trong nghiệp vụ hay không. Bên phát triển hỗ trợ: môi trường, trả lời câu hỏi, sửa lỗi."
+      },
+      {
+        "id": "B02-Q05",
+        "type": "choice",
+        "question": "Khách nói 「上流工程からお願いしたい」. Họ muốn bên bạn tham gia từ đâu?",
+        "options": [
+          "製造・単体テスト",
+          "結合テスト",
+          "要件定義・基本設計",
+          "運用・保守"
+        ],
+        "answer": 2,
+        "explain": "上流工程 là các công đoạn đầu, nơi quyết định làm cái gì. Vì ranh giới mỗi công ty một khác, vẫn nên hỏi lại cụ thể là từ 要件定義 hay từ 基本設計."
+      },
+      {
+        "id": "B02-Q06",
+        "type": "choice",
+        "question": "Theo スクラムガイド bản 2020, một スプリント dài bao lâu?",
+        "options": [
+          "Đúng 1 tuần",
+          "Đúng 2 tuần",
+          "Độ dài cố định, không quá 1 tháng",
+          "Tùy khối lượng việc của từng vòng"
+        ],
+        "answer": 2,
+        "explain": "Sprint có độ dài cố định, trong vòng 1 tháng. 2 tuần là lựa chọn phổ biến chứ không phải quy định."
+      },
+      {
+        "id": "B02-Q07",
+        "type": "choice",
+        "question": "「完成の定義」 dùng để làm gì?",
+        "options": [
+          "Quy định ngày kết thúc dự án",
+          "Mô tả trạng thái mà phần việc phải đạt để được coi là xong",
+          "Liệt kê các chức năng sẽ làm trong sprint",
+          "Quy định ai là người phê duyệt"
+        ],
+        "answer": 1,
+        "explain": "完成の定義 mô tả trạng thái đạt chuẩn chất lượng của sản phẩm. Phần chưa đạt thì không được release và không được đem ra スプリントレビュー."
+      },
+      {
+        "id": "B02-Q08",
+        "type": "choice",
+        "question": "「ご承認をいただいた＿＿、次の工程に進みます。」 Chọn từ phù hợp nhất.",
+        "options": [
+          "うえで",
+          "うえに",
+          "ところ",
+          "ばかりで"
+        ],
+        "answer": 0,
+        "explain": "〜たうえで: sau khi làm xong việc đó rồi mới… 〜たうえに nghĩa là “đã… lại còn…”, hoàn toàn khác."
+      },
+      {
+        "id": "B02-Q09",
+        "type": "choice",
+        "question": "「基本設計書は2月20日＿＿提出いたします。」 Chọn từ đúng.",
+        "options": [
+          "まで",
+          "までに",
+          "までで",
+          "にまで"
+        ],
+        "answer": 1,
+        "explain": "Nộp là hành động xảy ra một lần trước hạn nên dùng までに. まで dùng cho việc kéo dài suốt tới thời điểm đó."
+      },
+      {
+        "id": "B02-Q10",
+        "type": "choice",
+        "question": "Trong tên công đoạn, từ nào thay được cho 「製造」?",
+        "options": [
+          "生産",
+          "実装",
+          "設計",
+          "納品"
+        ],
+        "answer": 1,
+        "explain": "製造 và 実装 đều chỉ công đoạn viết chương trình. 生産 là sản xuất hàng hóa, không dùng cho công đoạn phần mềm."
+      },
+      {
+        "id": "B02-Q11",
+        "type": "choice",
+        "question": "Đội đã gửi đủ 基本設計書, khách chưa trả lời. Báo cáo nào đúng nhất?",
+        "options": [
+          "基本設計は完了しました。",
+          "基本設計書は提出済みで、現在ご承認をお待ちしております。",
+          "基本設計はまだです。",
+          "基本設計はお客様のせいで遅れています。"
+        ],
+        "answer": 1,
+        "explain": "Tách “đã nộp” với “đã được duyệt”. Công đoạn chỉ hoàn thành khi sản phẩm được duyệt."
+      },
+      {
+        "id": "B02-Q12",
+        "type": "choice",
+        "question": "Khách nhờ một việc không nằm trong phạm vi đã thống nhất. Câu mở đầu nào phù hợp nhất?",
+        "options": [
+          "それは弊社の仕事ではありません。",
+          "契約にないので、できません。",
+          "恐れ入りますが、そちらは今回の対象外となっております。",
+          "はい、すぐに対応いたします。"
+        ],
+        "answer": 2,
+        "explain": "Nêu sự thật bằng クッション言葉 và 〜となっております, sau đó nói tiếp cách đưa việc đó vào: 工数への影響を確認のうえ、改めてご相談させてください."
+      },
+      {
+        "id": "B02-Q13",
+        "type": "choice",
+        "question": "Khách hỏi 「PTはいつからですか」 và bạn không chắc PT là công đoạn nào. Nên làm gì?",
+        "options": [
+          "Trả lời theo lịch 単体テスト vì PT thường là test chương trình",
+          "Trả lời theo lịch 総合テスト vì PT thường là Product Test",
+          "Hỏi lại PT là 単体テスト hay 総合テスト rồi mới trả lời",
+          "Nói rằng dự án không có công đoạn PT"
+        ],
+        "answer": 2,
+        "explain": "Chữ viết tắt công đoạn khác nhau theo công ty. Hỏi lại bằng tên đầy đủ, đưa sẵn các khả năng để khách chỉ cần chọn."
+      },
+      {
+        "id": "B02-Q14",
+        "type": "write",
+        "prompt": "Nói với khách: “Việc phát triển tiến hành theo thứ tự: định nghĩa yêu cầu, thiết kế, viết chương trình, test, phát hành.”",
+        "answer": "開発[かいはつ]は、要件定義[ようけんていぎ]、設計[せっけい]、製造[せいぞう]、テスト、リリースの順[じゅん]に進[すす]めます。"
+      },
+      {
+        "id": "B02-Q15",
+        "type": "write",
+        "prompt": "Nói với khách: “Phạm vi phụ trách của công ty chúng tôi là từ thiết kế cơ bản đến test tổng hợp.”",
+        "answer": "弊社[へいしゃ]の担当範囲[たんとうはんい]は、基本設計[きほんせっけい]から総合[そうごう]テストまでとなっております。"
+      },
+      {
+        "id": "B02-Q16",
+        "type": "write",
+        "prompt": "Trong buổi họp, xác nhận với khách: “Chúng tôi đang hiểu là test nghiệm thu do quý công ty phụ trách, như vậy có đúng không ạ?”",
+        "answer": "受入[うけいれ]テストは御社[おんしゃ]のご担当[たんとう]という認識[にんしき]でおりますが、よろしいでしょうか。",
+        "explain": "Đây là câu nói nên dùng 御社. Khi viết mail, đổi thành 貴社."
+      },
+      {
+        "id": "B02-Q17",
+        "type": "write",
+        "prompt": "Nói với khách: “Ngay sau khi nhận được phê duyệt, chúng tôi sẽ bắt tay vào thiết kế chi tiết.”",
+        "answer": "ご承認[しょうにん]をいただき次第[しだい]、詳細設計[しょうさいせっけい]に着手[ちゃくしゅ]いたします。"
+      },
+      {
+        "id": "B02-Q18",
+        "type": "write",
+        "prompt": "Hỏi khách: “Việc chuyển dữ liệu do bên nào phụ trách ạ?”",
+        "answer": "データ移行[いこう]はどちらの担当[たんとう]になりますでしょうか。"
+      },
+      {
+        "id": "B02-Q19",
+        "type": "write",
+        "prompt": "Khách nhờ một việc ngoài phạm vi. Nói: “Xin lỗi, phần đó nằm ngoài phạm vi lần này.”",
+        "answer": "恐[おそ]れ入[い]りますが、そちらは今回[こんかい]の対象外[たいしょうがい]となっております。",
+        "explain": "Nói tiếp ngay: 対象に含める場合は、工数への影響を確認のうえ、改めてご相談させてください。"
+      },
+      {
+        "id": "B02-Q20",
+        "type": "write",
+        "prompt": "Nêu tiền đề của lịch: “Lịch này dựa trên tiền đề nhận được kết quả review trong vòng 5 ngày làm việc.”",
+        "answer": "このスケジュールは、レビューを5営業日[えいぎょうび]以内[いない]にいただける前提[ぜんてい]となっております。"
+      },
+      {
+        "id": "B02-Q21",
+        "type": "write",
+        "prompt": "Báo cáo trạng thái: “Tài liệu thiết kế cơ bản của cả 5 chức năng đã nộp, trong đó 3 chức năng đã được anh chị phê duyệt.”",
+        "answer": "基本設計書[きほんせっけいしょ]は5機能[きのう]とも提出[ていしゅつ]済[ず]みで、そのうち3機能[きのう]をご承認[しょうにん]いただいております。"
+      },
+      {
+        "id": "B02-Q22",
+        "type": "write",
+        "prompt": "Cảnh báo rủi ro một cách lịch sự: “Nếu cứ thế này thì e rằng ở công đoạn sau sẽ phát sinh việc làm lại.”",
+        "answer": "このままですと、後工程[あとこうてい]で手戻[てもど]りが発生[はっせい]するおそれがございます。"
+      }
+    ]
+  }
+}
